@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "rate_22k": 11603,
   "rate_24k": 12658,
   "rate_22k_10g": 116028,
@@ -13,7 +13,7 @@
   "purity_24k": "999",
   "source": "IBJA Benchmark Mirror (GoodReturns National)",
   "url": "https://www.goodreturns.in/gold-rates/",
-  "fetched_at": "2026-11-28T23:25:00.825672+05:30",
+  "fetched_at": "2026-11-29T04:35:14.041363+05:30",
   "status": "degraded_mirror",
   "is_fallback": true
 }
