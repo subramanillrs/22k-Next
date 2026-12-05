@@ -13,7 +13,7 @@
   "purity_24k": "999",
   "source": "IBJA Benchmark Mirror (GoodReturns National)",
   "url": "https://www.goodreturns.in/gold-rates/",
-  "fetched_at": "2026-12-05T10:36:48.039245+05:30",
+  "fetched_at": "2026-12-05T15:23:43.736642+05:30",
   "status": "degraded_mirror",
   "is_fallback": true
 }
