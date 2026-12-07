@@ -4,12 +4,12 @@
   "currency": "INR",
   "city": "Chennai",
   "purity": "22K",
-  "date": "2026-12-07",
-  "time": "16:06:53",
-  "timestamp": "2026-12-07T16:06:53.542018+05:30",
-  "changed": true,
-  "previous_rate_22k": 12100,
-  "change": -105,
+  "date": "2026-12-08",
+  "time": "01:51:10",
+  "timestamp": "2026-12-08T01:51:10.915894+05:30",
+  "changed": false,
+  "previous_rate_22k": 11995,
+  "change": 0,
   "sources": {
     "livechennai": {
       "source": "LiveChennai",
@@ -17,42 +17,42 @@
       "rate_24k": 13085,
       "rate_8g": 95960,
       "url": "https://www.livechennai.com/gold_silverrate.asp",
-      "fetched_at": "2026-12-07T16:06:52.378381+05:30"
+      "fetched_at": "2026-12-08T01:51:09.801637+05:30"
     },
     "goodreturns": {
       "source": "GoodReturns",
       "rate_22k": 11995,
       "url": "https://www.goodreturns.in/gold-rates/chennai.html",
-      "fetched_at": "2026-12-07T16:06:52.106630+05:30"
+      "fetched_at": "2026-12-08T01:51:09.166485+05:30"
     },
     "ibja": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "rate_22k": 11778,
       "rate_24k": 12858,
       "rate_22k_10g": 117784,
       "rate_24k_10g": 128585,
       "am_22k": 11778,
-      "pm_22k": 11778,
+      "pm_22k": 11811,
       "am_24k": 12858,
-      "pm_24k": 12858,
+      "pm_24k": 12894,
       "am_22k_10g": 117784,
-      "pm_22k_10g": 117784,
+      "pm_22k_10g": 118114,
       "am_24k_10g": 128585,
-      "pm_24k_10g": 128585,
+      "pm_24k_10g": 128945,
       "unit": "1g",
       "purity_22k": "916",
       "purity_24k": "999",
       "source": "IBJA Official (ibjarates.com)",
       "url": "https://ibjarates.com",
-      "fetched_at": "2026-12-07T16:06:51.903886+05:30",
+      "fetched_at": "2026-12-08T01:51:08.978652+05:30",
       "status": "success",
       "is_fallback": false
     }
   },
   "source_update_times": [
-    "2026-12-07T16:06:52.378381+05:30",
-    "2026-12-07T16:06:52.106630+05:30",
-    "2026-12-07T16:06:51.903886+05:30"
+    "2026-12-08T01:51:09.801637+05:30",
+    "2026-12-08T01:51:09.166485+05:30",
+    "2026-12-08T01:51:08.978652+05:30"
   ],
   "source_rates": [
     11995,
@@ -60,9 +60,9 @@
     11778
   ],
   "sources_agree": true,
-  "last_checked_at": "2026-12-07T16:06:53.542018+05:30",
+  "last_checked_at": "2026-12-08T01:51:10.915894+05:30",
   "source": "LiveChennai (MJDMA verified)",
-  "last_checked": "2026-12-07T16:06:53.542018+05:30",
+  "last_checked": "2026-12-08T01:51:10.915894+05:30",
   "agreement": true,
   "session": "PM",
   "rate_24k": 13085,
@@ -70,32 +70,32 @@
   "weight_8g": 95960,
   "livechennai_rate": 11995,
   "goodreturns_rate": 11995,
-  "livechennai_fetched_at": "2026-12-07T16:06:52.378381+05:30",
-  "goodreturns_fetched_at": "2026-12-07T16:06:52.106630+05:30",
+  "livechennai_fetched_at": "2026-12-08T01:51:09.801637+05:30",
+  "goodreturns_fetched_at": "2026-12-08T01:51:09.166485+05:30",
   "livechennai_url": "https://www.livechennai.com/gold_silverrate.asp",
   "goodreturns_url": "https://www.goodreturns.in/gold-rates/chennai.html",
-  "updated_at": "2026-12-07T16:06:53.542018+05:30",
-  "verified_at": "2026-12-07T16:06:53.542018+05:30",
+  "updated_at": "2026-12-08T01:51:10.915894+05:30",
+  "verified_at": "2026-12-08T01:51:10.915894+05:30",
   "ibja": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "rate_22k": 11778,
     "rate_24k": 12858,
     "rate_22k_10g": 117784,
     "rate_24k_10g": 128585,
     "am_22k": 11778,
-    "pm_22k": 11778,
+    "pm_22k": 11811,
     "am_24k": 12858,
-    "pm_24k": 12858,
+    "pm_24k": 12894,
     "am_22k_10g": 117784,
-    "pm_22k_10g": 117784,
+    "pm_22k_10g": 118114,
     "am_24k_10g": 128585,
-    "pm_24k_10g": 128585,
+    "pm_24k_10g": 128945,
     "unit": "1g",
     "purity_22k": "916",
     "purity_24k": "999",
     "source": "IBJA Official (ibjarates.com)",
     "url": "https://ibjarates.com",
-    "fetched_at": "2026-12-07T16:06:51.903886+05:30",
+    "fetched_at": "2026-12-08T01:51:08.978652+05:30",
     "status": "success",
     "is_fallback": false
   },
@@ -104,8 +104,8 @@
   "chennai_premium_amount": 217,
   "chennai_premium_pct": 1.84,
   "consensus": {
-    "consensus_rate": 12015,
-    "confidence": 95,
+    "consensus_rate": 11995,
+    "confidence": 100,
     "sources_count": 3,
     "breakdown": {
       "livechennai": {
@@ -114,8 +114,8 @@
         "is_outlier": false,
         "base_weight": 0.4,
         "reliability_weight": 0.4,
-        "deviation": -20,
-        "deviation_pct": -0.17,
+        "deviation": 0,
+        "deviation_pct": 0.0,
         "effective_weight": 0.5
       },
       "goodreturns": {
@@ -124,18 +124,18 @@
         "is_outlier": false,
         "base_weight": 0.25,
         "reliability_weight": 0.25,
-        "deviation": -20,
-        "deviation_pct": -0.17,
+        "deviation": 0,
+        "deviation_pct": 0.0,
         "effective_weight": 0.312
       },
       "ibja": {
-        "rate": 12100,
-        "modified_z": 2.95,
+        "rate": 11995,
+        "modified_z": 0.0,
         "is_outlier": false,
         "base_weight": 0.15,
         "reliability_weight": 0.15,
-        "deviation": 85,
-        "deviation_pct": 0.71,
+        "deviation": 0,
+        "deviation_pct": 0.0,
         "effective_weight": 0.187
       }
     },
@@ -147,7 +147,7 @@
   "retail_showroom_rate_22k": 12175,
   "retail_showroom_markup_pct": 1.5,
   "submarket_spreads": {
-    "calculated_at": "2026-12-07T16:06:53.541998+05:30",
+    "calculated_at": "2026-12-08T01:51:10.915867+05:30",
     "reference_mjdma_22k": 11995,
     "reference_mjdma_24k": 13085,
     "sowcarpet": {
@@ -250,10 +250,10 @@
       "description": "Gross margin between Sowcarpet wholesale raw bar cash rate and T. Nagar showroom retail price"
     }
   },
-  "previous_close_22k": 12100,
-  "previous_close_date": "2026-12-06",
-  "change_8g": -840,
-  "change_pct": -0.87,
-  "intraday_change": -105,
-  "intraday_changed": true
+  "previous_close_22k": 11995,
+  "previous_close_date": "2026-12-07",
+  "change_8g": 0,
+  "change_pct": 0.0,
+  "intraday_change": 0,
+  "intraday_changed": false
 }
