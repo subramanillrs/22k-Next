@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T18:21:37.848258+05:30",
+  "generated_at": "2026-12-19T20:50:23.433186+05:30",
   "all_time_high": {
     "rate_22k": 16800,
     "date": "2026-01-29"
@@ -10,13 +10,13 @@
   },
   "current_month": {
     "month": "2026-12",
-    "average_22k": 11829,
+    "average_22k": 11826,
     "high": 12100,
     "low": 11490
   },
   "current_year": {
     "year": "2026",
-    "average_22k": 13550,
+    "average_22k": 13547,
     "high": 16800,
     "low": 11420
   },
@@ -25,9 +25,9 @@
     "high": 12100,
     "low": 11420
   },
-  "total_records": 1481,
+  "total_records": 1482,
   "quant": {
-    "calculated_at": "2026-12-19T18:21:37.838020+05:30",
+    "calculated_at": "2026-12-19T20:50:23.424660+05:30",
     "rate_22k": 11685,
     "rate_8g": 93480,
     "volatility_30d_annualized": 0.2083,
@@ -47,7 +47,7 @@
     "retail_showroom_rate_22k": 11865,
     "retail_showroom_markup_pct": 1.54,
     "submarket_spreads": {
-      "calculated_at": "2026-12-19T18:21:37.838592+05:30",
+      "calculated_at": "2026-12-19T20:50:23.425144+05:30",
       "reference_mjdma_22k": 11685,
       "reference_mjdma_24k": 12747,
       "sowcarpet": {
