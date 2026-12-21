@@ -20020,5 +20020,30 @@
     "chennai_premium_pct": 1.79,
     "sowcarpet_wholesale_22k": 11600,
     "retail_showroom_spread": 180
+  },
+  {
+    "date": "2026-12-22",
+    "time": "01:10:03",
+    "timestamp": "2026-12-22T01:10:03.255213+05:30",
+    "session": "PM",
+    "rate_22k": 11645,
+    "rate_24k": 12704,
+    "weight_1g": 11645,
+    "weight_8g": 93160,
+    "rate_8g": 93160,
+    "previous_close_22k": 11645,
+    "change": 0,
+    "changed": false,
+    "source": "GoodReturns (Fallback)",
+    "source_url": "https://www.goodreturns.in/gold-rates/chennai.html",
+    "type": "intraday",
+    "agreement": null,
+    "livechennai_rate": null,
+    "goodreturns_rate": 11645,
+    "ibja_rate_22k": 11458,
+    "chennai_premium_amount": 187,
+    "chennai_premium_pct": 1.63,
+    "sowcarpet_wholesale_22k": 11600,
+    "retail_showroom_spread": 180
   }
 ]
