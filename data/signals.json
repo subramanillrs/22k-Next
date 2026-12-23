@@ -1,5 +1,5 @@
 {
-  "calculated_at": "2026-12-23T13:27:30.540364+05:30",
+  "calculated_at": "2026-12-23T20:00:19.115794+05:30",
   "price_points_used": 30,
   "rsi": {
     "rsi_14": 18.31,
@@ -35,7 +35,7 @@
       "rsi_score": 18.31,
       "momentum_score": 41.14,
       "var_risk_score": 68.0,
-      "spread_score": 74.85
+      "spread_score": 76.4
     }
   }
 }
