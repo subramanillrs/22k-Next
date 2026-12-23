@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-23T22:29:29.392574+05:30",
-  "updated_at": "2026-12-23T20:00:19.066709+05:30",
-  "verified_at": "2026-12-23T20:00:19.066709+05:30",
-  "age_hours": 2.49,
+  "checked_at": "2026-12-24T03:12:11.220505+05:30",
+  "updated_at": "2026-12-24T03:12:11.175761+05:30",
+  "verified_at": "2026-12-24T03:12:11.175761+05:30",
+  "age_hours": 0.0,
   "source_count": 3,
   "single_source": false,
   "agreement": true,
