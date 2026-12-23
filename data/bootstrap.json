@@ -1,5 +1,5 @@
 {
-  "baked_at": "2026-12-23T20:00:19.116974+05:30",
+  "baked_at": "2026-12-23T22:29:29.400403+05:30",
   "live": {
     "rate_22k": 11560,
     "rate_8g": 92480,
@@ -1762,7 +1762,7 @@
     }
   ],
   "quant": {
-    "calculated_at": "2026-12-23T20:00:19.114065+05:30",
+    "calculated_at": "2026-12-23T22:29:29.397547+05:30",
     "rate_22k": 11560,
     "rate_8g": 92480,
     "volatility_30d_annualized": 0.1708,
@@ -1782,7 +1782,7 @@
     "retail_showroom_rate_22k": 11740,
     "retail_showroom_markup_pct": 1.56,
     "submarket_spreads": {
-      "calculated_at": "2026-12-23T20:00:19.114805+05:30",
+      "calculated_at": "2026-12-23T22:29:29.398287+05:30",
       "reference_mjdma_22k": 11560,
       "reference_mjdma_24k": 12611,
       "sowcarpet": {
@@ -1956,7 +1956,7 @@
     "is_fallback": false
   },
   "signals": {
-    "calculated_at": "2026-12-23T20:00:19.115794+05:30",
+    "calculated_at": "2026-12-23T22:29:29.399171+05:30",
     "price_points_used": 30,
     "rsi": {
       "rsi_14": 18.31,
