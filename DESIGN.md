@@ -3,16 +3,16 @@ version: alpha
 name: Chennai 22K Gold Terminal Next
 description: A clear, glanceable Chennai gold-market instrument for live fixes, risk analysis, jewellery estimates, and local holdings.
 colors:
-  primary: "#1b1b22"
-  secondary: "#454650"
-  background: "#f7f7ff"
-  surface: "#ffffff"
-  accent: "#4058a5"
-  coral: "#80536d"
-  nightBackground: "#050505"
-  nightAccent: "#f0c95e"
-  success: "#28633c"
-  danger: "#a23c31"
+  primary: "#1e1a15"
+  secondary: "#4a4136"
+  background: "#faf6ef"
+  surface: "#fffdf9"
+  accent: "#865c1e"
+  coral: "#8c4f43"
+  nightBackground: "#090806"
+  nightAccent: "#ecc35e"
+  success: "#24633e"
+  danger: "#9e3a2e"
 typography:
   display:
     fontFamily: "Fraunces, Iowan Old Style, Georgia, serif"
@@ -72,7 +72,7 @@ Material 3 Expressive for a Chennai market instrument: tonal color, generous sha
 
 ## Colors
 
-The light palette uses `--bg-canvas: #f7f7ff`, `--surface-ground: #f1f2fa`, white raised surfaces, near-black primary text `#1b1b22`, and Material indigo `--brand-primary: #4058a5`. The primary container is `#e1e7ff` with `#18264e` foreground; muted plum `#80536d` is a restrained tertiary accent. Positive and negative values keep their semantic green/red tokens and readable labels. OLED remains optional; the app opens in the light Material theme after this visual upgrade, then remembers a new explicit theme choice. Analytics has no floating chart-price tooltip, badge, or axis pill.
+The default Day theme (**Kanchipuram Slate**) uses warm ivory `--bg-canvas: #faf6ef`, `--surface-ground: #f2ebe0`, warm-white raised cards `#fffdf9`, deep espresso text `#1e1a15`, and antique gold `--brand-primary: #865c1e`. The hero sovereign container is champagne `#f2e4c7` with `#2a1e0b` foreground; muted terracotta `#8c4f43` is a restrained tertiary accent. OLED mode pairs warm obsidian `#090806` with brushed gold `#ecc35e`, unifying Day and Night under one heritage gold identity. All ink tokens meet WCAG AA (≥ 4.5:1) contrast.
 
 ## Typography
 

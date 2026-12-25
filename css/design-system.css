@@ -1,6 +1,6 @@
 /* ============================================================================
-   CHENNAI 22K GOLD NEXT — DAYLIGHT GRID SYSTEM
-   Canonical runtime tokens: airy blue-gray surfaces, slate, cobalt, and coral.
+   CHENNAI 22K GOLD NEXT — KANCHIPURAM SLATE SYSTEM
+   Heritage Gold & Warm Ivory: warm paper surfaces, espresso ink, antique gold.
    ============================================================================ */
 
 :root {
@@ -11,7 +11,7 @@
   --font-sans: "Roboto", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Typographic scale */
-  --fs-3xs: 10px;
+  --fs-3xs: 11px;
   --fs-2xs: 11px;
   --fs-xs: 12px;
   --fs-sm: 13px;
@@ -31,68 +31,68 @@
   --r-xl: 30px;
   --r-full: 9999px;
 
-  /* Day Theme (Default / Light) */
-  --bg-canvas: #f7f7ff;
-  --surface-ground: #f1f2fa;
-  --surface-raised: #ffffff;
-  --surface-sunken: #e9eaf3;
-  --surface-glass: rgba(255, 255, 255, 0.96);
-  --surface-glass-strong: rgba(255, 255, 255, 0.98);
-  --glass-border: rgba(42, 63, 91, 0.14);
-  --glass-highlight: rgba(255, 255, 255, 0.82);
+  /* Day Theme (Default / Kanchipuram Slate) */
+  --bg-canvas: #faf6ef;
+  --surface-ground: #f2ebe0;
+  --surface-raised: #fffdf9;
+  --surface-sunken: #ece3d5;
+  --surface-glass: rgba(255, 252, 246, 0.96);
+  --surface-glass-strong: rgba(255, 252, 246, 0.98);
+  --glass-border: rgba(62, 48, 28, 0.14);
+  --glass-highlight: rgba(255, 252, 246, 0.85);
   --glass-blur: 12px;
 
-  --border-subtle: rgba(57, 65, 89, 0.12);
-  --border-strong: rgba(57, 65, 89, 0.24);
+  --border-subtle: rgba(62, 48, 28, 0.12);
+  --border-strong: rgba(62, 48, 28, 0.24);
 
-  --ink-primary: #1b1b22;
-  --ink-secondary: #454650;
-  --ink-muted: #60616d;
-  --ink-faint: #777985;
+  --ink-primary: #1e1a15;
+  --ink-secondary: #4a4136;
+  --ink-muted: #5f5548;
+  --ink-faint: #6c6152;
 
-  --masthead-bg: #f7f7ff;
-  --masthead-ink: #1b1b22;
-  --masthead-gold: #4058a5;
-  --surface-hero: #e1e7ff;
-  --ink-on-hero: #18264e;
+  --masthead-bg: #faf6ef;
+  --masthead-ink: #1e1a15;
+  --masthead-gold: #865c1e;
+  --surface-hero: #f2e4c7;
+  --ink-on-hero: #2a1e0b;
 
-  --brand-primary: #4058a5;
-  --brand-deep: #304582;
-  --brand-tint: #e1e7ff;
-  --brand-glow: rgba(64, 88, 165, 0.16);
-  --brand-on-container: #18264e;
-  --brand-outline: #7886bd;
+  --brand-primary: #865c1e;
+  --brand-deep: #6b4714;
+  --brand-tint: #f2e4c7;
+  --brand-glow: rgba(134, 92, 30, 0.16);
+  --brand-on-container: #2a1e0b;
+  --brand-outline: #b8872f;
   /* Legacy variable names remain aliases so older components keep one accent. */
   --gold-primary: var(--brand-primary);
   --gold-deep: var(--brand-deep);
   --gold-tint: var(--brand-tint);
   --gold-glow: var(--brand-glow);
-  --coral: #80536d;
+  --coral: #8c4f43;
 
   /* Canvas chart roles mirror the active theme; JS reads these semantic tokens. */
-  --chart-line: #4058a5;
-  --chart-line-glow: rgba(64, 88, 165, 0.20);
-  --chart-fill-strong: rgba(64, 88, 165, 0.16);
-  --chart-fill-soft: rgba(64, 88, 165, 0.05);
-  --chart-grid: rgba(57, 65, 89, 0.11);
-  --chart-label: #626575;
-  --chart-reference: rgba(64, 88, 165, 0.28);
+  --chart-line: #865c1e;
+  --chart-line-glow: rgba(134, 92, 30, 0.22);
+  --chart-fill-strong: rgba(134, 92, 30, 0.18);
+  --chart-fill-soft: rgba(134, 92, 30, 0.04);
+  --chart-grid: rgba(62, 48, 28, 0.11);
+  --chart-label: #5f5548;
+  --chart-reference: rgba(134, 92, 30, 0.30);
 
-  --good: #28633c;
-  --good-bg: #e4eee4;
-  --good-border: #a6c7a9;
-  --good-glow: rgba(40, 99, 60, 0.18);
+  --good: #24633e;
+  --good-bg: #e3efe6;
+  --good-border: #a3c7ae;
+  --good-glow: rgba(36, 99, 62, 0.18);
 
-  --bad: #a23c31;
-  --bad-bg: #f2e5e1;
-  --bad-border: #d8aaa1;
-  --bad-glow: rgba(162, 60, 49, 0.18);
+  --bad: #9e3a2e;
+  --bad-bg: #f4e4df;
+  --bad-border: #dba99e;
+  --bad-glow: rgba(158, 58, 46, 0.18);
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(28, 29, 42, 0.05);
-  --shadow-md: 0 8px 24px -12px rgba(28, 29, 42, 0.16);
-  --shadow-lg: 0 12px 30px -18px rgba(28, 29, 42, 0.18);
-  --shadow-glow: 0 0 16px rgba(64, 88, 165, 0.14);
+  --shadow-sm: 0 1px 2px rgba(42, 30, 11, 0.05);
+  --shadow-md: 0 8px 24px -12px rgba(42, 30, 11, 0.14);
+  --shadow-lg: 0 12px 30px -18px rgba(42, 30, 11, 0.18);
+  --shadow-glow: 0 0 16px rgba(134, 92, 30, 0.15);
 
   --transition-fast: 0.15s cubic-bezier(0.2, 0, 0, 1);
   --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -100,56 +100,56 @@
 }
 
 /* ==========================================================================
-   OLED NIGHT THEME (True Pitch Black & Radiant 24K Gold)
+   OLED NIGHT THEME (Warm Obsidian & Brushed 22K Gold)
    ========================================================================== */
 html[data-theme="oled"] {
   color-scheme: dark;
-  --bg-canvas: #050505;
-  --surface-ground: #090908;
-  --surface-raised: #11110f;
-  --surface-sunken: #0b0b09;
-  --surface-glass: rgba(17, 17, 15, 0.96);
-  --surface-glass-strong: rgba(17, 17, 15, 0.98);
-  --glass-border: rgba(255, 215, 0, 0.18);
-  --glass-highlight: rgba(255, 215, 0, 0.08);
+  --bg-canvas: #090806;
+  --surface-ground: #100d0a;
+  --surface-raised: #15120e;
+  --surface-sunken: #0c0a07;
+  --surface-glass: rgba(21, 18, 14, 0.96);
+  --surface-glass-strong: rgba(21, 18, 14, 0.98);
+  --glass-border: rgba(236, 195, 94, 0.18);
+  --glass-highlight: rgba(236, 195, 94, 0.08);
   --glass-blur: 12px;
 
-  --border-subtle: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-subtle: rgba(251, 246, 235, 0.10);
+  --border-strong: rgba(251, 246, 235, 0.22);
 
-  --ink-primary: #ffffff;
-  --ink-secondary: #c0b8a7;
-  --ink-muted: #a49b89;
-  --ink-faint: #827a6d;
+  --ink-primary: #fbf6eb;
+  --ink-secondary: #cbc0ad;
+  --ink-muted: #b5a994;
+  --ink-faint: #9a8f7c;
 
-  --masthead-bg: #11110f;
-  --masthead-ink: #fffdf5;
-  --masthead-gold: #f0c95e;
-  --surface-hero: #17160f;
-  --ink-on-hero: #fffdf5;
+  --masthead-bg: #15120e;
+  --masthead-ink: #fbf6eb;
+  --masthead-gold: #ecc35e;
+  --surface-hero: #1f190f;
+  --ink-on-hero: #fdf3db;
 
-  --brand-primary: #f0c95e;
-  --brand-deep: #d4a93f;
-  --brand-tint: rgba(240, 201, 94, 0.12);
-  --brand-glow: rgba(240, 201, 94, 0.18);
-  --brand-on-container: #fff0c2;
-  --brand-outline: #d4a93f;
-  --chart-line: #f0c95e;
-  --chart-line-glow: rgba(240, 201, 94, 0.22);
-  --chart-fill-strong: rgba(240, 201, 94, 0.20);
-  --chart-fill-soft: rgba(240, 201, 94, 0.04);
-  --chart-grid: rgba(255, 255, 255, 0.10);
-  --chart-label: #bdb6a9;
-  --chart-reference: rgba(240, 201, 94, 0.28);
-  --gold-primary: #f0c95e;
-  --gold-deep: #d4a93f;
-  --gold-tint: rgba(240, 201, 94, 0.12);
-  --gold-glow: rgba(240, 201, 94, 0.18);
+  --brand-primary: #ecc35e;
+  --brand-deep: #d4a63a;
+  --brand-tint: rgba(236, 195, 94, 0.14);
+  --brand-glow: rgba(236, 195, 94, 0.20);
+  --brand-on-container: #fdf3db;
+  --brand-outline: #d4a63a;
+  --chart-line: #ecc35e;
+  --chart-line-glow: rgba(236, 195, 94, 0.24);
+  --chart-fill-strong: rgba(236, 195, 94, 0.20);
+  --chart-fill-soft: rgba(236, 195, 94, 0.04);
+  --chart-grid: rgba(251, 246, 235, 0.10);
+  --chart-label: #bfb4a0;
+  --chart-reference: rgba(236, 195, 94, 0.28);
+  --gold-primary: #ecc35e;
+  --gold-deep: #d4a63a;
+  --gold-tint: rgba(236, 195, 94, 0.14);
+  --gold-glow: rgba(236, 195, 94, 0.20);
 
-  --good: #73c58b;
-  --good-bg: rgba(64, 143, 84, 0.16);
-  --good-border: rgba(115, 197, 139, 0.42);
-  --good-glow: rgba(115, 197, 139, 0.18);
+  --good: #78c891;
+  --good-bg: rgba(120, 200, 145, 0.14);
+  --good-border: rgba(120, 200, 145, 0.42);
+  --good-glow: rgba(120, 200, 145, 0.18);
 
   --bad: #ed8b80;
   --bad-bg: rgba(162, 60, 49, 0.18);
@@ -159,7 +159,7 @@ html[data-theme="oled"] {
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.55);
   --shadow-md: 0 8px 24px -12px rgba(0, 0, 0, 0.78);
   --shadow-lg: 0 12px 30px -16px rgba(0, 0, 0, 0.86);
-  --shadow-glow: 0 0 18px rgba(240, 201, 94, 0.16);
+  --shadow-glow: 0 0 18px rgba(236, 195, 94, 0.16);
 }
 
 /* Base resets & layout */

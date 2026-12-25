@@ -128,9 +128,9 @@ def test_mobile_alignment():
     assert '$("marketQuoteTime").textContent = quoteTimeLabel' in (BASE_DIR / "js/app.js").read_text()
     assert ".calc-field label {\n  display: block;\n  min-height: 2.7em;" in upgrade_css
     share_cards = (BASE_DIR / "js/share-cards.js").read_text().split("Generates Itemized Quotation Receipt Card")[0]
-    assert "#e1e7ff" in share_cards and "#4058a5" in share_cards
-    assert "#faf6ed" not in share_cards and "#a97f34" not in share_cards
-    print("  ✓ [TEST 17] Responsive gutters align and generated snapshots use the current indigo visual system")
+    assert "#f2e4c7" in share_cards and "#865c1e" in share_cards
+    assert "#e1e7ff" not in share_cards and "#4058a5" not in share_cards
+    print("  ✓ [TEST 17] Responsive gutters align and generated snapshots use the Kanchipuram Slate visual system")
 
     print("============================================================")
     print("ALL MOBILE ALIGNMENT TESTS PASSED 100%! ✓")

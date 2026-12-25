@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f7f7ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090806" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Chennai 22K Gold Terminal Next — Institutional MJDMA benchmark, ML multi-horizon price forecasting, real-time jewellery cost estimator & quant risk analytics.">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,13 +18,13 @@
 <!-- Google Fonts: Material's Roboto text scale with Fraunces retained for the quote -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
 
 <!-- Modular Style Architecture -->
-<link rel="stylesheet" href="css/design-system.css?v=36">
-<link rel="stylesheet" href="css/navigation.css?v=36">
-<link rel="stylesheet" href="css/bento-grid.css?v=36">
-<link rel="stylesheet" href="css/upgrade.css?v=36">
+<link rel="stylesheet" href="css/design-system.css?v=38">
+<link rel="stylesheet" href="css/navigation.css?v=38">
+<link rel="stylesheet" href="css/bento-grid.css?v=38">
+<link rel="stylesheet" href="css/upgrade.css?v=38">
 
 <title>Chennai 22K Gold Terminal Next | Institutional MJDMA Benchmark & ML Forecast</title>
 <script id="gold-bootstrap" type="application/json">
@@ -80,10 +80,17 @@
       <!-- Hero Price Card -->
       <div class="hero-card" id="heroCard">
         <div class="hero-eyebrow">
-          <span>One sovereign, eight grams</span>
-          <button class="icon-btn" id="shareSnapshotBtn" type="button" aria-label="Share Market Snapshot">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          </button>
+          <span id="heroWeightLabel">One sovereign, eight grams</span>
+          <div class="hero-eyebrow-controls">
+            <div class="hero-weight-switch" role="group" aria-label="Hero quote weight">
+              <button type="button" class="hero-weight-btn" data-hero-weight="1" aria-pressed="false">1g</button>
+              <button type="button" class="hero-weight-btn active" data-hero-weight="8" aria-pressed="true">8g</button>
+              <button type="button" class="hero-weight-btn" data-hero-weight="10" aria-pressed="false">10g</button>
+            </div>
+            <button class="icon-btn" id="shareSnapshotBtn" type="button" aria-label="Share Market Snapshot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="hero-price-wrap">
@@ -93,7 +100,7 @@
 
         <div class="hero-sub-stats">
           <div class="stat-col">
-            <span class="stat-label">Rate per gram</span>
+            <span class="stat-label" id="heroSubRateLabel">Rate per gram</span>
             <span class="stat-val" id="hero1Rate">—/g</span>
           </div>
           <div class="stat-col text-right">
@@ -123,7 +130,7 @@
         <div class="bento-card full-width">
           <div class="card-label-row fix-timeline-head">
             <span class="card-label">Today's Market Fix Timeline</span>
-            <span class="status-indicator" id="timingStatusBadgeText" style="padding: 2px 7px; font-size: 8.5px;">Checking feed…</span>
+            <span class="status-indicator" id="timingStatusBadgeText" style="padding: 2px 7px; font-size: 11px;">Checking feed…</span>
           </div>
           <div class="fix-chips-wrap">
             <div class="fix-chip" id="amFixChip">
@@ -171,8 +178,8 @@
         <!-- Bento 3: Submarket Basis & Regional Parity -->
         <div class="bento-card full-width">
           <div class="card-label-row">
-            <span class="card-label">Chennai Sub-Market Basis & Wholesale Engine</span>
-            <span class="status-indicator" style="font-size: 8.5px; color: var(--gold-primary);">Derived basis</span>
+            <span class="card-label">Local Market Spreads</span>
+            <span class="status-indicator" style="font-size: 11px; color: var(--gold-primary);">Estimated spread</span>
           </div>
           <div class="basis-grid">
             <div class="basis-box">
@@ -390,12 +397,9 @@
       <!-- ML Multi-Horizon Forecast Card -->
       <div class="ml-forecast-card">
         <div class="card-label-row">
-          <span class="card-label">Machine Learning Price Forecast</span>
-          <span class="status-indicator" style="font-size: 8.5px; color: var(--gold-primary);">ARIMA-GARCH + Kalman</span>
+          <span class="card-label">7–30 Day Outlook</span>
+          <span class="status-indicator" style="font-size: 11px; color: var(--gold-primary);">Estimate</span>
         </div>
-        <p style="font-size: var(--fs-2xs); color: var(--ink-secondary); margin-top: 2px;">
-          Vectorized autoregressive time-series projections smoothed with dynamic state-space Kalman filtering.
-        </p>
         <div class="forecast-grid">
           <div class="forecast-col">
             <span class="fc-horizon">1-Day</span>
@@ -418,13 +422,17 @@
             <span class="fc-delta down" id="fc30dDelta">-2.08%</span>
           </div>
         </div>
+        <details class="method-disclosure">
+          <summary>How this outlook is calculated</summary>
+          <p>Client-side ARIMA-GARCH projections smoothed with a 1D state-space Kalman filter on verified Chennai MJDMA closes. Estimates only — not financial advice.</p>
+        </details>
       </div>
 
       <!-- Quantitative Risk & Monte Carlo -->
       <div class="bento-card full-width" style="margin-bottom: 14px;">
         <div class="card-label-row">
-          <span class="card-label">Merton Jump Diffusion Risk Engine (10,000 Paths)</span>
-          <span style="font-size: var(--fs-3xs); color: var(--ink-muted);">95% Parametric VaR</span>
+          <span class="card-label">Risk & Downside Estimate</span>
+          <span style="font-size: var(--fs-3xs); color: var(--ink-muted);">95% 1-Day VaR</span>
         </div>
         <div class="quant-risk-grid">
           <div class="quant-risk-box">
@@ -444,12 +452,16 @@
             <div class="quant-risk-val" id="volAnnualVal">16.26% (GARCH 1,1)</div>
           </div>
         </div>
+        <details class="method-disclosure">
+          <summary>Methodology</summary>
+          <p>Computed from a 10,000-path Merton Jump Diffusion Monte Carlo simulation combined with GARCH(1,1) conditional volatility.</p>
+        </details>
       </div>
 
       <!-- Market Signals & Indicators -->
       <div class="bento-card full-width" style="margin-bottom: 14px;">
         <div class="card-label-row">
-          <span class="card-label">Technical Signals & Algorithmic Decision</span>
+          <span class="card-label">Market Signals</span>
           <span class="change-badge up" id="actionDecisionBadge">ACCUMULATE ON DIP</span>
         </div>
         
@@ -1037,14 +1049,14 @@
   </script>
 
   <!-- Modular Scripts -->
-  <script src="js/audio-chimes.js?v=36"></script>
-  <script src="js/ml-engine.js?v=36"></script>
-  <script src="js/quant-risk.js?v=36"></script>
-  <script src="js/scheme-optimizer.js?v=36"></script>
-  <script src="js/share-cards.js?v=36"></script>
-  <script src="js/local-tools.js?v=36"></script>
-  <script src="js/live-price-config.js?v=36"></script>
-  <script src="js/app.js?v=36"></script>
+  <script src="js/audio-chimes.js?v=38"></script>
+  <script src="js/ml-engine.js?v=38"></script>
+  <script src="js/quant-risk.js?v=38"></script>
+  <script src="js/scheme-optimizer.js?v=38"></script>
+  <script src="js/share-cards.js?v=38"></script>
+  <script src="js/local-tools.js?v=38"></script>
+  <script src="js/live-price-config.js?v=38"></script>
+  <script src="js/app.js?v=38"></script>
 
   <!-- Service Worker Registration -->
   <script>

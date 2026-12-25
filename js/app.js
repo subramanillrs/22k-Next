@@ -21,7 +21,8 @@
     scrubIndex: -1,
     alerts: [],
     portfolioLots: [],
-    language: "en"
+    language: "en",
+    heroWeight: 8
   };
   const LIVE_ACTIVE_POLL_INTERVAL_MS = 60_000;
   const LIVE_IDLE_POLL_INTERVAL_MS = 15 * 60_000;
@@ -134,7 +135,7 @@
       state.theme = active;
       try { localStorage.setItem("gold_theme_next", active); } catch (_) {}
 
-      const color = active === "oled" ? "#000000" : "#f7f7ff";
+      const color = active === "oled" ? "#090806" : "#faf6ef";
       if (metaLight) metaLight.setAttribute("content", color);
       if (metaDark) metaDark.setAttribute("content", color);
 
@@ -145,10 +146,10 @@
     let saved = "light";
     try {
       const visualVersion = localStorage.getItem("gold_theme_next_visual");
-      saved = visualVersion === "daylight-grid-v1"
+      saved = visualVersion === "kanchipuram-slate-v1"
         ? (localStorage.getItem("gold_theme_next") || "light")
         : "light";
-      localStorage.setItem("gold_theme_next_visual", "daylight-grid-v1");
+      localStorage.setItem("gold_theme_next_visual", "kanchipuram-slate-v1");
     } catch (_) {}
     applyTheme(saved);
 
@@ -159,9 +160,75 @@
         const current = root.getAttribute("data-theme") || "light";
         const next = (current === "oled" || current === "dark") ? "light" : "oled";
         applyTheme(next);
-        showToast(next === "light" ? "Daylight Grid theme" : "Night Theme (OLED)");
+        showToast(next === "light" ? "Kanchipuram Slate theme" : "OLED Gold Night theme");
       };
     }
+  }
+
+  function renderHeroQuote(live) {
+    const src = live || state.live;
+    if (!src) return;
+    const r22 = Number(src.rate_22k);
+    if (!isValidGoldRate(r22)) return;
+    const weight = [1, 8, 10].includes(Number(state.heroWeight)) ? Number(state.heroWeight) : 8;
+    const chg = Number(src.change || 0);
+    const labelMap = {
+      1: "One gram, 22K benchmark",
+      8: "One sovereign, eight grams",
+      10: "Ten grams, 22K benchmark"
+    };
+    const subLabelMap = {
+      1: "One sovereign (8g)",
+      8: "Rate per gram",
+      10: "Rate per gram"
+    };
+    if ($("heroWeightLabel")) $("heroWeightLabel").textContent = labelMap[weight];
+    if ($("hero8Price")) $("hero8Price").textContent = formatMoney(Math.round(r22 * weight));
+    if ($("heroSubRateLabel")) $("heroSubRateLabel").textContent = subLabelMap[weight];
+    if ($("hero1Rate")) {
+      $("hero1Rate").textContent = weight === 1
+        ? formatMoney(Math.round(r22 * 8)) + "/8g"
+        : formatMoney(r22) + "/g";
+    }
+    const badgeEl = $("heroChangeBadge");
+    if (badgeEl) {
+      const d = Math.round(chg * weight);
+      badgeEl.className = "change-badge " + (chg > 0 ? "up" : (chg < 0 ? "down" : "same"));
+      badgeEl.textContent = chg > 0 ? `▲ +₹ ${d} Today` : (chg < 0 ? `▼ -₹ ${Math.abs(d)} Today` : "No change");
+    }
+  }
+
+  function initHeroWeightSwitcher() {
+    const buttons = document.querySelectorAll(".hero-weight-btn[data-hero-weight]");
+    if (!buttons.length) return;
+    let saved = 8;
+    try {
+      const raw = Number(localStorage.getItem("gold_hero_weight_next"));
+      if ([1, 8, 10].includes(raw)) saved = raw;
+    } catch (_) {}
+    state.heroWeight = saved;
+
+    const syncButtons = () => {
+      buttons.forEach(btn => {
+        const w = Number(btn.getAttribute("data-hero-weight"));
+        const active = w === state.heroWeight;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    };
+    syncButtons();
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const w = Number(btn.getAttribute("data-hero-weight"));
+        if (![1, 8, 10].includes(w)) return;
+        if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
+        state.heroWeight = w;
+        try { localStorage.setItem("gold_hero_weight_next", String(w)); } catch (_) {}
+        syncButtons();
+        renderHeroQuote();
+      });
+    });
   }
 
   // ==========================================================================
@@ -429,8 +496,7 @@
     updateFeedFreshness();
 
     // Hero rates
-    if ($("hero8Price")) $("hero8Price").textContent = formatMoney(r8);
-    if ($("hero1Rate")) $("hero1Rate").textContent = formatMoney(r22) + "/g";
+    renderHeroQuote(live);
     const marketDate = $("marketDate");
     if (marketDate) {
       marketDate.textContent = dateStr ? dateText(dateStr) : "Date unavailable";
@@ -438,13 +504,6 @@
       else marketDate.removeAttribute("datetime");
     }
     if ($("marketQuoteTime")) $("marketQuoteTime").textContent = quoteTimeLabel;
-
-    // Hero change badge
-    const badgeEl = $("heroChangeBadge");
-    if (badgeEl) {
-      badgeEl.className = "change-badge " + (chg > 0 ? "up" : (chg < 0 ? "down" : "same"));
-      badgeEl.textContent = chg > 0 ? `▲ +₹ ${chg * 8} Today` : (chg < 0 ? `▼ -₹ ${Math.abs(chg * 8)} Today` : "No change");
-    }
 
     // Purity benchmarks
     const r24 = Number(live.rate_24k) || Math.round(r22 * (0.999 / 0.916));
@@ -2027,6 +2086,7 @@
     };
     if (boot("navigation", initNavigation)) document.documentElement.dataset.appReady = "true";
     boot("theme", initTheme);
+    boot("hero weight switcher", initHeroWeightSwitcher);
     boot("language", initLanguage);
     boot("chart", initChartScrub);
     boot("date comparison", initCompareDates);

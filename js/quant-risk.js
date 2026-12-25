@@ -148,7 +148,7 @@
     const mode = options.mode || "spline";
     const scrubIndex = Number.isInteger(options.scrubIndex) ? options.scrubIndex : -1;
 
-    const colorPrimary = themeToken("--chart-line", isNight ? "#f0c95e" : "#4058a5");
+    const colorPrimary = themeToken("--chart-line", isNight ? "#ecc35e" : "#865c1e");
     const colorLineGlow = themeToken("--chart-line-glow", isNight ? "rgba(240, 201, 94, 0.22)" : "rgba(64, 88, 165, 0.20)");
     const colorFillStrong = themeToken("--chart-fill-strong", isNight ? "rgba(240, 201, 94, 0.20)" : "rgba(64, 88, 165, 0.16)");
     const colorFillSoft = themeToken("--chart-fill-soft", isNight ? "rgba(240, 201, 94, 0.04)" : "rgba(64, 88, 165, 0.05)");
