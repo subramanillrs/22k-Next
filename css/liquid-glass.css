@@ -920,3 +920,213 @@ input[type="range"].lg-glass-slider::-moz-range-thumb {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
   cursor: pointer;
 }
+
+/* ============================================================================
+   ONEPLUS 13R PROXDR v44 REFINEMENTS
+   Safe areas, 120Hz GPU blur flattening, touch targets, P3, i18n & a11y
+   ============================================================================ */
+
+/* Outdoor daylight border crispness + Display-P3 vibrancy */
+:root {
+  --lg-border-outer: rgba(15, 23, 42, 0.13);
+}
+
+@media (color-gamut: p3) {
+  :root {
+    --lg-sat: 200%;
+  }
+}
+
+/* OxygenOS punch-hole top inset & Android gesture-bar safe-area fallbacks */
+.masthead {
+  padding-top: max(16px, env(safe-area-inset-top, 16px));
+}
+
+.bottom-dock {
+  bottom: calc(12px + env(safe-area-inset-bottom, 16px));
+}
+
+.quick-orb {
+  bottom: calc(12px + env(safe-area-inset-bottom, 16px));
+}
+
+#globalToast,
+.toast {
+  bottom: calc(88px + env(safe-area-inset-bottom, 16px)) !important;
+}
+
+.modal-sheet {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 24px));
+}
+
+@media (max-width: 430px) {
+  .quick-orb {
+    right: max(16px, env(safe-area-inset-right, 16px));
+  }
+  .bottom-dock {
+    right: calc(74px + max(12px, env(safe-area-inset-right, 12px)));
+  }
+}
+
+/* Touch targets & keyboard focus-visible rings */
+.lg-range-btn,
+.hero-weight-btn {
+  min-height: 36px;
+  min-width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lg-range-btn:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.calc-segmented-mode button {
+  flex: 1;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.chip-container {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Smooth 120Hz scrolling: drop redundant nested backdrop-filter inside tiles */
+.lg-snap-tile {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--lg-surface-strong);
+}
+
+/* Snap-ribbon edge alignment & overflow safety */
+.lg-chart-stat {
+  flex: 1;
+  overflow: hidden;
+}
+
+.lg-snap-ribbon {
+  scroll-padding-inline: var(--mobile-gutter);
+}
+
+.lg-tile-v {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg-slider-box {
+  touch-action: pan-y;
+}
+
+.lg-chart-svg-wrap svg {
+  padding-block: 6px;
+  box-sizing: content-box;
+}
+
+/* Hero wrapping safety for large 10g quotes (e.g. ₹ 1,16,650) */
+.hero-price-wrap {
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+/* Tabular numerals & Tamil i18n wrapping safety */
+.basis-rate,
+.city-rate,
+.national-val,
+.fc-rate,
+.receipt-val,
+.meter-metric-item b {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-label,
+.calc-group-label,
+.calc-field label,
+.lg-tile-s,
+.meter-metric-item span,
+.port-metric span,
+.price-freshness-note {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Overflow protection for Calculator receipt & auditor breakdowns */
+.receipt-card,
+.auditor-card {
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+/* Analytics & Schemes mobile density tightening (412x915) */
+@media (max-width: 480px) {
+  .chart-panel {
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .quant-risk-grid {
+    gap: 6px;
+  }
+  .quant-risk-box {
+    padding: 8px 10px;
+  }
+  .tech-meter-box {
+    min-height: auto;
+  }
+  .horizon-box {
+    padding: 6px 4px;
+  }
+  .table-wrap {
+    max-height: 220px;
+  }
+  .portfolio-backup-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .portfolio-backup-tools .chip,
+  .portfolio-backup-tools button {
+    width: 100%;
+    justify-content: center;
+  }
+  /* Keep Add Lot Purchase Date full-width so calendar icon never collides */
+  .port-form-box .calc-grid-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .port-form-box .calc-field:has(#portDate),
+  .port-form-box .calc-field:has(#portNote) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* High-contrast / forced-colors accessibility compliance */
+@media (forced-colors: active) {
+  .hero-card,
+  .lg-home-chart,
+  .lg-snap-tile,
+  .lg-glance-tile,
+  .lg-drawer,
+  .bottom-dock,
+  .quick-orb,
+  .modal-sheet,
+  .brand-group,
+  .masthead .icon-btn,
+  .masthead .lang-toggle {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border: 1px solid CanvasText !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .lg-range-btn.active,
+  .hero-weight-btn.active,
+  .bottom-dock .tab-btn.active {
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+}

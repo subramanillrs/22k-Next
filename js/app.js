@@ -2292,13 +2292,47 @@
         </defs>
         <path d="${areaPath}" fill="url(#homeChartGrad)"/>
         <path d="${linePath}" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        ${homeChartScrubIdx >= 0 ? `<line x1="${focus[0].toFixed(1)}" y1="6" x2="${focus[0].toFixed(1)}" y2="${H - 4}" stroke="${stroke}" stroke-dasharray="3 3" opacity="0.55"/>` : ""}
-        <circle cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="6" fill="${stroke}" opacity="0.26"/>
-        <circle cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="3.2" fill="${stroke}"/>
+        <line id="homeScrubLine" x1="${focus[0].toFixed(1)}" y1="6" x2="${focus[0].toFixed(1)}" y2="${H - 4}" stroke="${stroke}" stroke-dasharray="3 3" opacity="${homeChartScrubIdx >= 0 ? "0.55" : "0"}"/>
+        <circle id="homeScrubHalo" cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="6" fill="${stroke}" opacity="0.26"/>
+        <circle id="homeScrubDot" cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="3.2" fill="${stroke}"/>
       </svg>
     `;
 
     const svg = $("homeTrendSvg");
+    const sLine = $("homeScrubLine");
+    const sHalo = $("homeScrubHalo");
+    const sDot = $("homeScrubDot");
+    const updateScrubVisual = (nextIdx) => {
+      const i = nextIdx >= 0 ? nextIdx : pts.length - 1;
+      const pt = coords[i];
+      if (sLine) {
+        sLine.setAttribute("x1", pt[0].toFixed(1));
+        sLine.setAttribute("x2", pt[0].toFixed(1));
+        sLine.setAttribute("opacity", nextIdx >= 0 ? "0.55" : "0");
+      }
+      if (sHalo) {
+        sHalo.setAttribute("cx", pt[0].toFixed(1));
+        sHalo.setAttribute("cy", pt[1].toFixed(1));
+      }
+      if (sDot) {
+        sDot.setAttribute("cx", pt[0].toFixed(1));
+        sDot.setAttribute("cy", pt[1].toFixed(1));
+      }
+      const d = pts[i].rate - startRate;
+      const p = ((d / startRate) * 100).toFixed(1);
+      if (lblEl) {
+        lblEl.textContent = nextIdx >= 0
+          ? `${dateText(pts[i].date)} · Inspecting`
+          : `${rLabel} Trend · Drag to inspect`;
+      }
+      if (deltaEl) {
+        const s = d >= 0 ? "+" : "-";
+        deltaEl.innerHTML = nextIdx >= 0
+          ? `${formatMoney(pts[i].rate)} <span class="lg-pct">${d >= 0 ? "+" : ""}${p}%</span>`
+          : `${s}${formatMoney(Math.abs(d))} <span class="lg-pct">${d >= 0 ? "+" : ""}${p}%</span>`;
+      }
+    };
+
     if (svg) {
       const scrub = (ev) => {
         const rect = svg.getBoundingClientRect();
@@ -2307,17 +2341,23 @@
         const nextIdx = Math.round(pctX * (pts.length - 1));
         if (nextIdx !== homeChartScrubIdx) {
           homeChartScrubIdx = nextIdx;
-          renderHomeChart();
+          updateScrubVisual(nextIdx);
         }
       };
-      const end = () => {
+      const onDown = (ev) => {
+        try { svg.setPointerCapture(ev.pointerId); } catch (_) {}
+        scrub(ev);
+      };
+      const end = (ev) => {
+        try { if (ev && ev.pointerId != null) svg.releasePointerCapture(ev.pointerId); } catch (_) {}
         if (homeChartScrubIdx !== -1) {
           homeChartScrubIdx = -1;
-          renderHomeChart();
+          updateScrubVisual(-1);
         }
       };
-      svg.addEventListener("pointerdown", scrub);
+      svg.addEventListener("pointerdown", onDown);
       svg.addEventListener("pointermove", scrub);
+      svg.addEventListener("pointerup", end);
       svg.addEventListener("pointerleave", end);
       svg.addEventListener("pointercancel", end);
     }

@@ -56,9 +56,9 @@
     // 1. Background
     const bgGrad = ctx.createRadialGradient(W / 2, 20, 10, W / 2, H / 2, W * 0.75);
     if (isNight) {
-      bgGrad.addColorStop(0, "#15120e");
-      bgGrad.addColorStop(0.55, "#090806");
-      bgGrad.addColorStop(1, "#090806");
+      bgGrad.addColorStop(0, "#0c1220");
+      bgGrad.addColorStop(0.55, "#04060a");
+      bgGrad.addColorStop(1, "#04060a");
     } else {
       bgGrad.addColorStop(0, "#fffdf9");
       bgGrad.addColorStop(0.58, "#faf6ef");
@@ -306,9 +306,9 @@
 
     const bgGrad = ctx.createRadialGradient(W / 2, 40, 20, W / 2, H / 2, W * 0.85);
     if (isNight) {
-      bgGrad.addColorStop(0, "#15120e");
-      bgGrad.addColorStop(0.55, "#090806");
-      bgGrad.addColorStop(1, "#090806");
+      bgGrad.addColorStop(0, "#0c1220");
+      bgGrad.addColorStop(0.55, "#04060a");
+      bgGrad.addColorStop(1, "#04060a");
     } else {
       bgGrad.addColorStop(0, "#fffdf9");
       bgGrad.addColorStop(0.55, "#faf6ef");

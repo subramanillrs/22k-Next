@@ -310,7 +310,7 @@ html[data-theme="oled"] .brand-badge {
   pointer-events: none;
 }
 .dial-num { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dial-center small { margin-top: 3px; color: var(--ink-muted); font-size: 9px; }
+.dial-center small { margin-top: 3px; color: var(--ink-muted); font-size: 11px; }
 
 /* Analytics uses labels and stable summary rows instead of floating callouts. */
 .chart-panel, .ml-forecast-card, .collapsible, .calc-card, .target-card,
