@@ -1113,11 +1113,13 @@
 
     if (!rate) {
       if ($("weightField")) $("weightField").style.display = mode === "value" ? "flex" : "none";
-      if ($("budgetField")) $("budgetField").style.display = mode === "budget" ? "flex" : "none";
+      if ($("budgetField")) $("budgetField").style.display = mode !== "value" ? "flex" : "none";
       if ($("weightChipsGroup")) $("weightChipsGroup").style.display = mode === "value" ? "flex" : "none";
-      ["receiptBase", "receiptMaking", "receiptGst", "receiptFee", "receiptOldGold", "calcResult"].forEach(id => {
+      ["receiptBase", "receiptMaking", "receiptGst", "receiptFee", "receiptOldGold", "calcResult", "liveCalcTotal"].forEach(id => {
         if ($(id)) $(id).textContent = "—";
       });
+      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = mode === "value" ? "Net Payable" : "Gold Weight";
+      if ($("liveCalcMeta")) $("liveCalcMeta").textContent = mode === "value" ? `${weight}g · ${makingPct}% VA` : `₹${Math.round(budget).toLocaleString("en-IN")}`;
       if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = mode === "value" ? "Net Payable Amount" : "Purchasable Gold Weight";
       if ($("receiptOldGoldLine")) $("receiptOldGoldLine").style.display = "none";
       if ($("calcSub")) $("calcSub").textContent = "Waiting for a verified Chennai 22K benchmark.";
@@ -1147,6 +1149,9 @@
       if ($("receiptFee")) $("receiptFee").textContent = formatMoney(weight > 0 ? flatFee : 0);
       if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = "Net Payable Amount";
       if ($("calcResult")) $("calcResult").textContent = formatMoney(grandTotal);
+      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = "Net Payable";
+      if ($("liveCalcTotal")) $("liveCalcTotal").textContent = formatMoney(grandTotal);
+      if ($("liveCalcMeta")) $("liveCalcMeta").textContent = `${weight.toLocaleString("en-IN")}g · ${makingPct}% VA`;
       if ($("calcSub")) $("calcSub").textContent = `For ${weight.toLocaleString("en-IN")}g gold at ${formatMoney(rate)}/g benchmark`;
     } else {
       if ($("weightField")) $("weightField").style.display = "none";
@@ -1167,7 +1172,16 @@
       if ($("receiptFee")) $("receiptFee").textContent = formatMoney(grams > 0 ? applicableFee : 0);
       if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = "Purchasable Gold Weight";
       if ($("calcResult")) $("calcResult").textContent = grams.toFixed(3) + " g";
+      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = "Gold Weight";
+      if ($("liveCalcTotal")) $("liveCalcTotal").textContent = grams.toFixed(3) + " g";
+      if ($("liveCalcMeta")) $("liveCalcMeta").textContent = `${formatMoney(budget)} · ${makingPct}% VA`;
       if ($("calcSub")) $("calcSub").textContent = `Fits budget ${formatMoney(budget)} after taxes & deductions`;
+    }
+
+    const optSummary = $("calcOptionsSummary");
+    if (optSummary) {
+      const exHint = oldGoldCredit > 0 ? ` · -${formatMoney(oldGoldCredit)} exch` : "";
+      optSummary.innerHTML = `Taxes &amp; old gold exchange <small class="lg-drawer-hint">${gstPct}% GST · ₹${Math.round(flatFee)}${exHint}</small>`;
     }
 
     if ($("receiptMakingLabel")) $("receiptMakingLabel").textContent = `Making Charges (${makingPct}%):`;
@@ -1707,6 +1721,8 @@
         }
 
         if (noteInput) noteInput.value = "";
+        const addDrawer = $("portAddDrawer");
+        if (addDrawer) addDrawer.open = false;
         renderPortfolio();
         showToast(`Saved ${w}g lot to portfolio!`);
       };
@@ -1796,7 +1812,7 @@
     const currentRate = currentMarketRate();
 
     if (!state.portfolioLots.length) {
-      tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:16px 0; color:var(--ink-muted);">No purchases saved yet. Add your first gold purchase above!</td></tr>`;
+      tableBody.innerHTML = `<tr class="port-empty-row"><td colspan="6" style="text-align:center; padding:16px 0; color:var(--ink-muted);">No purchases saved yet. Tap &ldquo;+ Add Gold Purchase Lot&rdquo; above!</td></tr>`;
       if (totalGramsEl) totalGramsEl.textContent = "0.00g";
       if (totalSovEl) totalSovEl.textContent = "0.00 Sovereigns";
       if (totalInvestedEl) totalInvestedEl.textContent = "₹ 0";
@@ -2185,6 +2201,7 @@
     boot("quick actions", initQuickActions);
     boot("home mobile UI", initHomeMobileUI);
     boot("weight slider", initWeightSlider);
+    boot("subtabs", initSubTabs);
     boot("live refresh", initLiveRefresh);
     boot("price-dependent placeholder state", () => {
       calculate();
@@ -2444,6 +2461,39 @@
         if (sliderWrap) sliderWrap.style.display = btn.getAttribute("data-mode") === "grams" ? "none" : "";
       });
     });
+  }
+
+  function initSubTabs() {
+    document.querySelectorAll(".lg-subtabs[data-subtab-group]").forEach(bar => {
+      const group = bar.getAttribute("data-subtab-group");
+      const btns = bar.querySelectorAll(".lg-subtab-btn[data-subtab-target]");
+      const panes = document.querySelectorAll(`.lg-subpane[data-subpane-group="${group}"]`);
+      const activate = (targetId) => {
+        btns.forEach(b => {
+          const isMatch = b.getAttribute("data-subtab-target") === targetId;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        panes.forEach(p => {
+          p.classList.toggle("active", p.id === targetId);
+        });
+      };
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
+          activate(btn.getAttribute("data-subtab-target"));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    });
+
+    const jumpBtn = $("jumpToReceiptBtn");
+    const receiptCard = $("receiptCard");
+    if (jumpBtn && receiptCard) {
+      jumpBtn.addEventListener("click", () => {
+        receiptCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   }
 
 })();
