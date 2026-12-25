@@ -566,8 +566,8 @@ html[data-theme="oled"] .btn-primary, html[data-theme="oled"] .btn-gold {
   .daily-snapshot > div { padding: 10px 8px; }
   .daily-snapshot > div:first-child { padding-left: 8px; }
   .daily-snapshot small { left: 2px; right: 2px; }
-  .brand-sub { font-size: 10px; }
-  .dial-center small { font-size: 10px; }
+  .brand-sub { font-size: 11px; }
+  .dial-center small { font-size: 11px; }
 
   /* Keep compact dashboard labels readable and let them wrap instead of clipping. */
   .fix-chip-title,
@@ -591,7 +591,7 @@ html[data-theme="oled"] .btn-primary, html[data-theme="oled"] .btn-gold {
   .national-sub,
   .purity-fineness,
   .port-metric small {
-    font-size: 10.5px;
+    font-size: 11px;
     line-height: 1.25;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -607,7 +607,7 @@ html[data-theme="oled"] .btn-primary, html[data-theme="oled"] .btn-gold {
   .chip-grid-4 .chip,
   #portWeightChips .chip {
     min-height: 36px;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.15;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -619,16 +619,16 @@ html[data-theme="oled"] .btn-primary, html[data-theme="oled"] .btn-gold {
   .brand-group { gap: 6px; }
   .brand-badge { width: 32px; height: 32px; }
   .brand-title { font-size: 14px; }
-  .brand-sub { font-size: 10px; }
+  .brand-sub { font-size: 11px; }
   .masthead-actions { gap: 4px; }
   .status-indicator { max-width: 94px; padding-inline: 6px; }
   .status-indicator span:last-child { overflow: hidden; text-overflow: ellipsis; }
-  .daily-snapshot span { font-size: 10px; }
+  .daily-snapshot span { font-size: 11px; }
   .daily-snapshot strong { font-size: 13px; }
   .purity-row-bento, .national-spread-grid { gap: 5px; }
   .purity-rate { font-size: 13px; }
   .forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .segment-ctrl button { font-size: 10px; }
+  .segment-ctrl button { font-size: 11px; }
 }
 
 /* Compact phone app bar: retain every action, but reserve readable room for the brand. */
