@@ -1549,12 +1549,28 @@
     const breakevenPrice = Math.round((12.0 / 11.0) * harmonicMean);
     const breakevenPct = ((breakevenPrice - rate) / rate) * 100;
 
-    // Effective XIRR
-    const weightTotalReturn = (weightJewelleryVal - totalPaid) / totalPaid;
-    const weightXIRR = ((Math.pow(1 + Math.max(0, weightTotalReturn), 12 / 6) - 1) * 100 * 0.52).toFixed(1);
-    const cashXIRR = 15.8;
-    const coinTotalReturn = (coinLiquidVal - totalPaid) / totalPaid;
-    const coinXIRR = Math.max(0, (Math.pow(1 + Math.max(0, coinTotalReturn), 12 / 6) - 1) * 100 * 0.5).toFixed(1);
+    // Effective XIRR (true signed Newton-Raphson via SchemeOptimizer)
+    const computeSignedXirr = (finalVal) => {
+      if (typeof SchemeOptimizer !== "undefined" && typeof SchemeOptimizer.solveXIRR === "function") {
+        const flows = [];
+        const base = new Date(2026, 0, 1);
+        for (let i = 0; i < 11; i++) {
+          const d = new Date(base);
+          d.setMonth(d.getMonth() + i);
+          flows.push({ amount: -monthlyAmt, date: d });
+        }
+        const maturity = new Date(base);
+        maturity.setMonth(maturity.getMonth() + 12);
+        flows.push({ amount: finalVal, date: maturity });
+        const x = SchemeOptimizer.solveXIRR(flows);
+        if (Number.isFinite(x)) return (x * 100).toFixed(1);
+      }
+      const totalRet = (finalVal - totalPaid) / totalPaid;
+      return ((totalRet / 0.54) * 100).toFixed(1);
+    };
+    const weightXIRR = computeSignedXirr(weightJewelleryVal);
+    const cashXIRR = computeSignedXirr(cashVoucherVal);
+    const coinXIRR = computeSignedXirr(coinLiquidVal);
 
     const isWeightModel = (profile === "grt" || profile === "lalitha");
     const activeSchemeGrams = isWeightModel ? weightGrams : cashGrams;

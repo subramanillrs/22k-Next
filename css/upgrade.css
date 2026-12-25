@@ -968,3 +968,82 @@ table td {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================================================
+   REAL-DEVICE POLISH (360px PHONES): HERO, PRESETS, SCHEME SELECT & MASTHEAD
+   ============================================================================ */
+.hero-card {
+  overflow: hidden;
+}
+
+.hero-card::before {
+  width: 4px;
+}
+
+.hero-sub-stats {
+  align-items: flex-start;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+/* Compact 2-row Saved setup bar */
+.preset-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.preset-tools label,
+.preset-tools select {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.preset-tools #calcPresetName {
+  min-height: 44px;
+}
+
+.preset-tools #saveCalcPreset {
+  min-height: 44px;
+  white-space: nowrap;
+  padding-inline: 14px;
+}
+
+@media (max-width: 640px) {
+  .chart-mode-bar {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .masthead .icon-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .masthead .lang-toggle {
+    min-width: 38px;
+    min-height: 38px;
+    padding-inline: 3px;
+    font-size: 11px;
+  }
+  .masthead-actions {
+    gap: 4px;
+  }
+  .brand-title {
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .primary-metric strong {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+}
