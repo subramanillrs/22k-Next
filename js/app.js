@@ -193,8 +193,12 @@
     const badgeEl = $("heroChangeBadge");
     if (badgeEl) {
       const d = Math.round(chg * weight);
+      const todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+      const dateStr = String(src.date || "").slice(0, 10);
+      const suffix = dateStr && dateStr === todayKey ? "Today" : "vs prev fix";
+      const dFmt = Math.abs(d).toLocaleString("en-IN");
       badgeEl.className = "change-badge " + (chg > 0 ? "up" : (chg < 0 ? "down" : "same"));
-      badgeEl.textContent = chg > 0 ? `▲ +₹ ${d} Today` : (chg < 0 ? `▼ -₹ ${Math.abs(d)} Today` : "No change");
+      badgeEl.textContent = chg > 0 ? `▲ +₹ ${dFmt} ${suffix}` : (chg < 0 ? `▼ -₹ ${dFmt} ${suffix}` : "No change");
     }
   }
 
@@ -887,7 +891,7 @@
       }
       if (lastShift && prevRate) {
         const amt = Number(lastShift.rate_22k) - prevRate;
-        if ($("lastDate")) $("lastDate").textContent = "Price shifted on " + dateText(lastShift.date);
+        if ($("lastDate")) $("lastDate").textContent = "Last recorded shift: " + dateText(lastShift.date);
         if ($("lastTime")) $("lastTime").textContent = "Previous rate was " + formatMoney(prevRate);
         if ($("lastAmount")) {
           $("lastAmount").textContent = (amt > 0 ? "▲ +" : "▼ -") + formatMoney(Math.abs(amt));

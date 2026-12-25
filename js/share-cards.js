@@ -155,33 +155,37 @@
 
     ctx.fillStyle = isNight ? "#fbf6eb" : "#1e1a15";
     ctx.font = "700 52px 'Fraunces', Georgia, serif";
-    ctx.fillText(formatMoney(r8), 52, 175);
+    const heroText = formatMoney(r8);
+    const heroTextW = ctx.measureText(heroText).width;
+    ctx.fillText(heroText, 52, 175);
 
-    // Change badge
+    // Change badge (measured after heroTextW so pill never overlaps the price)
     const isUp = chg > 0;
     const isDown = chg < 0;
-    const chgText = isUp ? `▲ +₹ ${chg} Today` : (isDown ? `▼ -₹ ${Math.abs(chg)} Today` : "No change");
+    const chgAbs = Math.abs(Math.round(chg)).toLocaleString("en-IN");
+    const chgText = isUp ? `▲ +₹ ${chgAbs}` : (isDown ? `▼ -₹ ${chgAbs}` : "No change");
 
-    ctx.font = "bold 13px 'Inter', sans-serif";
+    ctx.font = "bold 13px 'Roboto', sans-serif";
     const chgW = ctx.measureText(chgText).width + 24;
-    const chgX = 36 + ctx.measureText(formatMoney(r8)).width + 18;
-    const chgY = 142;
+    const maxChgX = W - 52 - chgW;
+    const chgX = Math.min(maxChgX, 52 + heroTextW + 16);
+    const chgY = 148;
 
     if (isUp) {
-      ctx.fillStyle = isNight ? "rgba(0, 230, 118, 0.16)" : "#e1efe4";
-      ctx.strokeStyle = isNight ? "#00e676" : "#337a4c";
+      ctx.fillStyle = isNight ? "rgba(120, 200, 145, 0.16)" : "#e3efe6";
+      ctx.strokeStyle = isNight ? "#78c891" : "#24633e";
     } else if (isDown) {
-      ctx.fillStyle = isNight ? "rgba(255, 82, 82, 0.16)" : "#f5e2df";
-      ctx.strokeStyle = isNight ? "#ff5252" : "#ad3d30";
+      ctx.fillStyle = isNight ? "rgba(237, 139, 128, 0.16)" : "#f4e4df";
+      ctx.strokeStyle = isNight ? "#ed8b80" : "#9e3a2e";
     } else {
-      ctx.fillStyle = isNight ? "rgba(255, 255, 255, 0.08)" : "#f0eadb";
-      ctx.strokeStyle = isNight ? "rgba(255, 255, 255, 0.20)" : "#c5c8d4";
+      ctx.fillStyle = isNight ? "rgba(251, 246, 235, 0.08)" : "#ece3d5";
+      ctx.strokeStyle = isNight ? "rgba(251, 246, 235, 0.22)" : "#cbbda6";
     }
     roundRect(ctx, chgX, chgY, chgW, 28, 14);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = isUp ? (isNight ? "#00e676" : "#337a4c") : isDown ? (isNight ? "#ff5252" : "#ad3d30") : (isNight ? "#a89d88" : "#6b6255");
+    ctx.fillStyle = isUp ? (isNight ? "#78c891" : "#24633e") : isDown ? (isNight ? "#ed8b80" : "#9e3a2e") : (isNight ? "#b5a994" : "#5f5548");
     ctx.textAlign = "center";
     ctx.fillText(chgText, chgX + chgW / 2, chgY + 15);
 
@@ -302,24 +306,24 @@
 
     const bgGrad = ctx.createRadialGradient(W / 2, 40, 20, W / 2, H / 2, W * 0.85);
     if (isNight) {
-      bgGrad.addColorStop(0, "#121212");
-      bgGrad.addColorStop(0.5, "#000000");
-      bgGrad.addColorStop(1, "#000000");
+      bgGrad.addColorStop(0, "#15120e");
+      bgGrad.addColorStop(0.55, "#090806");
+      bgGrad.addColorStop(1, "#090806");
     } else {
-      bgGrad.addColorStop(0, "#ffffff");
-      bgGrad.addColorStop(0.55, "#faf6ed");
-      bgGrad.addColorStop(1, "#eee5d3");
+      bgGrad.addColorStop(0, "#fffdf9");
+      bgGrad.addColorStop(0.55, "#faf6ef");
+      bgGrad.addColorStop(1, "#f2ebe0");
     }
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = isNight ? "rgba(255, 215, 0, 0.40)" : "rgba(169, 127, 52, 0.35)";
+    ctx.strokeStyle = isNight ? "rgba(236, 195, 94, 0.36)" : "rgba(134, 92, 30, 0.24)";
     ctx.lineWidth = 1.5;
     roundRect(ctx, 16, 16, W - 32, H - 32, 20);
     ctx.stroke();
 
     if (isNight) {
-      ctx.strokeStyle = "rgba(255, 215, 0, 0.14)";
+      ctx.strokeStyle = "rgba(236, 195, 94, 0.14)";
       ctx.lineWidth = 1;
       roundRect(ctx, 22, 22, W - 44, H - 44, 16);
       ctx.stroke();
@@ -328,19 +332,19 @@
     // Brand badge
     const badgeGrad = ctx.createLinearGradient(36, 36, 74, 74);
     if (isNight) {
-      badgeGrad.addColorStop(0, "#fff2a8");
-      badgeGrad.addColorStop(0.5, "#ffd700");
-      badgeGrad.addColorStop(1, "#b39200");
+      badgeGrad.addColorStop(0, "#fdf3db");
+      badgeGrad.addColorStop(0.5, "#ecc35e");
+      badgeGrad.addColorStop(1, "#b8872f");
     } else {
-      badgeGrad.addColorStop(0, "#f4dca0");
-      badgeGrad.addColorStop(0.55, "#a97f34");
-      badgeGrad.addColorStop(1, "#6b5223");
+      badgeGrad.addColorStop(0, "#f2e4c7");
+      badgeGrad.addColorStop(0.55, "#865c1e");
+      badgeGrad.addColorStop(1, "#6b4714");
     }
     ctx.fillStyle = badgeGrad;
     roundRect(ctx, 36, 36, 38, 38, 9);
     ctx.fill();
 
-    ctx.fillStyle = isNight ? "#000000" : "#ffffff";
+    ctx.fillStyle = isNight ? "#090806" : "#fffdf9";
     ctx.font = "bold 19px 'Fraunces', Georgia, serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -348,15 +352,15 @@
 
     // Header
     ctx.textAlign = "left";
-    ctx.fillStyle = isNight ? "#ffffff" : "#1c1712";
+    ctx.fillStyle = isNight ? "#fbf6eb" : "#1e1a15";
     ctx.font = "italic 600 22px 'Fraunces', Georgia, serif";
     ctx.fillText("Purchase Quotation", 86, 49);
 
-    ctx.fillStyle = isNight ? "#d4ab63" : "#6b6255";
-    ctx.font = "500 12px 'Inter', sans-serif";
+    ctx.fillStyle = isNight ? "#d4a63a" : "#5f5548";
+    ctx.font = "500 12px 'Roboto', sans-serif";
     ctx.fillText("Chennai 22K Gold · Itemized Estimate", 86, 68);
 
-    ctx.strokeStyle = isNight ? "rgba(255, 215, 0, 0.22)" : "rgba(28, 23, 18, 0.10)";
+    ctx.strokeStyle = isNight ? "rgba(236, 195, 94, 0.22)" : "rgba(62, 48, 28, 0.12)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(36, 96);
@@ -375,62 +379,62 @@
 
     const boxY = 114;
     const boxH = 34 * lines.length + 22;
-    ctx.fillStyle = isNight ? "rgba(14, 14, 14, 0.85)" : "rgba(255, 255, 255, 0.85)";
-    ctx.strokeStyle = isNight ? "rgba(255, 215, 0, 0.20)" : "rgba(169, 127, 52, 0.20)";
+    ctx.fillStyle = isNight ? "#15120e" : "#fffdf9";
+    ctx.strokeStyle = isNight ? "rgba(236, 195, 94, 0.20)" : "#e3d8c5";
     ctx.lineWidth = 1;
     roundRect(ctx, 36, boxY, W - 72, boxH, 14);
     ctx.fill();
     ctx.stroke();
 
     let y = boxY + 28;
-    ctx.font = "500 15px 'Inter', sans-serif";
+    ctx.font = "500 15px 'Roboto', sans-serif";
     lines.forEach(([label, val]) => {
       const isCredit = label.includes("Credit");
-      ctx.fillStyle = isNight ? "#a89d88" : "#6b6255";
+      ctx.fillStyle = isNight ? "#b5a994" : "#5f5548";
       ctx.textAlign = "left";
       ctx.fillText(label, 52, y);
-      ctx.fillStyle = isCredit ? (isNight ? "#00e676" : "#2d7a48") : (isNight ? "#ffffff" : "#1c1712");
-      ctx.font = "600 15px 'Inter', sans-serif";
+      ctx.fillStyle = isCredit ? (isNight ? "#78c891" : "#24633e") : (isNight ? "#fbf6eb" : "#1e1a15");
+      ctx.font = "600 15px 'Roboto', sans-serif";
       ctx.textAlign = "right";
       ctx.fillText(val, W - 52, y);
-      ctx.font = "500 15px 'Inter', sans-serif";
+      ctx.font = "500 15px 'Roboto', sans-serif";
       y += 34;
     });
 
     // Total Card Box
     const totalY = boxY + boxH + 16;
-    ctx.fillStyle = isNight ? "rgba(255, 215, 0, 0.12)" : "rgba(169, 127, 52, 0.08)";
-    ctx.strokeStyle = isNight ? "rgba(255, 215, 0, 0.40)" : "rgba(169, 127, 52, 0.30)";
+    ctx.fillStyle = isNight ? "rgba(236, 195, 94, 0.14)" : "#f2e4c7";
+    ctx.strokeStyle = isNight ? "rgba(236, 195, 94, 0.40)" : "rgba(134, 92, 30, 0.28)";
     ctx.lineWidth = 1;
     roundRect(ctx, 36, totalY, W - 72, 86, 14);
     ctx.fill();
     ctx.stroke();
 
     ctx.textAlign = "left";
-    ctx.font = "600 14px 'Inter', sans-serif";
-    ctx.fillStyle = isNight ? "#ffd700" : "#8a6627";
+    ctx.font = "600 14px 'Roboto', sans-serif";
+    ctx.fillStyle = isNight ? "#ecc35e" : "#6b4714";
     ctx.fillText("Net Payable Amount", 56, totalY + 36);
 
     ctx.textAlign = "right";
     ctx.font = "700 36px 'Fraunces', Georgia, serif";
-    ctx.fillStyle = isNight ? "#ffd700" : "#6b5223";
+    ctx.fillStyle = isNight ? "#ecc35e" : "#2a1e0b";
     ctx.fillText(receiptData.total || "₹ —", W - 56, totalY + 54);
 
     // Subtitle & Date
     const footY = totalY + 116;
     ctx.textAlign = "left";
-    ctx.font = "500 12px 'Inter', sans-serif";
-    ctx.fillStyle = isNight ? "#a89d88" : "#8a8174";
+    ctx.font = "500 12px 'Roboto', sans-serif";
+    ctx.fillStyle = isNight ? "#b5a994" : "#5f5548";
     ctx.fillText("Based on live 22K rate · Official MJDMA Fix", 36, footY);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = isNight ? "#d4ab63" : "#6b5223";
+    ctx.fillStyle = isNight ? "#d4a63a" : "#6b4714";
     ctx.fillText(receiptData.date || "Date unavailable", W - 36, footY);
 
     ctx.textAlign = "center";
-    ctx.font = "500 11px 'Inter', sans-serif";
-    ctx.fillStyle = isNight ? "#666666" : "#a89d88";
-    ctx.fillText("Chennai 22K Gold · Institutional Terminal Benchmark", W / 2, H - 24);
+    ctx.font = "500 11px 'Roboto', sans-serif";
+    ctx.fillStyle = isNight ? "#9a8f7c" : "#6c6152";
+    ctx.fillText("Chennai 22K Gold · Official MJDMA Benchmark", W / 2, H - 24);
 
     return canvas;
   }

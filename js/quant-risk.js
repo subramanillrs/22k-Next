@@ -149,12 +149,12 @@
     const scrubIndex = Number.isInteger(options.scrubIndex) ? options.scrubIndex : -1;
 
     const colorPrimary = themeToken("--chart-line", isNight ? "#ecc35e" : "#865c1e");
-    const colorLineGlow = themeToken("--chart-line-glow", isNight ? "rgba(240, 201, 94, 0.22)" : "rgba(64, 88, 165, 0.20)");
-    const colorFillStrong = themeToken("--chart-fill-strong", isNight ? "rgba(240, 201, 94, 0.20)" : "rgba(64, 88, 165, 0.16)");
-    const colorFillSoft = themeToken("--chart-fill-soft", isNight ? "rgba(240, 201, 94, 0.04)" : "rgba(64, 88, 165, 0.05)");
-    const colorGrid = themeToken("--chart-grid", isNight ? "rgba(255, 255, 255, 0.10)" : "rgba(57, 65, 89, 0.11)");
-    const colorReference = themeToken("--chart-reference", isNight ? "rgba(240, 201, 94, 0.28)" : "rgba(64, 88, 165, 0.28)");
-    const colorTextTertiary = themeToken("--chart-label", isNight ? "#bdb6a9" : "#626575");
+    const colorLineGlow = themeToken("--chart-line-glow", isNight ? "rgba(236, 195, 94, 0.24)" : "rgba(134, 92, 30, 0.22)");
+    const colorFillStrong = themeToken("--chart-fill-strong", isNight ? "rgba(236, 195, 94, 0.20)" : "rgba(134, 92, 30, 0.18)");
+    const colorFillSoft = themeToken("--chart-fill-soft", isNight ? "rgba(236, 195, 94, 0.04)" : "rgba(134, 92, 30, 0.04)");
+    const colorGrid = themeToken("--chart-grid", isNight ? "rgba(251, 246, 235, 0.10)" : "rgba(62, 48, 28, 0.11)");
+    const colorReference = themeToken("--chart-reference", isNight ? "rgba(236, 195, 94, 0.28)" : "rgba(134, 92, 30, 0.30)");
+    const colorTextTertiary = themeToken("--chart-label", isNight ? "#bfb4a0" : "#5f5548");
 
     const values = data.map(i => Number(i.rate_22k));
     const min0 = Math.min(...values);

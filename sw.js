@@ -1,11 +1,11 @@
 /**
  * ============================================================================
- * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 38)
+ * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 39)
  * Offline resilient app shell and network-first market data
  * ============================================================================
  */
 
-const CACHE_NAME = "gold-terminal-v38";
+const CACHE_NAME = "gold-terminal-v39";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -13,18 +13,18 @@ const STATIC_ASSETS = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
-  "./css/design-system.css?v=38",
-  "./css/navigation.css?v=38",
-  "./css/bento-grid.css?v=38",
-  "./css/upgrade.css?v=38",
-  "./js/app.js?v=38",
-  "./js/live-price-config.js?v=38",
-  "./js/local-tools.js?v=38",
-  "./js/ml-engine.js?v=38",
-  "./js/quant-risk.js?v=38",
-  "./js/scheme-optimizer.js?v=38",
-  "./js/share-cards.js?v=38",
-  "./js/audio-chimes.js?v=38"
+  "./css/design-system.css?v=39",
+  "./css/navigation.css?v=39",
+  "./css/bento-grid.css?v=39",
+  "./css/upgrade.css?v=39",
+  "./js/app.js?v=39",
+  "./js/live-price-config.js?v=39",
+  "./js/local-tools.js?v=39",
+  "./js/ml-engine.js?v=39",
+  "./js/quant-risk.js?v=39",
+  "./js/scheme-optimizer.js?v=39",
+  "./js/share-cards.js?v=39",
+  "./js/audio-chimes.js?v=39"
 ];
 
 self.addEventListener("install", event => {
