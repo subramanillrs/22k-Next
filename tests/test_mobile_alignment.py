@@ -94,10 +94,14 @@ def test_mobile_alignment():
     print("  ✓ [TEST 15] .masthead-inner enforces flex-wrap: nowrap preventing mobile multi-row splitting")
 
     # Service worker cache invalidation
+    import re
     sw_js = (BASE_DIR / "sw.js").read_text()
-    assert 'CACHE_NAME = "gold-terminal-v35"' in sw_js
+    cache_match = re.search(r'CACHE_NAME = "gold-terminal-v(\d+)"', sw_js)
+    assert cache_match, "sw.js must define CACHE_NAME = \"gold-terminal-v<N>\""
+    cache_version = cache_match.group(1)
     assert 'request.mode === "navigate"' in sw_js
-    print("  ✓ [TEST 16] sw.js enforces gold-terminal-v35 and network-first navigation policy")
+    assert f'./js/share-cards.js?v={cache_version}' in sw_js
+    print(f"  ✓ [TEST 16] sw.js enforces gold-terminal-v{cache_version} and network-first navigation policy")
 
     assert "padding-inline: var(--mobile-gutter);" in upgrade_css
     assert ".masthead .icon-btn { width: 44px; height: 44px; }" in upgrade_css
@@ -105,7 +109,7 @@ def test_mobile_alignment():
     assert "grid-template-columns: minmax(0, 1fr); gap: 12px;" in upgrade_css
     assert "padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));" in upgrade_css
     assert "--page-max: 960px;" in (BASE_DIR / "css/design-system.css").read_text()
-    assert 'src="js/share-cards.js?v=35"' in index_html
+    assert f'src="js/share-cards.js?v={cache_version}"' in index_html
     assert ".tab-btn span {\n    display: block;" in upgrade_css
     assert ".meter-metric-item span,\n  .port-metric span" in upgrade_css
     assert "|| 14145" not in app_js

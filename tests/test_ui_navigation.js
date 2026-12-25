@@ -78,6 +78,8 @@ if (typeof globalThis !== "undefined") {
   globalThis.window = window;
 }
 
+if (typeof print !== "function") var print = console.log;
+
 print("============================================================");
 print("TESTING 4-TAB DOCKED NAVIGATION & THEME FIDELITY");
 print("============================================================");

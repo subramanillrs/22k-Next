@@ -20,6 +20,8 @@ if (typeof require !== "undefined") {
   GoldMLEngine = this.GoldMLEngine;
 }
 
+if (typeof print !== "function") var print = console.log;
+
 print("============================================================");
 print("TESTING CLIENTSIDE MACHINE LEARNING & QUANT RISK ENGINE");
 print("============================================================");

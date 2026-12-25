@@ -42,7 +42,10 @@ jobs:
 
       - name: Run client, calculator, and Worker tests
         run: |
-          node -e 'global.print = console.log; require("./tests/test_ml_engine.js"); require("./tests/test_schemes.js"); require("./tests/test_ui_navigation.js"); require("./tests/test_feature_parity.js")'
+          node tests/test_ml_engine.js
+          node tests/test_schemes.js
+          node tests/test_ui_navigation.js
+          node tests/test_feature_parity.js
           node tests/test_local_tools.js
           node tests/test_live_price_worker.mjs
 

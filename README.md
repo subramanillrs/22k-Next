@@ -59,10 +59,13 @@ Chennai-22k-gold-next/
 │   ├── test_ui_navigation.js     # 4-tab docked routing & theme test suite
 │   ├── test_local_tools.js       # Preset/backup validation and merge tests
 │   ├── test_live_price_worker.mjs # Minute-check parsing and confirmation tests
-│   └── test_quant_pipeline.py    # Python pipeline & bootstrap regression suite
+│   ├── test_feature_parity.js   # Feature parity & formula accuracy tests
+│   ├── test_mobile_alignment.py # Responsive alignment & asset-version tests
+│   └── test_quant_pipeline.py   # Python pipeline & bootstrap regression suite
 ├── index.html                    # 4-tab docked application shell
-├── sw.js                         # Offline Service Worker (cache version 34)
+├── sw.js                         # Offline Service Worker (cache v36)
 ├── manifest.webmanifest          # PWA manifest
+├── check_history_gaps.py         # Historical dataset integrity auditor
 ├── update_gold.py                # Automated multi-source ingestion & quant pipeline
 └── workers/live-prices/          # Optional Cloudflare four-minute source checker + KV feed
 ```
@@ -77,17 +80,26 @@ Run all test suites locally:
 # Backend Pipeline & Quant Tests
 python3 tests/test_quant_pipeline.py
 
+# Responsive Alignment & Cache Version Tests
+python3 tests/test_mobile_alignment.py
+
+# Historical Data Integrity Audit
+python3 check_history_gaps.py data/history.json
+
 # Machine Learning & Risk Engine Tests
-/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc tests/test_ml_engine.js
+node tests/test_ml_engine.js
 
 # Scheme Optimizer & Newton-Raphson XIRR Tests
-/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc tests/test_schemes.js
+node tests/test_schemes.js
 
 # Navigation & Theme Fidelity Tests
-/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc tests/test_ui_navigation.js
+node tests/test_ui_navigation.js
+
+# Feature Parity & Formula Accuracy Tests
+node tests/test_feature_parity.js
 
 # Local calculator presets & portfolio backup tests
-/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc tests/test_local_tools.js
+node tests/test_local_tools.js
 
 # Cloudflare scheduled-check parser and source-agreement tests
 node tests/test_live_price_worker.mjs

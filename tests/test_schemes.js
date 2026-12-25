@@ -20,6 +20,8 @@ if (typeof require !== "undefined") {
   SchemeOptimizer = this.SchemeOptimizer;
 }
 
+if (typeof print !== "function") var print = console.log;
+
 print("============================================================");
 print("TESTING GOLD SCHEME & XIRR OPTIMIZER");
 print("============================================================");
