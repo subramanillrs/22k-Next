@@ -140,6 +140,7 @@
       if (metaDark) metaDark.setAttribute("content", color);
 
       renderInteractiveChart();
+      renderHomeChart();
       return active;
     }
 
@@ -311,6 +312,8 @@
         renderAnalyticsView();
         renderInteractiveChart();
         renderHistoryTable();
+        renderHomeChart();
+        updateHomeGlance();
       }
     } catch (e) {
       console.warn("History fetch:", e);
@@ -2180,6 +2183,8 @@
     boot("price watchdog", initTargetWatchdog);
     boot("sharing", initShareButtons);
     boot("quick actions", initQuickActions);
+    boot("home mobile UI", initHomeMobileUI);
+    boot("weight slider", initWeightSlider);
     boot("live refresh", initLiveRefresh);
     boot("price-dependent placeholder state", () => {
       calculate();
@@ -2187,6 +2192,8 @@
       calculateOldGoldMelt();
       calculateGoldSchemeVsSip();
       renderPortfolio();
+      renderHomeChart();
+      updateHomeGlance();
     });
 
     // Au Coin chime on brand badge tap
@@ -2203,5 +2210,200 @@
 
     boot("market data", () => { void loadMarketData(); });
   });
+
+  // ==========================================================================
+  // MOBILE-FIRST HOME CHART STAGE, SMART GLANCE & CALC SLIDER
+  // ==========================================================================
+  let homeChartRange = "30";
+  let homeChartScrubIdx = -1;
+
+  function getDailySeriesForRange(range) {
+    const raw = Array.isArray(state.history) ? state.history : [];
+    const byDate = new Map();
+    for (const row of raw) {
+      const d = String(row && row.date || "").slice(0, 10);
+      const r = Number(row && row.rate_22k);
+      if (!d || !isValidGoldRate(r)) continue;
+      byDate.set(d, { date: d, rate: r });
+    }
+    const all = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+    if (!all.length) return [];
+    if (range === "all") return all;
+    const days = Number(range) || 30;
+    return all.slice(-Math.max(2, days));
+  }
+
+  function renderHomeChart() {
+    const wrap = $("homeChartSvgWrap");
+    const lblEl = $("homeChartLabel");
+    const deltaEl = $("homeChartDelta");
+    const lowEl = $("homeChartLow");
+    const highEl = $("homeChartHigh");
+    if (!wrap) return;
+
+    const pts = getDailySeriesForRange(homeChartRange);
+    if (pts.length < 2) {
+      if (deltaEl) deltaEl.textContent = "Loading…";
+      return;
+    }
+
+    const rates = pts.map(p => p.rate);
+    const min = Math.min(...rates);
+    const max = Math.max(...rates);
+    const span = Math.max(1, max - min);
+    const W = 340, H = 108, pad = 10;
+    const coords = pts.map((p, i) => [
+      pad + (i / (pts.length - 1)) * (W - pad * 2),
+      pad + (1 - (p.rate - min) / span) * (H - pad * 2)
+    ]);
+    const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+    const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${H} L${coords[0][0].toFixed(1)},${H} Z`;
+    const isNight = document.documentElement.getAttribute("data-theme") === "oled";
+    const stroke = isNight ? "#f6c959" : "#8c5c00";
+    const idx = (homeChartScrubIdx >= 0 && homeChartScrubIdx < pts.length) ? homeChartScrubIdx : pts.length - 1;
+    const focus = coords[idx];
+    const rLabel = homeChartRange === "all" ? "ALL" : (homeChartRange === "365" ? "1Y" : `${homeChartRange}D`);
+
+    const startRate = pts[0].rate;
+    const curRate = pts[idx].rate;
+    const diff = curRate - startRate;
+    const pct = ((diff / startRate) * 100).toFixed(1);
+    if (lblEl) {
+      lblEl.textContent = homeChartScrubIdx >= 0
+        ? `${dateText(pts[idx].date)} · Inspecting`
+        : `${rLabel} Trend · Drag to inspect`;
+    }
+    if (deltaEl) {
+      const sign = diff >= 0 ? "+" : "-";
+      deltaEl.innerHTML = homeChartScrubIdx >= 0
+        ? `${formatMoney(curRate)} <span class="lg-pct">${diff >= 0 ? "+" : ""}${pct}%</span>`
+        : `${sign}${formatMoney(Math.abs(diff))} <span class="lg-pct">${diff >= 0 ? "+" : ""}${pct}%</span>`;
+    }
+    if (lowEl) lowEl.textContent = `Low ${formatMoney(min)}`;
+    if (highEl) highEl.textContent = `High ${formatMoney(max)}`;
+
+    wrap.innerHTML = `
+      <svg id="homeTrendSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="22K gold ${rLabel} trend">
+        <defs>
+          <linearGradient id="homeChartGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${stroke}" stop-opacity="${isNight ? "0.34" : "0.24"}"/>
+            <stop offset="100%" stop-color="${stroke}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#homeChartGrad)"/>
+        <path d="${linePath}" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${homeChartScrubIdx >= 0 ? `<line x1="${focus[0].toFixed(1)}" y1="6" x2="${focus[0].toFixed(1)}" y2="${H - 4}" stroke="${stroke}" stroke-dasharray="3 3" opacity="0.55"/>` : ""}
+        <circle cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="6" fill="${stroke}" opacity="0.26"/>
+        <circle cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="3.2" fill="${stroke}"/>
+      </svg>
+    `;
+
+    const svg = $("homeTrendSvg");
+    if (svg) {
+      const scrub = (ev) => {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        const pctX = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+        const nextIdx = Math.round(pctX * (pts.length - 1));
+        if (nextIdx !== homeChartScrubIdx) {
+          homeChartScrubIdx = nextIdx;
+          renderHomeChart();
+        }
+      };
+      const end = () => {
+        if (homeChartScrubIdx !== -1) {
+          homeChartScrubIdx = -1;
+          renderHomeChart();
+        }
+      };
+      svg.addEventListener("pointerdown", scrub);
+      svg.addEventListener("pointermove", scrub);
+      svg.addEventListener("pointerleave", end);
+      svg.addEventListener("pointercancel", end);
+    }
+  }
+
+  function updateHomeGlance() {
+    const rate = currentMarketRate();
+    const billEl = $("homeQuickBill");
+    if (billEl && rate) {
+      const fair8 = Math.round(rate * 8 * 1.08 * 1.03);
+      billEl.textContent = formatMoney(fair8);
+    }
+    const sigEl = $("homeBuySignal");
+    const subEl = $("homeBuySub");
+    const badge = $("actionDecisionBadge");
+    if (sigEl && badge && badge.textContent) {
+      const txt = badge.textContent.trim();
+      sigEl.textContent = txt.length > 18 ? txt.replace("ON DIP", "DIP").slice(0, 18) : txt;
+      sigEl.style.color = badge.classList.contains("up")
+        ? "var(--good)"
+        : badge.classList.contains("down")
+          ? "var(--bad)"
+          : "var(--ink-primary)";
+    }
+    const rsi = $("rsiValText");
+    if (subEl && rsi && rsi.textContent) {
+      subEl.textContent = `RSI ${rsi.textContent.trim()} · Details →`;
+    }
+  }
+
+  function initHomeMobileUI() {
+    const rangeBtns = document.querySelectorAll(".lg-range-btn[data-home-range]");
+    rangeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        homeChartRange = btn.getAttribute("data-home-range") || "30";
+        homeChartScrubIdx = -1;
+        rangeBtns.forEach(b => b.classList.toggle("active", b === btn));
+        renderHomeChart();
+      });
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-jump-tab");
+        const navBtn = document.querySelector(`.tab-btn[data-tab="${t}"]`);
+        if (navBtn) navBtn.click();
+      });
+    });
+  }
+
+  function initWeightSlider() {
+    const slider = $("weightSlider");
+    const valEl = $("weightSliderVal");
+    const weightInput = $("weight");
+    const sliderWrap = $("weightSliderWrap");
+    if (!slider || !weightInput) return;
+
+    const syncLabel = (v) => {
+      if (valEl) valEl.textContent = `${Number(v)} g`;
+    };
+    syncLabel(weightInput.value || slider.value);
+
+    slider.addEventListener("input", () => {
+      weightInput.value = slider.value;
+      syncLabel(slider.value);
+      weightInput.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    weightInput.addEventListener("input", () => {
+      const n = Number(weightInput.value);
+      if (Number.isFinite(n) && n >= 1 && n <= 40) slider.value = String(n);
+      syncLabel(weightInput.value || 0);
+    });
+    document.querySelectorAll("#weightChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const v = Number(chip.getAttribute("data-val"));
+        if (Number.isFinite(v) && v >= 1 && v <= 40) {
+          slider.value = String(v);
+          syncLabel(v);
+        }
+      });
+    });
+    document.querySelectorAll(".calc-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (sliderWrap) sliderWrap.style.display = btn.getAttribute("data-mode") === "grams" ? "none" : "";
+      });
+    });
+  }
 
 })();

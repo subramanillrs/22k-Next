@@ -21,11 +21,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
 
 <!-- Modular Style Architecture -->
-<link rel="stylesheet" href="css/design-system.css?v=42">
-<link rel="stylesheet" href="css/navigation.css?v=42">
-<link rel="stylesheet" href="css/bento-grid.css?v=42">
-<link rel="stylesheet" href="css/upgrade.css?v=42">
-<link rel="stylesheet" href="css/liquid-glass.css?v=42">
+<link rel="stylesheet" href="css/design-system.css?v=43">
+<link rel="stylesheet" href="css/navigation.css?v=43">
+<link rel="stylesheet" href="css/bento-grid.css?v=43">
+<link rel="stylesheet" href="css/upgrade.css?v=43">
+<link rel="stylesheet" href="css/liquid-glass.css?v=43">
 
 <title>Chennai 22K Gold Terminal Next | Institutional MJDMA Benchmark & ML Forecast</title>
 <script id="gold-bootstrap" type="application/json">
@@ -117,144 +117,164 @@
         </p>
       </div>
 
-      <section class="daily-snapshot" aria-label="Today's recorded price range">
-        <div><span data-i18n="daily.low">Today’s low</span><strong id="dailyLow">—</strong></div>
-        <div><span data-i18n="daily.high">Today’s high</span><strong id="dailyHigh">—</strong></div>
-        <div><span data-i18n="daily.close">vs previous close</span><strong id="dailyChange">—</strong></div>
-        <small id="dailyRangeNote" aria-live="polite">Updates when today’s fixes are published</small>
+      <!-- Inline Interactive Home Chart Stage -->
+      <section class="lg-home-chart" id="homeChartStage" aria-label="22K Gold price trend">
+        <div class="lg-chart-head">
+          <div class="lg-chart-stat">
+            <span class="lg-chart-label" id="homeChartLabel">30D Trend · Drag to inspect</span>
+            <strong class="lg-chart-delta" id="homeChartDelta">—</strong>
+          </div>
+          <div class="lg-range-pills" role="group" aria-label="Home chart range">
+            <button type="button" class="lg-range-btn" data-home-range="7">7D</button>
+            <button type="button" class="lg-range-btn active" data-home-range="30">30D</button>
+            <button type="button" class="lg-range-btn" data-home-range="365">1Y</button>
+            <button type="button" class="lg-range-btn" data-home-range="all">ALL</button>
+          </div>
+        </div>
+        <div id="homeChartSvgWrap" class="lg-chart-svg-wrap"></div>
+        <div class="lg-chart-bounds">
+          <span id="homeChartLow">Low —</span>
+          <span id="homeChartHigh">High —</span>
+        </div>
       </section>
 
-      <!-- Bento Grid Layout -->
-      <div class="bento-grid">
-        
-        <!-- Bento 1: Fix Timeline -->
-        <div class="bento-card full-width">
-          <div class="card-label-row fix-timeline-head">
-            <span class="card-label">Today's Market Fix Timeline</span>
-            <span class="status-indicator" id="timingStatusBadgeText" style="padding: 2px 7px; font-size: 11px;">Checking feed…</span>
+      <!-- Single Horizontal Snap-Scroll Glass Ribbon (Fixes, Purity, Local Spreads & TN Hubs) -->
+      <div class="lg-ribbon-wrap">
+        <div class="lg-ribbon-head">
+          <span>Fixes, Purity &amp; TN Hubs</span>
+          <span>Swipe →</span>
+        </div>
+        <div class="lg-snap-ribbon" role="region" aria-label="Fixes, purity rates, and Tamil Nadu city hubs">
+          <div class="lg-snap-tile fix-chip" id="amFixChip">
+            <span class="lg-tile-k">AM Fix</span>
+            <strong class="lg-tile-v" id="amFixRate">—</strong>
+            <span class="lg-tile-s" id="amFixTime">Morning</span>
           </div>
-          <div class="fix-chips-wrap">
-            <div class="fix-chip" id="amFixChip">
-              <span class="fix-chip-title">Morning Fix (AM)</span>
-              <span class="fix-chip-rate" id="amFixRate">₹ 14,270</span>
-              <span class="fix-chip-time" id="amFixTime">Previous close</span>
-            </div>
-            <div class="fix-chip confirmed" id="pmFixChip">
-              <span class="fix-chip-title">Evening Fix (PM)</span>
-              <span class="fix-chip-rate" id="pmFixRate">₹ 14,145</span>
-              <span class="fix-chip-time" id="pmFixTime">Latest update</span>
-            </div>
+          <div class="lg-snap-tile fix-chip confirmed" id="pmFixChip">
+            <span class="lg-tile-k">PM Fix</span>
+            <strong class="lg-tile-v" id="pmFixRate">—</strong>
+            <span class="lg-tile-s" id="pmFixTime">Latest</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">24K Pure</span>
+            <strong class="lg-tile-v" id="purity24k">—</strong>
+            <span class="lg-tile-s">99.9% Fine</span>
+          </div>
+          <div class="lg-snap-tile lg-tile-highlight">
+            <span class="lg-tile-k">22K Hallmark</span>
+            <strong class="lg-tile-v" id="purity22k">—</strong>
+            <span class="lg-tile-s">91.6% MJDMA</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">18K Gold</span>
+            <strong class="lg-tile-v" id="purity18k">—</strong>
+            <span class="lg-tile-s">75.0% Stud</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">Sowcarpet</span>
+            <strong class="lg-tile-v" id="sowcarpetWholesaleVal">—</strong>
+            <span class="lg-tile-s" id="sowcarpetDiscountPct" style="color: var(--good);">Wholesale</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">T. Nagar</span>
+            <strong class="lg-tile-v" id="retailShowroomVal">—</strong>
+            <span class="lg-tile-s" id="retailShowroomSpreadVal" style="color: var(--gold-primary);">Showroom</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">Salem</span>
+            <strong class="lg-tile-v" id="salemRate">—</strong>
+            <span class="lg-tile-s" id="salemBasis">-₹10/g disc</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">Coimbatore</span>
+            <strong class="lg-tile-v" id="cbeRate">—</strong>
+            <span class="lg-tile-s" id="cbeBasis">-₹15/g disc</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">Madurai</span>
+            <strong class="lg-tile-v" id="maduraiRate">—</strong>
+            <span class="lg-tile-s" id="maduraiBasis" style="color: var(--bad);">+₹15/g prem</span>
+          </div>
+          <div class="lg-snap-tile">
+            <span class="lg-tile-k">Trichy</span>
+            <strong class="lg-tile-v" id="trichyRate">—</strong>
+            <span class="lg-tile-s" id="trichyBasis">-₹5/g disc</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact 2-Column Smart Glance Row -->
+      <div class="lg-glance-grid">
+        <button type="button" class="lg-glance-tile" data-jump-tab="analytics">
+          <span class="lg-tile-k">Buy Signal</span>
+          <strong class="lg-glance-val" id="homeBuySignal">Checking…</strong>
+          <span class="lg-tile-s" id="homeBuySub">Full analytics →</span>
+        </button>
+        <button type="button" class="lg-glance-tile" data-jump-tab="calc">
+          <span class="lg-tile-k">8g Plain Bill</span>
+          <strong class="lg-glance-val lg-accent" id="homeQuickBill">—</strong>
+          <span class="lg-tile-s">8% VA + 3% GST →</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Drawer 1: Today's Range & Fix Timing -->
+      <details class="lg-drawer">
+        <summary>
+          <span>Today’s range &amp; fix timing</span>
+          <span class="lg-drawer-chevron">▸</span>
+        </summary>
+        <div class="lg-drawer-body">
+          <section class="daily-snapshot lg-snapshot-inner" aria-label="Today's recorded price range">
+            <div><span data-i18n="daily.low">Today’s low</span><strong id="dailyLow">—</strong></div>
+            <div><span data-i18n="daily.high">Today’s high</span><strong id="dailyHigh">—</strong></div>
+            <div><span data-i18n="daily.close">vs previous close</span><strong id="dailyChange">—</strong></div>
+            <small id="dailyRangeNote" aria-live="polite">Updates when today’s fixes are published</small>
+          </section>
+          <div class="lg-meta-row">
+            <span class="status-indicator" id="timingStatusBadgeText" style="padding: 2px 8px; font-size: 11px;">Checking feed…</span>
           </div>
           <div class="next-fix-line" id="nextFixLine">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span id="nextFixText">Next Fix Prediction: Tomorrow ~09:53 AM (Gaussian KDE)</span>
+            <span id="nextFixText">Next Fix Prediction: Tomorrow ~09:53 AM</span>
           </div>
         </div>
+      </details>
 
-        <!-- Bento 2: Purity Benchmarks -->
-        <div class="bento-card full-width">
-          <div class="card-label-row">
-            <span class="card-label">Purity Benchmarks</span>
-            <span class="card-sub-label">Official MJDMA Ratio</span>
-          </div>
-          <div class="purity-row-bento">
-            <div class="purity-col">
-              <span class="purity-carat">24K Gold</span>
-              <div class="purity-rate" id="purity24k">₹ 15,431</div>
-              <span class="purity-fineness">99.9% Pure</span>
-            </div>
-            <div class="purity-col highlight">
-              <span class="purity-carat">22K Sovereign</span>
-              <div class="purity-rate" id="purity22k">₹ 14,145</div>
-              <span class="purity-fineness">91.6% Hallmark</span>
-            </div>
-            <div class="purity-col">
-              <span class="purity-carat">18K Jewellery</span>
-              <div class="purity-rate" id="purity18k">₹ 11,582</div>
-              <span class="purity-fineness">75.0% Diamond</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bento 3: Submarket Basis & Regional Parity -->
-        <div class="bento-card full-width">
-          <div class="card-label-row">
-            <span class="card-label">Local Market Spreads</span>
-            <span class="status-indicator" style="font-size: 11px; color: var(--gold-primary);">Estimated spread</span>
-          </div>
-          <div class="basis-grid">
-            <div class="basis-box">
-              <span class="basis-title">Sowcarpet Wholesale</span>
-              <div class="basis-rate" id="sowcarpetWholesaleVal">₹ 14,100</div>
-              <span class="basis-sub" style="color: var(--good);" id="sowcarpetDiscountPct">-₹ 45/g (-0.32%) Bullion Disc</span>
-            </div>
-            <div class="basis-box">
-              <span class="basis-title">T. Nagar Showroom</span>
-              <div class="basis-rate" id="retailShowroomVal">₹ 14,325</div>
-              <span class="basis-sub" style="color: var(--gold-primary);" id="retailShowroomSpreadVal">+₹ 180/g (+1.27%) Retail Markup</span>
-            </div>
-          </div>
-          <div class="arbitrage-spread-line" id="arbitrageSpreadVal">
-            Wholesale-to-Retail Value Chain Spread: <strong>₹ 225/g</strong>
-          </div>
-
-          <!-- Regional Basis Parity Carousel -->
-          <div class="card-label-row" style="margin-top: 6px;">
-            <span class="card-label">Regional Basis Parity (Tamil Nadu Hubs)</span>
-            <span class="hubs-swipe-hint" style="font-size: var(--fs-3xs); color: var(--gold-primary);">← Swipe Hubs →</span>
-          </div>
-          <div class="carousel-track">
-            <div class="carousel-item">
-              <span class="city-name">Salem</span>
-              <span class="city-rate" id="salemRate">₹ 14,135</span>
-              <span class="city-basis" id="salemBasis">(-₹10/g Discount)</span>
-            </div>
-            <div class="carousel-item">
-              <span class="city-name">Coimbatore</span>
-              <span class="city-rate" id="cbeRate">₹ 14,130</span>
-              <span class="city-basis" id="cbeBasis">(-₹15/g Discount)</span>
-            </div>
-            <div class="carousel-item">
-              <span class="city-name">Madurai</span>
-              <span class="city-rate" id="maduraiRate">₹ 14,160</span>
-              <span class="city-basis" id="maduraiBasis" style="color: var(--bad);">(+₹15/g Premium)</span>
-            </div>
-            <div class="carousel-item">
-              <span class="city-name">Tiruchirappalli</span>
-              <span class="city-rate" id="trichyRate">₹ 14,140</span>
-              <span class="city-basis" id="trichyBasis">(-₹5/g Discount)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bento 4: National Wholesale IBJA Spread & Consensus -->
-        <div class="bento-card full-width">
-          <div class="card-label-row">
-            <span class="card-label">National Spot vs Retail Fix</span>
-            <span class="confidence-badge" id="consensusBadge" style="font-size: 8.5px; color: var(--gold-primary);">
-              <span id="consensusBadgeText">100% Multi-Source Confidence</span>
+      <!-- Collapsible Drawer 2: National Spot, Spreads & Risk -->
+      <details class="lg-drawer">
+        <summary>
+          <span>National spot, spreads &amp; risk</span>
+          <span class="lg-drawer-chevron">▸</span>
+        </summary>
+        <div class="lg-drawer-body">
+          <div class="lg-meta-row">
+            <span class="confidence-badge" id="consensusBadge" style="font-size: 11px; color: var(--gold-primary);">
+              <span id="consensusBadgeText">Multi-Source Verified</span>
             </span>
           </div>
           <div class="national-spread-grid">
             <div class="national-col">
               <div class="national-label">IBJA 24K Spot</div>
-              <div class="national-val" id="ibja24k">₹ 15,277</div>
-              <div class="national-sub">22K: <strong id="ibja22k">₹ 14,004</strong></div>
+              <div class="national-val" id="ibja24k">—</div>
+              <div class="national-sub">22K: <strong id="ibja22k">—</strong></div>
             </div>
             <div class="national-col">
-              <div class="national-label">Chennai Retail Spread</div>
-              <div class="national-val" style="color: var(--gold-primary);" id="retailSpreadVal">+₹ 141/g</div>
-              <div class="national-sub" id="retailSpreadPct">+1.01% Premium</div>
+              <div class="national-label">Chennai Spread</div>
+              <div class="national-val" style="color: var(--gold-primary);" id="retailSpreadVal">—</div>
+              <div class="national-sub" id="retailSpreadPct">—</div>
             </div>
             <div class="national-col">
-              <div class="national-label">Quantitative Risk</div>
-              <div class="national-val" id="realizedVol">σ₃₀d: 16.26%</div>
-              <div class="national-sub">VaR: <strong id="varExposure">₹ 238/g</strong></div>
+              <div class="national-label">30D Risk</div>
+              <div class="national-val" id="realizedVol">—</div>
+              <div class="national-sub">VaR: <strong id="varExposure">—</strong></div>
             </div>
           </div>
+          <div class="arbitrage-spread-line" id="arbitrageSpreadVal">
+            Wholesale-to-Retail Value Chain Spread: <strong>—</strong>
+          </div>
         </div>
+      </details>
 
-      </div>
     </section>
 
     <!-- ====================================================================
@@ -552,15 +572,6 @@
           <span style="font-size: var(--fs-3xs); color: var(--gold-primary);">Official 3% GST Included</span>
         </div>
 
-        <div class="preset-tools" aria-label="Saved calculator setups">
-          <label for="calcPreset" data-i18n="calc.saved">Saved setup</label>
-          <select id="calcPreset" class="calc-input" aria-label="Load a saved calculator setup">
-            <option value="" data-i18n="calc.choose">Choose a setup…</option>
-          </select>
-          <input id="calcPresetName" class="calc-input" type="text" maxlength="32" placeholder="Name this setup" aria-label="Name this setup">
-          <button id="saveCalcPreset" type="button" class="chip" data-i18n="calc.save">Save setup</button>
-        </div>
-
         <!-- Segmented Mode (By Weight vs By Budget) -->
         <div class="calc-segmented-mode">
           <button class="calc-mode-btn active" type="button" data-mode="value" data-i18n="calc.weightMode">By Weight</button>
@@ -569,6 +580,15 @@
             <option value="value" selected>Calculate Price for Weight</option>
             <option value="grams">Calculate Weight for Budget</option>
           </select>
+        </div>
+
+        <!-- Tactile Liquid Glass Weight Slider (OnePlus 13R thumb control) -->
+        <div class="lg-slider-box" id="weightSliderWrap">
+          <div class="lg-slider-head">
+            <span class="calc-group-label" style="margin:0;">Slide ornament weight</span>
+            <strong id="weightSliderVal" class="num">8 g</strong>
+          </div>
+          <input type="range" id="weightSlider" class="lg-glass-slider" min="1" max="40" step="0.5" value="8" aria-label="Ornament weight slider in grams">
         </div>
 
         <!-- Weight Presets -->
@@ -592,6 +612,23 @@
             <button class="chip" data-val="16.0" type="button">Antique · 16%</button>
           </div>
         </div>
+
+        <details class="lg-drawer lg-drawer-compact">
+          <summary>
+            <span data-i18n="calc.saved">Saved setups</span>
+            <span class="lg-drawer-chevron">▸</span>
+          </summary>
+          <div class="lg-drawer-body">
+            <div class="preset-tools" aria-label="Saved calculator setups">
+              <label for="calcPreset" data-i18n="calc.saved">Saved setup</label>
+              <select id="calcPreset" class="calc-input" aria-label="Load a saved calculator setup">
+                <option value="" data-i18n="calc.choose">Choose a setup…</option>
+              </select>
+              <input id="calcPresetName" class="calc-input" type="text" maxlength="32" placeholder="Name this setup" aria-label="Name this setup">
+              <button id="saveCalcPreset" type="button" class="chip" data-i18n="calc.save">Save setup</button>
+            </div>
+          </div>
+        </details>
 
         <!-- Input Grid Form -->
         <div class="calc-grid-form">
@@ -1078,14 +1115,14 @@
   </script>
 
   <!-- Modular Scripts -->
-  <script src="js/audio-chimes.js?v=42"></script>
-  <script src="js/ml-engine.js?v=42"></script>
-  <script src="js/quant-risk.js?v=42"></script>
-  <script src="js/scheme-optimizer.js?v=42"></script>
-  <script src="js/share-cards.js?v=42"></script>
-  <script src="js/local-tools.js?v=42"></script>
-  <script src="js/live-price-config.js?v=42"></script>
-  <script src="js/app.js?v=42"></script>
+  <script src="js/audio-chimes.js?v=43"></script>
+  <script src="js/ml-engine.js?v=43"></script>
+  <script src="js/quant-risk.js?v=43"></script>
+  <script src="js/scheme-optimizer.js?v=43"></script>
+  <script src="js/share-cards.js?v=43"></script>
+  <script src="js/local-tools.js?v=43"></script>
+  <script src="js/live-price-config.js?v=43"></script>
+  <script src="js/app.js?v=43"></script>
 
   <!-- Service Worker Registration -->
   <script>
