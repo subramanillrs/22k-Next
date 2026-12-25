@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090806" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f5fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04060a" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Chennai 22K Gold Terminal Next — Institutional MJDMA benchmark, ML multi-horizon price forecasting, real-time jewellery cost estimator & quant risk analytics.">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,10 +21,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
 
 <!-- Modular Style Architecture -->
-<link rel="stylesheet" href="css/design-system.css?v=40">
-<link rel="stylesheet" href="css/navigation.css?v=40">
-<link rel="stylesheet" href="css/bento-grid.css?v=40">
-<link rel="stylesheet" href="css/upgrade.css?v=40">
+<link rel="stylesheet" href="css/design-system.css?v=42">
+<link rel="stylesheet" href="css/navigation.css?v=42">
+<link rel="stylesheet" href="css/bento-grid.css?v=42">
+<link rel="stylesheet" href="css/upgrade.css?v=42">
+<link rel="stylesheet" href="css/liquid-glass.css?v=42">
 
 <title>Chennai 22K Gold Terminal Next | Institutional MJDMA Benchmark & ML Forecast</title>
 <script id="gold-bootstrap" type="application/json">
@@ -1008,6 +1009,33 @@
     <button class="btn-primary" id="modalSetAlarmBtn" type="button">Activate Watchdog Alarm</button>
   </div>
 
+  <!-- Modal Bottom Sheet: Quick Actions (OnePlus 13R one-thumb reach) -->
+  <div class="modal-sheet" id="quickActionsSheet" role="dialog" aria-modal="true" aria-labelledby="quickActionsTitle" aria-hidden="true" inert>
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title" id="quickActionsTitle">Quick Actions</h3>
+      <button class="sheet-close-btn" id="closeQuickActionsBtn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="quick-actions-grid">
+      <button class="quick-action-tile" type="button" data-quick-action="calc">
+        <strong>Showroom Bill</strong>
+        <small>Live VA &amp; 3% GST</small>
+      </button>
+      <button class="quick-action-tile" type="button" data-quick-action="alert">
+        <strong>Price Alert</strong>
+        <small>Dip threshold watchdog</small>
+      </button>
+      <button class="quick-action-tile" type="button" data-quick-action="share">
+        <strong>Share Quote</strong>
+        <small>High-DPI snapshot card</small>
+      </button>
+      <button class="quick-action-tile" type="button" data-quick-action="chime">
+        <strong>22K Coin Chime</strong>
+        <small>5420Hz Au resonance</small>
+      </button>
+    </div>
+  </div>
+
   <!-- Floating Liquid Glass Bottom Navigation Dock -->
   <nav class="bottom-dock" aria-label="Main Navigation">
     <button class="tab-btn active" data-tab="market" type="button" aria-controls="view-market" aria-current="page">
@@ -1027,6 +1055,7 @@
       <span data-i18n="nav.schemes">Schemes</span>
     </button>
   </nav>
+  <button class="quick-orb" id="quickActionsOrb" type="button" aria-label="Open Quick Actions" aria-controls="quickActionsSheet" aria-expanded="false">+</button>
 
   <!-- Keep tab navigation usable if an optional app bundle fails to load. -->
   <script>
@@ -1049,14 +1078,14 @@
   </script>
 
   <!-- Modular Scripts -->
-  <script src="js/audio-chimes.js?v=40"></script>
-  <script src="js/ml-engine.js?v=40"></script>
-  <script src="js/quant-risk.js?v=40"></script>
-  <script src="js/scheme-optimizer.js?v=40"></script>
-  <script src="js/share-cards.js?v=40"></script>
-  <script src="js/local-tools.js?v=40"></script>
-  <script src="js/live-price-config.js?v=40"></script>
-  <script src="js/app.js?v=40"></script>
+  <script src="js/audio-chimes.js?v=42"></script>
+  <script src="js/ml-engine.js?v=42"></script>
+  <script src="js/quant-risk.js?v=42"></script>
+  <script src="js/scheme-optimizer.js?v=42"></script>
+  <script src="js/share-cards.js?v=42"></script>
+  <script src="js/local-tools.js?v=42"></script>
+  <script src="js/live-price-config.js?v=42"></script>
+  <script src="js/app.js?v=42"></script>
 
   <!-- Service Worker Registration -->
   <script>

@@ -1,0 +1,554 @@
+/* ============================================================================
+   CHENNAI 22K GOLD NEXT — LIQUID GLASS (ONEPLUS 13R EDITION)
+   True translucent layered glass over refractive Day Silk & ProXDR AMOLED
+   Night backdrops. Tuned for 6.78" 20:9 flat 120Hz displays (~412x915 CSS).
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+  --lg-blur: 24px;
+  --lg-sat: 185%;
+  --lg-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
+  --lg-surface-strong: linear-gradient(165deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.64) 100%);
+  --lg-surface-tile: rgba(255, 255, 255, 0.56);
+  --lg-border: rgba(255, 255, 255, 0.84);
+  --lg-border-outer: rgba(15, 23, 42, 0.08);
+  --lg-highlight: rgba(255, 255, 255, 0.96);
+  --lg-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22);
+  --lg-shadow-strong: 0 18px 42px -16px rgba(15, 23, 42, 0.24);
+  --lg-orb-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(247, 240, 224, 0.78));
+  --lg-dock-active: rgba(255, 255, 255, 0.92);
+  --lg-dock-active-shadow: inset 0 1px 0 #ffffff, 0 5px 14px -6px rgba(15, 23, 42, 0.26);
+
+  /* Override semantic tokens for high-contrast Daylight Glass */
+  --bg-canvas: #f2f5fb;
+  --surface-ground: rgba(255, 255, 255, 0.48);
+  --surface-raised: rgba(255, 255, 255, 0.78);
+  --surface-sunken: rgba(15, 23, 42, 0.06);
+  --surface-hero: rgba(255, 255, 255, 0.78);
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --ink-faint: #526074;
+  --ink-on-hero: #0f172a;
+  --masthead-bg: transparent;
+  --masthead-ink: #0f172a;
+  --masthead-gold: #8c5c00;
+  --brand-primary: #8c5c00;
+  --brand-deep: #6f4800;
+  --brand-tint: rgba(245, 191, 66, 0.20);
+  --brand-on-container: #3a2600;
+  --gold-primary: var(--brand-primary);
+  --gold-deep: var(--brand-deep);
+  --gold-tint: var(--brand-tint);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --chart-line: #8c5c00;
+  --chart-line-glow: rgba(140, 92, 0, 0.24);
+  --chart-fill-strong: rgba(217, 155, 38, 0.24);
+  --chart-fill-soft: rgba(217, 155, 38, 0.02);
+  --chart-grid: rgba(15, 23, 42, 0.09);
+  --chart-label: #475569;
+  --chart-reference: rgba(140, 92, 0, 0.30);
+  --good: #166534;
+  --good-bg: rgba(22, 163, 74, 0.14);
+  --good-border: rgba(22, 163, 74, 0.28);
+  --bad: #991b1b;
+  --bad-bg: rgba(220, 38, 38, 0.12);
+  --bad-border: rgba(220, 38, 38, 0.26);
+}
+
+html[data-theme="oled"] {
+  color-scheme: dark;
+  --lg-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --lg-surface-strong: linear-gradient(165deg, rgba(20, 26, 40, 0.80) 0%, rgba(10, 14, 24, 0.70) 100%);
+  --lg-surface-tile: rgba(255, 255, 255, 0.06);
+  --lg-border: rgba(255, 255, 255, 0.15);
+  --lg-border-outer: rgba(255, 255, 255, 0.08);
+  --lg-highlight: rgba(255, 255, 255, 0.22);
+  --lg-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.78);
+  --lg-shadow-strong: 0 20px 44px -16px rgba(0, 0, 0, 0.86);
+  --lg-orb-bg: linear-gradient(145deg, rgba(32, 38, 54, 0.90), rgba(14, 18, 28, 0.86));
+  --lg-dock-active: rgba(255, 255, 255, 0.16);
+  --lg-dock-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  /* ProXDR AMOLED Night Obsidian */
+  --bg-canvas: #04060a;
+  --surface-ground: rgba(255, 255, 255, 0.05);
+  --surface-raised: rgba(18, 22, 34, 0.72);
+  --surface-sunken: rgba(255, 255, 255, 0.07);
+  --surface-hero: rgba(18, 22, 34, 0.76);
+  --ink-primary: #f8fafc;
+  --ink-secondary: #d2d8e3;
+  --ink-muted: #b0b8c9;
+  --ink-faint: #929cb0;
+  --ink-on-hero: #f8fafc;
+  --masthead-bg: transparent;
+  --masthead-ink: #f8fafc;
+  --masthead-gold: #f6c959;
+  --brand-primary: #f6c959;
+  --brand-deep: #f8d778;
+  --brand-tint: rgba(246, 201, 89, 0.16);
+  --brand-on-container: #fef3c7;
+  --gold-primary: var(--brand-primary);
+  --gold-deep: var(--brand-deep);
+  --gold-tint: var(--brand-tint);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --chart-line: #f6c959;
+  --chart-line-glow: rgba(246, 201, 89, 0.28);
+  --chart-fill-strong: rgba(246, 201, 89, 0.24);
+  --chart-fill-soft: rgba(246, 201, 89, 0.02);
+  --chart-grid: rgba(255, 255, 255, 0.10);
+  --chart-label: #b0b8c9;
+  --chart-reference: rgba(246, 201, 89, 0.30);
+  --good: #86efac;
+  --good-bg: rgba(74, 222, 128, 0.16);
+  --good-border: rgba(74, 222, 128, 0.30);
+  --bad: #fca5a5;
+  --bad-bg: rgba(248, 113, 113, 0.16);
+  --bad-border: rgba(248, 113, 113, 0.30);
+}
+
+/* Refractive Atmospheric Backdrop */
+html, body {
+  background-color: var(--bg-canvas);
+}
+
+body {
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  background-image:
+    radial-gradient(ellipse 95% 42% at 12% 4%, rgba(251, 207, 125, 0.58), transparent 64%),
+    radial-gradient(ellipse 80% 38% at 94% 16%, rgba(165, 206, 255, 0.65), transparent 60%),
+    radial-gradient(ellipse 80% 44% at 16% 78%, rgba(214, 198, 255, 0.44), transparent 66%),
+    radial-gradient(ellipse 90% 40% at 88% 92%, rgba(253, 224, 171, 0.42), transparent 68%),
+    linear-gradient(180deg, #f4f7fc 0%, #edf1f8 50%, #f8f5f0 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+html[data-theme="oled"] body {
+  background-image:
+    radial-gradient(ellipse 90% 34% at 14% 2%, rgba(245, 191, 66, 0.24), transparent 62%),
+    radial-gradient(ellipse 78% 34% at 90% 18%, rgba(59, 130, 246, 0.25), transparent 62%),
+    radial-gradient(ellipse 85% 40% at 50% 88%, rgba(124, 58, 237, 0.16), transparent 68%),
+    linear-gradient(180deg, #04060a 0%, #060911 55%, #030407 100%);
+}
+
+/* Floating Glass Masthead */
+.masthead {
+  background: linear-gradient(180deg, rgba(242, 245, 251, 0.90) 0%, rgba(242, 245, 251, 0.56) 68%, transparent 100%);
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+}
+
+html[data-theme="oled"] .masthead {
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0.92) 0%, rgba(4, 6, 10, 0.58) 68%, transparent 100%);
+}
+
+.masthead-inner {
+  gap: 8px;
+}
+
+.brand-group {
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border-radius: 9999px;
+  padding: 5px 12px 5px 6px;
+}
+
+.brand-badge {
+  border-radius: 9999px;
+  border: 1px solid rgba(140, 92, 0, 0.24);
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+}
+
+.masthead .icon-btn,
+.masthead .lang-toggle {
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border-radius: 9999px;
+  color: var(--ink-primary);
+  transition: transform 0.14s ease, background 0.2s ease;
+}
+
+.masthead .status-indicator {
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border-radius: 9999px;
+}
+
+.pulse-dot {
+  animation: lgPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes lgPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); }
+}
+
+/* Primary Liquid Glass Cards */
+.hero-card,
+.chart-panel,
+.ml-forecast-card,
+.calc-card,
+.target-card,
+.bento-card,
+.collapsible,
+.daily-snapshot > div {
+  background: var(--lg-surface);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 0 0 0.5px var(--lg-border-outer), var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  transform: translateZ(0);
+}
+
+.modal-sheet {
+  background: var(--lg-surface-strong);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 0 0 0.5px var(--lg-border-outer), var(--lg-shadow-strong);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+}
+
+/* Hero Lens with Specular Catch-Light */
+.hero-card {
+  background: var(--lg-surface-strong);
+  border-radius: 30px;
+  box-shadow: inset 0 1.5px 0 var(--lg-highlight), 0 0 0 0.5px var(--lg-border-outer), var(--lg-shadow-strong);
+  overflow: hidden;
+}
+
+.hero-card::before {
+  display: none;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 8% 0%, rgba(255, 255, 255, 0.52), transparent 52%);
+  opacity: 0.7;
+}
+
+html[data-theme="oled"] .hero-card::after {
+  background: radial-gradient(110% 65% at 10% 0%, rgba(246, 201, 89, 0.18), transparent 55%);
+  opacity: 0.9;
+}
+
+.hero-price {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-sub-stats {
+  background: var(--lg-surface-tile);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+}
+
+.hero-weight-switch {
+  background: var(--surface-sunken);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.hero-weight-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="oled"] .hero-weight-btn.active {
+  background: linear-gradient(135deg, #f8d474, #e0a92d);
+  color: #0b0e14;
+  box-shadow: 0 4px 14px -4px rgba(246, 201, 89, 0.5);
+}
+
+/* Nested Tiles Inside Glass Cards */
+.fix-chip,
+.basis-box,
+.national-col,
+.purity-card,
+.quant-risk-box,
+.tech-meter-box,
+.forecast-col,
+.meter-metric-item,
+.port-metric,
+.carousel-item,
+.horizon-box,
+.ema-status-strip,
+.preset-tools,
+.portfolio-backup-tools {
+  background: var(--lg-surface-tile);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+html[data-theme="oled"] .fix-chip,
+html[data-theme="oled"] .basis-box,
+html[data-theme="oled"] .national-col,
+html[data-theme="oled"] .purity-card,
+html[data-theme="oled"] .quant-risk-box,
+html[data-theme="oled"] .tech-meter-box,
+html[data-theme="oled"] .forecast-col,
+html[data-theme="oled"] .meter-metric-item,
+html[data-theme="oled"] .port-metric,
+html[data-theme="oled"] .carousel-item,
+html[data-theme="oled"] .horizon-box,
+html[data-theme="oled"] .ema-status-strip,
+html[data-theme="oled"] .preset-tools,
+html[data-theme="oled"] .portfolio-backup-tools {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.purity-card.active-22k {
+  background: var(--brand-tint);
+  border-color: rgba(140, 92, 0, 0.28);
+}
+
+html[data-theme="oled"] .purity-card.active-22k {
+  border-color: rgba(246, 201, 89, 0.36);
+}
+
+/* Tactile Inputs & Sliders */
+.calc-input {
+  background: var(--lg-surface-tile);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  color: var(--ink-primary);
+}
+
+.chip {
+  background: var(--lg-surface-tile);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.chip.active {
+  background: var(--brand-tint);
+  border-color: var(--brand-primary);
+  color: var(--brand-on-container);
+}
+
+/* Tactile 120Hz Press Feedback */
+.icon-btn:active,
+.tab-btn:active,
+.chip:active,
+.hero-weight-btn:active,
+.quick-orb:active,
+.quick-action-tile:active {
+  transform: scale(0.96);
+}
+
+/* Floating Bottom Liquid Glass Capsule + Detached Quick Actions Orb */
+.bottom-dock {
+  position: fixed;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: calc(74px + max(12px, env(safe-area-inset-right, 0px)));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  max-width: 520px;
+  margin-inline: auto;
+  border-radius: 9999px;
+  background: var(--lg-surface-strong);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1.5px 0 var(--lg-highlight), 0 0 0 0.5px var(--lg-border-outer), var(--lg-shadow-strong);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  padding: 5px;
+  gap: 3px;
+  transform: translateZ(0);
+}
+
+@media (min-width: 680px) {
+  .bottom-dock {
+    left: 50%;
+    right: auto;
+    width: min(500px, calc(100% - 110px));
+    transform: translateX(calc(-50% - 31px));
+  }
+}
+
+.bottom-dock .tab-btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 0 !important;
+  border-radius: 9999px;
+  transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.bottom-dock .tab-btn::before {
+  display: none !important;
+}
+
+.bottom-dock .tab-btn.active {
+  background: var(--lg-dock-active);
+  color: var(--brand-primary);
+  box-shadow: var(--lg-dock-active-shadow);
+}
+
+/* Detached Quick Actions Orb (OnePlus 13R one-handed reach) */
+.quick-orb {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-orb-bg);
+  color: var(--brand-primary);
+  box-shadow: inset 0 1.5px 0 var(--lg-highlight), 0 0 0 0.5px var(--lg-border-outer), var(--lg-shadow-strong);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 95;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 680px) {
+  .quick-orb {
+    right: max(16px, calc(50% - 284px));
+  }
+}
+
+.quick-orb:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Quick Actions Grid Inside Frosted Bottom Sheet */
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-action-tile {
+  background: var(--lg-surface-tile);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  padding: 14px;
+  text-align: left;
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.14s ease, border-color 0.2s ease;
+}
+
+.quick-action-tile strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.quick-action-tile small {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.quick-action-tile:hover {
+  border-color: var(--brand-primary);
+}
+
+/* Modal Sheet Glass Upgrade */
+.modal-sheet {
+  border-radius: 30px 30px 0 0;
+}
+
+/* Keep floating toast cleanly above bottom dock so it never covers the masthead */
+#globalToast,
+.toast {
+  top: auto !important;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--lg-surface-strong) !important;
+  border: 1px solid var(--lg-border) !important;
+  color: var(--ink-primary) !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+  box-shadow: var(--lg-shadow-strong) !important;
+}
+
+@media (max-width: 480px) {
+  .masthead .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    min-height: 24px;
+    background: var(--lg-surface);
+    border: 1px solid var(--lg-border);
+  }
+  .masthead .status-indicator .pulse-dot {
+    margin: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-group {
+    padding: 4px 10px 4px 5px;
+  }
+  .brand-title {
+    font-size: 13.5px;
+  }
+  .brand-sub {
+    font-size: 10.5px;
+  }
+  .bottom-dock {
+    right: calc(68px + max(10px, env(safe-area-inset-right, 0px)));
+    left: max(10px, env(safe-area-inset-left, 0px));
+  }
+  .quick-orb {
+    right: max(10px, env(safe-area-inset-right, 0px));
+    width: 50px;
+    height: 50px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot { animation: none; }
+  .icon-btn:active, .tab-btn:active, .chip:active, .hero-weight-btn:active, .quick-orb:active, .quick-action-tile:active {
+    transform: none;
+  }
+}
+
+@media print {
+  body { background-image: none !important; }
+  .quick-orb, #quickActionsSheet { display: none !important; }
+}

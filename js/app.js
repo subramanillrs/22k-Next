@@ -135,7 +135,7 @@
       state.theme = active;
       try { localStorage.setItem("gold_theme_next", active); } catch (_) {}
 
-      const color = active === "oled" ? "#090806" : "#faf6ef";
+      const color = active === "oled" ? "#04060a" : "#f2f5fb";
       if (metaLight) metaLight.setAttribute("content", color);
       if (metaDark) metaDark.setAttribute("content", color);
 
@@ -146,10 +146,10 @@
     let saved = "light";
     try {
       const visualVersion = localStorage.getItem("gold_theme_next_visual");
-      saved = visualVersion === "kanchipuram-slate-v1"
+      saved = visualVersion === "liquid-glass-13r-v1"
         ? (localStorage.getItem("gold_theme_next") || "light")
         : "light";
-      localStorage.setItem("gold_theme_next_visual", "kanchipuram-slate-v1");
+      localStorage.setItem("gold_theme_next_visual", "liquid-glass-13r-v1");
     } catch (_) {}
     applyTheme(saved);
 
@@ -160,7 +160,7 @@
         const current = root.getAttribute("data-theme") || "light";
         const next = (current === "oled" || current === "dark") ? "light" : "oled";
         applyTheme(next);
-        showToast(next === "light" ? "Kanchipuram Slate theme" : "OLED Gold Night theme");
+        showToast(next === "light" ? "Day Liquid Glass" : "AMOLED Night Glass");
       };
     }
   }
@@ -2040,6 +2040,66 @@
     }
   }
 
+  function initQuickActions() {
+    const orb = $("quickActionsOrb");
+    const sheet = $("quickActionsSheet");
+    const closeBtn = $("closeQuickActionsBtn");
+    const backdrop = $("sheetBackdrop");
+    if (!orb || !sheet) return;
+
+    const closeQuick = () => {
+      sheet.classList.remove("active");
+      sheet.inert = true;
+      sheet.setAttribute("aria-hidden", "true");
+      orb.setAttribute("aria-expanded", "false");
+      if (backdrop && !($("alarmSheet") && $("alarmSheet").classList.contains("active"))) {
+        backdrop.classList.remove("active");
+      }
+    };
+
+    const openQuick = () => {
+      if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
+      if (backdrop) backdrop.classList.add("active");
+      sheet.inert = false;
+      sheet.setAttribute("aria-hidden", "false");
+      sheet.classList.add("active");
+      orb.setAttribute("aria-expanded", "true");
+      if (closeBtn) closeBtn.focus();
+    };
+
+    orb.addEventListener("click", () => {
+      if (sheet.classList.contains("active")) closeQuick();
+      else openQuick();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", closeQuick);
+    if (backdrop) backdrop.addEventListener("click", () => {
+      if (sheet.classList.contains("active")) closeQuick();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sheet.classList.contains("active")) closeQuick();
+    });
+
+    sheet.querySelectorAll("[data-quick-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const action = btn.getAttribute("data-quick-action");
+        closeQuick();
+        if (action === "calc") {
+          const calcTab = document.querySelector('.tab-btn[data-tab="calc"]');
+          if (calcTab) calcTab.click();
+        } else if (action === "alert") {
+          const alarmBtn = $("openAlarmBtn");
+          if (alarmBtn) alarmBtn.click();
+        } else if (action === "share") {
+          const shareBtn = $("shareSnapshotBtn");
+          if (shareBtn) shareBtn.click();
+        } else if (action === "chime") {
+          const badge = $("brandBadge");
+          if (badge) badge.click();
+        }
+      });
+    });
+  }
+
   // ==========================================================================
   // 10. CANVAS SHARE HANDLER
   // ==========================================================================
@@ -2119,6 +2179,7 @@
     boot("portfolio backup", initPortfolioBackup);
     boot("price watchdog", initTargetWatchdog);
     boot("sharing", initShareButtons);
+    boot("quick actions", initQuickActions);
     boot("live refresh", initLiveRefresh);
     boot("price-dependent placeholder state", () => {
       calculate();

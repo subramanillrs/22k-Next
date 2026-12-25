@@ -72,7 +72,7 @@ Material 3 Expressive for a Chennai market instrument: tonal color, generous sha
 
 ## Colors
 
-The default Day theme (**Kanchipuram Slate**) uses warm ivory `--bg-canvas: #faf6ef`, `--surface-ground: #f2ebe0`, warm-white raised cards `#fffdf9`, deep espresso text `#1e1a15`, and antique gold `--brand-primary: #865c1e`. The hero sovereign container is champagne `#f2e4c7` with `#2a1e0b` foreground; muted terracotta `#8c4f43` is a restrained tertiary accent. OLED mode pairs warm obsidian `#090806` with brushed gold `#ecc35e`, unifying Day and Night under one heritage gold identity. All ink tokens meet WCAG AA (≥ 4.5:1) contrast.
+The active runtime layer (`css/liquid-glass.css`, **Liquid Glass — OnePlus 13R Edition**) sits over `css/design-system.css` and `css/upgrade.css`, delivering translucent frosted cards (`backdrop-filter: blur(24px) saturate(185%)`), specular edge highlights, a floating top glass capsule, a floating bottom capsule dock with a detached `+` Quick Actions orb, and true tactile 120Hz feedback. **Day Glass** pairs soft warm-gold/sky/lavender silk halos with `#f2f5fb` pearl base and crisp `#0f172a` ink; **ProXDR AMOLED Night Glass** uses deep `#04060a` obsidian with subtle amber-gold (`#f6c959`) and sapphire refraction halos. Share cards remain aligned with the heritage gold accent system (`#f2e4c7` / `#865c1e` Day, `#ecc35e` Night).
 
 ## Typography
 
