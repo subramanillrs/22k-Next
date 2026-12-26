@@ -28,6 +28,102 @@
   const LIVE_IDLE_POLL_INTERVAL_MS = 15 * 60_000;
   const VALID_TABS = new Set(["market", "analytics", "calc", "schemes"]);
 
+  const modalState = {
+    openSheets: [],
+    prevOverflow: "",
+    prevScrollY: 0,
+    prevBgState: [],
+    returnFocus: new WeakMap()
+  };
+
+  function getModalBackground() {
+    return [
+      document.querySelector(".masthead"),
+      document.querySelector(".views-viewport"),
+      document.querySelector(".bottom-dock")
+    ].filter(Boolean);
+  }
+
+  function enterModalA11y(sheet, triggerEl, initialFocusEl) {
+    if (!sheet) return;
+    if (!modalState.openSheets.includes(sheet)) {
+      if (modalState.openSheets.length === 0) {
+        modalState.prevOverflow = document.body.style.overflow;
+        modalState.prevScrollY = window.scrollY || window.pageYOffset || 0;
+        const bg = getModalBackground();
+        modalState.prevBgState = bg.map(el => ({
+          el,
+          inert: el.inert,
+          ariaHidden: el.getAttribute("aria-hidden")
+        }));
+        document.body.style.overflow = "hidden";
+        bg.forEach(el => {
+          el.inert = true;
+          el.setAttribute("aria-hidden", "true");
+        });
+      }
+      modalState.openSheets.push(sheet);
+      modalState.returnFocus.set(sheet, triggerEl || document.activeElement);
+    }
+    const backdrop = $("sheetBackdrop");
+    if (backdrop) {
+      backdrop.setAttribute("aria-hidden", "true");
+      backdrop.classList.add("active");
+    }
+    sheet.inert = false;
+    sheet.setAttribute("aria-hidden", "false");
+    sheet.classList.add("active");
+    if (initialFocusEl && typeof initialFocusEl.focus === "function") {
+      initialFocusEl.focus();
+    }
+  }
+
+  function exitModalA11y(sheet) {
+    if (!sheet) return;
+    sheet.classList.remove("active");
+    sheet.inert = true;
+    sheet.setAttribute("aria-hidden", "true");
+    const idx = modalState.openSheets.indexOf(sheet);
+    if (idx !== -1) modalState.openSheets.splice(idx, 1);
+    const backdrop = $("sheetBackdrop");
+    if (modalState.openSheets.length === 0) {
+      if (backdrop) backdrop.classList.remove("active");
+      modalState.prevBgState.forEach(({ el, inert, ariaHidden }) => {
+        el.inert = inert;
+        if (ariaHidden === null) el.removeAttribute("aria-hidden");
+        else el.setAttribute("aria-hidden", ariaHidden);
+      });
+      modalState.prevBgState = [];
+      document.body.style.overflow = modalState.prevOverflow;
+      window.scrollTo(0, modalState.prevScrollY);
+    }
+    const ret = modalState.returnFocus.get(sheet);
+    modalState.returnFocus.delete(sheet);
+    if (ret && ret.isConnected && typeof ret.focus === "function") {
+      ret.focus();
+    }
+  }
+
+  function trapSheetFocus(sheet, event) {
+    if (!sheet || event.key !== "Tab") return;
+    const focusable = Array.from(sheet.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.getClientRects().length > 0);
+    if (!focusable.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !sheet.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !sheet.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function numOr(el, fallback) {
     if (!el) return fallback;
     const raw = parseFloat(el.value);
@@ -1317,9 +1413,9 @@
       ["receiptBase", "receiptMaking", "receiptGst", "receiptFee", "receiptOldGold", "calcResult", "liveCalcTotal"].forEach(id => {
         if ($(id)) $(id).textContent = "—";
       });
-      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = mode === "value" ? "Net Payable" : "Gold Weight";
+      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = mode === "value" ? translated("calc.netPayable", "Net Payable") : translated("calc.goldWeight", "Gold Weight");
       if ($("liveCalcMeta")) $("liveCalcMeta").textContent = mode === "value" ? `${weight}g · ${makingPct}% VA` : `₹${Math.round(budget).toLocaleString("en-IN")}`;
-      if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = mode === "value" ? "Net Payable Amount" : "Purchasable Gold Weight";
+      if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = mode === "value" ? translated("calc.netPayableAmt", "Net Payable Amount") : translated("calc.purchasableWt", "Purchasable Gold Weight");
       if ($("receiptOldGoldLine")) $("receiptOldGoldLine").style.display = "none";
       if ($("calcSub")) $("calcSub").textContent = "Waiting for a verified Chennai 22K benchmark.";
       return;
@@ -1346,12 +1442,12 @@
       if ($("receiptMaking")) $("receiptMaking").textContent = formatMoney(makeAmt);
       if ($("receiptGst")) $("receiptGst").textContent = formatMoney(gstAmt);
       if ($("receiptFee")) $("receiptFee").textContent = formatMoney(weight > 0 ? flatFee : 0);
-      if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = "Net Payable Amount";
+      if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = translated("calc.netPayableAmt", "Net Payable Amount");
       if ($("calcResult")) $("calcResult").textContent = formatMoney(grandTotal);
-      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = "Net Payable";
+      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = translated("calc.netPayable", "Net Payable");
       if ($("liveCalcTotal")) $("liveCalcTotal").textContent = formatMoney(grandTotal);
       if ($("liveCalcMeta")) $("liveCalcMeta").textContent = `${weight.toLocaleString("en-IN")}g · ${makingPct}% VA`;
-      if ($("calcSub")) $("calcSub").textContent = `For ${weight.toLocaleString("en-IN")}g gold at ${formatMoney(rate)}/g benchmark`;
+      if ($("calcSub")) $("calcSub").textContent = translated("calc.weightSub", `For ${weight.toLocaleString("en-IN")}g gold at ${formatMoney(rate)}/g benchmark`).replace("{w}", weight.toLocaleString("en-IN")).replace("{r}", formatMoney(rate));
     } else {
       if ($("weightField")) $("weightField").style.display = "none";
       if ($("budgetField")) $("budgetField").style.display = "flex";
@@ -1369,21 +1465,21 @@
       if ($("receiptMaking")) $("receiptMaking").textContent = formatMoney(makeAmt);
       if ($("receiptGst")) $("receiptGst").textContent = formatMoney(gstAmt);
       if ($("receiptFee")) $("receiptFee").textContent = formatMoney(grams > 0 ? applicableFee : 0);
-      if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = "Purchasable Gold Weight";
+      if ($("receiptTotalLabel")) $("receiptTotalLabel").textContent = translated("calc.purchasableWt", "Purchasable Gold Weight");
       if ($("calcResult")) $("calcResult").textContent = grams.toFixed(3) + " g";
-      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = "Gold Weight";
+      if ($("liveCalcLabel")) $("liveCalcLabel").textContent = translated("calc.goldWeight", "Gold Weight");
       if ($("liveCalcTotal")) $("liveCalcTotal").textContent = grams.toFixed(3) + " g";
       if ($("liveCalcMeta")) $("liveCalcMeta").textContent = `${formatMoney(budget)} · ${makingPct}% VA`;
-      if ($("calcSub")) $("calcSub").textContent = `Fits budget ${formatMoney(budget)} after taxes & deductions`;
+      if ($("calcSub")) $("calcSub").textContent = translated("calc.budgetSub", `Fits budget ${formatMoney(budget)} after taxes & deductions`).replace("{b}", formatMoney(budget));
     }
 
     const optSummary = $("calcOptionsSummary");
     if (optSummary) {
-      const exHint = oldGoldCredit > 0 ? ` · -${formatMoney(oldGoldCredit)} exch` : "";
-      optSummary.innerHTML = `Taxes &amp; old gold exchange <small class="lg-drawer-hint">${gstPct}% GST · ₹${Math.round(flatFee)}${exHint}</small>`;
+      const exHint = oldGoldCredit > 0 ? ` · -${formatMoney(oldGoldCredit)} ${translated("calc.exchShort", "exch")}` : "";
+      optSummary.innerHTML = `${escapeHTML(translated("calc.taxesOldGold", "Taxes & old gold exchange"))} <small class="lg-drawer-hint">${gstPct}% GST · ₹${Math.round(flatFee)}${escapeHTML(exHint)}</small>`;
     }
 
-    if ($("receiptMakingLabel")) $("receiptMakingLabel").textContent = `Making Charges (${makingPct}%):`;
+    if ($("receiptMakingLabel")) $("receiptMakingLabel").textContent = `${translated("calc.makingShort", "Making Charges")} (${makingPct}%):`;
     if ($("receiptGstLabel")) $("receiptGstLabel").textContent = `GST (${gstPct}%):`;
     if ($("receiptOldGoldLine")) $("receiptOldGoldLine").style.display = oldGoldCredit > 0 ? "flex" : "none";
     if ($("receiptOldGold")) $("receiptOldGold").textContent = "-" + formatMoney(oldGoldCredit);
@@ -1521,6 +1617,9 @@
     "calc.budget": "பட்ஜெட் (₹)", "calc.making": "செய்கூலி (%)", "calc.gst": "GST (%)", "calc.fee": "ஹால்மார்க் கட்டணம் (₹)",
     "calc.oldGold": "பழைய தங்க கழிவு (விருப்பம்)", "calc.scrapWeight": "பழைய தங்க எடை (கிராம்)", "calc.purity": "தூய்மை",
     "calc.copy": "பில் நகலெடு", "calc.share": "ரசீதைப் பகிர்", "calc.shareShort": "பகிர்", "calc.netPayable": "செலுத்த வேண்டிய தொகை",
+    "calc.netPayableAmt": "நிகர செலுத்த வேண்டிய தொகை", "calc.goldWeight": "தங்க எடை", "calc.purchasableWt": "வாங்கக்கூடிய தங்க எடை",
+    "calc.makingShort": "செய்கூலி", "calc.taxesOldGold": "வரிகள் & பழைய தங்க மாற்றம்", "calc.exchShort": "மாற்றம்",
+    "calc.weightSub": "{w}g தங்கத்திற்கு ({r}/g அடிப்படை விலை)", "calc.budgetSub": "வரி கழித்து {b} பட்ஜெட்டுக்குள்",
     "calc.tabEst": "மதிப்பீடு", "calc.tabAudit": "சரிபார்ப்பு", "calc.tabMelt": "உருக்கு", "calc.breakdown": "பில் விவரம்",
     "audit.verdict": "நியாய விலை முடிவு", "audit.details": "கடை பில் விவரம்",
     "melt.title": "புதிய மாற்ற மதிப்பு", "melt.details": "பழைய தங்க விவரம்",
@@ -1564,6 +1663,7 @@
       }
       try { localStorage.setItem("gold_ui_language_next", state.language); } catch (_) {}
       if ($("calcPreset") && typeof window.renderCalculatorPresets === "function") window.renderCalculatorPresets();
+      calculate();
     };
     if (button) button.onclick = () => apply(state.language === "ta" ? "en" : "ta");
     apply(state.language);
@@ -1738,7 +1838,7 @@
     const cashVal = Math.round(exchangeVal * 0.98);
 
     if ($("meltPureGrams")) $("meltPureGrams").textContent = pure22kEquiv.toFixed(2) + "g (22K equiv)";
-    if ($("meltLossGrams")) $("meltLossGrams").textContent = "-" + meltLossGrams.toFixed(2) + "g (1.5%)";
+    if ($("meltLossGrams")) $("meltLossGrams").textContent = (meltLossGrams > 0 ? "-" : "") + meltLossGrams.toFixed(2) + "g (1.5%)";
     if ($("meltCashVal")) $("meltCashVal").textContent = formatMoney(cashVal);
     if ($("meltExchangeVal")) $("meltExchangeVal").textContent = formatMoney(exchangeVal);
   }
@@ -1781,6 +1881,63 @@
       const tip = $("schemeVerdictTip");
       if (badge) { badge.className = "meter-badge moderate"; badge.textContent = "Enter monthly amount"; }
       if (tip) tip.textContent = "Enter a monthly installment greater than ₹0 to compare schemes.";
+      return;
+    }
+
+    const comparison = (typeof SchemeOptimizer !== "undefined" && typeof SchemeOptimizer.compareSchemes === "function")
+      ? SchemeOptimizer.compareSchemes(monthlyAmt, rate, { vaPct, growthPct, gstPct: 3, huidFee: 45 })
+      : null;
+
+    if (comparison && comparison.profiles && comparison.profiles[profile] && comparison.coinSip) {
+      const active = comparison.profiles[profile];
+      const coin = comparison.coinSip;
+      const isWeightModel = profile === "grt" || profile === "lalitha";
+      const activeGrams = Number(active.gramsObtained) || 0;
+      const coinGrams = Number(coin.gramsObtained) || 0;
+      const netXirr = Number.isFinite(active.postTaxNetXIRRPct) ? active.postTaxNetXIRRPct : active.effectiveXIRRPct;
+      const coinXirr = Number.isFinite(coin.effectiveXIRRPct) ? coin.effectiveXIRRPct : null;
+      const breakevenPrice = Math.round(Number(profile === "tanishq" ? comparison.breakevenVsTanishq : comparison.breakevenVsKalyan) || rate);
+      const breakevenPct = ((breakevenPrice - rate) / rate) * 100;
+
+      if ($("schemeGoldGrams")) $("schemeGoldGrams").textContent = activeGrams.toFixed(3) + "g";
+      if ($("schemeXirrVal")) $("schemeXirrVal").textContent = Number.isFinite(netXirr) ? `${netXirr.toFixed(1)}% p.a. net` : "—";
+      if ($("schemeSipGrams")) $("schemeSipGrams").textContent = coinGrams.toFixed(3) + "g";
+      if ($("schemeSipXirr")) $("schemeSipXirr").textContent = coinXirr !== null ? `${coinXirr.toFixed(1)}% p.a.` : "—";
+      if ($("schemeTotalPaid")) $("schemeTotalPaid").textContent = `${formatMoney(active.totalDeposited)} (${active.months} mo)`;
+      if ($("schemeVaSavings")) {
+        $("schemeVaSavings").textContent = isWeightModel
+          ? formatMoney(active.vaWaivedAmount)
+          : `${formatMoney(active.bonusAmount || 0)} (Bonus)`;
+      }
+      if ($("schemeBreakevenRate")) {
+        $("schemeBreakevenRate").textContent = `${formatMoney(breakevenPrice)}/g (${breakevenPct >= 0 ? "+" : ""}${breakevenPct.toFixed(1)}%)`;
+      }
+
+      const deltaGrams = activeGrams - coinGrams;
+      const deltaPct = coinGrams > 0 ? (deltaGrams / coinGrams) * 100 : 0;
+      if ($("schemeAdvantageGrams")) {
+        $("schemeAdvantageGrams").textContent = `${deltaGrams >= 0 ? "+" : ""}${deltaGrams.toFixed(3)}g (${deltaPct >= 0 ? "+" : ""}${deltaPct.toFixed(1)}%)`;
+        $("schemeAdvantageGrams").style.color = deltaGrams >= 0 ? "var(--good)" : "var(--bad)";
+      }
+
+      const verdictBadge = $("schemeVerdictBadge");
+      const verdictTip = $("schemeVerdictTip");
+      if (verdictBadge && verdictTip) {
+        const capNote = isWeightModel && Number.isFinite(active.vaWaiverCapPct) && vaPct > active.vaWaiverCapPct
+          ? ` Waiver capped at <strong>${active.vaWaiverCapPct}%</strong> (residual <strong>${(vaPct - active.vaWaiverCapPct).toFixed(1)}%</strong> payable).`
+          : "";
+        const taxNote = ` Includes 3% GST + ₹45 HUID (post-tax net XIRR; pre-tax ${Number(active.effectiveXIRRPct || 0).toFixed(1)}%).`;
+        if (isWeightModel) {
+          verdictBadge.className = "meter-badge fair";
+          verdictBadge.textContent = "Weight Scheme Wins";
+          verdictTip.innerHTML = `⚖️ <strong>Quantitative Verdict:</strong> The <strong>Weight-based Model (${profile.toUpperCase()})</strong> locks in gold weight monthly (DCA) and waives making charges up to <strong>${active.effectiveVaWaivedPct}%</strong> at month ${active.maturityMonths}.${capNote} Breakeven vs cash chit: <strong>${formatMoney(breakevenPrice)}/g</strong>.${taxNote}`;
+        } else {
+          verdictBadge.className = "meter-badge moderate";
+          verdictBadge.textContent = "Cash Bonus Model";
+          const bonusPct = Math.round((Number(active.bonusFraction) || 0) * 100);
+          verdictTip.innerHTML = `⚠️ <strong>Cash Chit Analysis (${profile.toUpperCase()}):</strong> Pays ${active.months} installments with a <strong>${bonusPct}%</strong> 1-month bonus at month ${active.maturityMonths}, locking gold rate only at maturity. If gold passes <strong>${formatMoney(breakevenPrice)}/g (${breakevenPct >= 0 ? "+" : ""}${breakevenPct.toFixed(1)}%)</strong>, a weight chit yields more grams.${taxNote}`;
+        }
+      }
       return;
     }
 
@@ -2183,74 +2340,22 @@
     const closeBtn = $("closeAlarmBtn");
     if (!sheet || !backdrop) return;
 
-    const background = [
-      document.querySelector(".masthead"),
-      document.querySelector(".views-viewport"),
-      document.querySelector(".bottom-dock")
-    ].filter(Boolean);
-    let isOpen = false;
-    let returnFocusTo = null;
-    let previousBodyOverflow = "";
-    let previousScrollY = 0;
-    let previousBackgroundState = [];
-
-    const setBackgroundInert = inert => {
-      if (inert) {
-        previousBackgroundState = background.map(el => ({
-          el,
-          inert: el.inert,
-          ariaHidden: el.getAttribute("aria-hidden")
-        }));
-        background.forEach(el => {
-          el.inert = true;
-          el.setAttribute("aria-hidden", "true");
-        });
-      } else {
-        previousBackgroundState.forEach(({ el, inert: wasInert, ariaHidden }) => {
-          el.inert = wasInert;
-          if (ariaHidden === null) el.removeAttribute("aria-hidden");
-          else el.setAttribute("aria-hidden", ariaHidden);
-        });
-        previousBackgroundState = [];
-      }
-    };
-
     const openSheet = event => {
-      if (isOpen) return;
-      isOpen = true;
-      returnFocusTo = event && event.currentTarget ? event.currentTarget : document.activeElement;
-      previousBodyOverflow = document.body.style.overflow;
-      previousScrollY = window.scrollY || window.pageYOffset || 0;
-      document.body.style.overflow = "hidden";
-      setBackgroundInert(true);
-      sheet.inert = false;
-      sheet.setAttribute("aria-hidden", "false");
-      backdrop.setAttribute("aria-hidden", "true");
+      if (sheet.classList.contains("active")) return;
       if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(10);
-      if (backdrop) backdrop.classList.add("active");
-      sheet.classList.add("active");
-      if (closeBtn) closeBtn.focus();
+      enterModalA11y(sheet, event && event.currentTarget ? event.currentTarget : document.activeElement, closeBtn);
     };
 
     const closeSheet = () => {
-      if (!isOpen) return;
-      isOpen = false;
-      if (backdrop) backdrop.classList.remove("active");
-      sheet.classList.remove("active");
-      sheet.inert = true;
-      sheet.setAttribute("aria-hidden", "true");
-      setBackgroundInert(false);
-      document.body.style.overflow = previousBodyOverflow;
-      window.scrollTo(0, previousScrollY);
-      if (returnFocusTo && returnFocusTo.isConnected && typeof returnFocusTo.focus === "function") {
-        returnFocusTo.focus();
-      }
-      returnFocusTo = null;
+      if (!sheet.classList.contains("active")) return;
+      exitModalA11y(sheet);
     };
 
     if (openBtn) openBtn.onclick = openSheet;
     if (closeBtn) closeBtn.onclick = closeSheet;
-    if (backdrop) backdrop.onclick = closeSheet;
+    if (backdrop) backdrop.addEventListener("click", () => {
+      if (sheet.classList.contains("active")) closeSheet();
+    });
 
     sheet.addEventListener("keydown", event => {
       if (event.key === "Escape") {
@@ -2258,23 +2363,7 @@
         closeSheet();
         return;
       }
-      if (event.key !== "Tab") return;
-      const focusable = Array.from(sheet.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )).filter(el => el.getClientRects().length > 0);
-      if (!focusable.length) {
-        event.preventDefault();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !sheet.contains(document.activeElement))) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !sheet.contains(document.activeElement))) {
-        event.preventDefault();
-        first.focus();
-      }
+      trapSheetFocus(sheet, event);
     });
 
     const setAlarm = inputId => {
@@ -2409,24 +2498,18 @@
     if (!openBtn || !sheet) return;
 
     const closeSettings = () => {
-      sheet.classList.remove("active");
-      sheet.inert = true;
-      sheet.setAttribute("aria-hidden", "true");
+      if (!sheet.classList.contains("active")) return;
       openBtn.setAttribute("aria-expanded", "false");
-      if (backdrop && !($("alarmSheet") && $("alarmSheet").classList.contains("active")) && !($("shareSheet") && $("shareSheet").classList.contains("active"))) {
-        backdrop.classList.remove("active");
-      }
+      exitModalA11y(sheet);
     };
 
     const openSettings = () => {
       if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
-      if (backdrop) backdrop.classList.add("active");
-      sheet.inert = false;
-      sheet.setAttribute("aria-hidden", "false");
-      sheet.classList.add("active");
       openBtn.setAttribute("aria-expanded", "true");
-      if (closeBtn) closeBtn.focus();
+      enterModalA11y(sheet, openBtn, closeBtn);
     };
+
+    sheet.addEventListener("keydown", e => trapSheetFocus(sheet, e));
 
     openBtn.addEventListener("click", () => {
       if (sheet.classList.contains("active")) closeSettings();
@@ -2508,24 +2591,17 @@
 
   function closeShareSheet() {
     const sheet = $("shareSheet");
-    const backdrop = $("sheetBackdrop");
     const img = $("sharePreviewImg");
     activeSharePayload = null;
     if (img) img.removeAttribute("src");
-    if (!sheet) return;
-    sheet.classList.remove("active");
-    sheet.inert = true;
-    sheet.setAttribute("aria-hidden", "true");
-    if (backdrop && !($("alarmSheet") && $("alarmSheet").classList.contains("active")) && !($("settingsSheet") && $("settingsSheet").classList.contains("active"))) {
-      backdrop.classList.remove("active");
-    }
+    if (!sheet || !sheet.classList.contains("active")) return;
+    exitModalA11y(sheet);
   }
 
   function openSharePreview(dataUrl, file, filename, title, shareText) {
     activeSharePayload = { dataUrl, file, filename, title, shareText };
     const sheet = $("shareSheet");
     const img = $("sharePreviewImg");
-    const backdrop = $("sheetBackdrop");
     const shareBtn = $("shareSheetShareBtn");
     if (!sheet || !img) {
       if (navigator.share) {
@@ -2540,10 +2616,7 @@
     if (shareBtn) {
       shareBtn.textContent = (navigator.share) ? "Share" : "Copy Link";
     }
-    if (backdrop) backdrop.classList.add("active");
-    sheet.inert = false;
-    sheet.setAttribute("aria-hidden", "false");
-    sheet.classList.add("active");
+    enterModalA11y(sheet, document.activeElement, $("closeShareBtn"));
   }
 
   function initShareButtons() {
@@ -2571,6 +2644,8 @@
     if (backdrop) backdrop.addEventListener("click", () => {
       if ($("shareSheet") && $("shareSheet").classList.contains("active")) closeShareSheet();
     });
+    const shareSheetEl = $("shareSheet");
+    if (shareSheetEl) shareSheetEl.addEventListener("keydown", e => trapSheetFocus(shareSheetEl, e));
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && $("shareSheet") && $("shareSheet").classList.contains("active")) closeShareSheet();
     });
@@ -2927,7 +3002,7 @@
         ? "var(--good)"
         : badge.classList.contains("down")
           ? "var(--bad)"
-          : "var(--ink-primary)";
+          : "var(--ink)";
     }
     const rsi = $("rsiVal");
     if (subEl && rsi && rsi.textContent) {

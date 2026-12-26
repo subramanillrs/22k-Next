@@ -2291,14 +2291,24 @@ def save_history(
         was_agreed = existing_rec.get("agreement") is True
         now_agreed = rec.get("agreement") is True
 
+        is_overnight_heartbeat = current.hour < DAY_HALF_AM_START_HOUR
         if was_agreed and not now_agreed:
-            # Keep the stronger verification info, just bump the
-            # timestamp/time so the record reflects it was re-checked.
-            existing_rec["time"] = rec["time"]
-            existing_rec["timestamp"] = rec["timestamp"]
+            # Keep the stronger verification info; only advance time/timestamp
+            # for daytime observations so overnight polls never roll PM before AM.
+            if is_overnight_heartbeat:
+                existing_rec["last_heartbeat_at"] = rec["timestamp"]
+            else:
+                existing_rec["time"] = rec["time"]
+                existing_rec["timestamp"] = rec["timestamp"]
             records[-1] = existing_rec
         else:
+            prev_time = existing_rec.get("time")
+            prev_ts = existing_rec.get("timestamp")
             existing_rec.update(rec)
+            if is_overnight_heartbeat and prev_time and prev_ts:
+                existing_rec["time"] = prev_time
+                existing_rec["timestamp"] = prev_ts
+                existing_rec["last_heartbeat_at"] = rec["timestamp"]
             records[-1] = existing_rec
 
     if isinstance(existing, dict):
