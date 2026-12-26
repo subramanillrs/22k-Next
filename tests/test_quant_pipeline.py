@@ -28,7 +28,7 @@ def test_pipeline_quant_and_bootstrap():
     assert regional["madurai"]["basis_spread"] == 15
     print("  ✓ [TEST 1] Sub-market regional basis spreads verified (Salem -₹10/g, Coimbatore -₹15/g, Madurai +₹15/g)")
 
-    # 2. Bayesian Multi-Source Consensus
+    # 2. Bayesian Multi-Source Consensus (genuine IBJA parity blend, not echoing previous_rate)
     consensus_res = update_gold.calculate_bayesian_consensus(
         {
             "livechennai": {"rate_22k": 14145},
@@ -38,8 +38,19 @@ def test_pipeline_quant_and_bootstrap():
         previous_rate=14145
     )
     assert consensus_res["valid"] is True
-    assert consensus_res["consensus_rate"] == 14145
-    print(f"  ✓ [TEST 2] Bayesian consensus locked ₹{consensus_res['consensus_rate']} with confidence {consensus_res['confidence']}%")
+    assert consensus_res["sources_count"] == 3
+    assert 14150 <= consensus_res["consensus_rate"] <= 14165, f"Unexpected blend: {consensus_res}"
+    fallback_res = update_gold.calculate_bayesian_consensus(
+        {
+            "livechennai": {"rate_22k": 14145},
+            "goodreturns": {"rate_22k": 14145},
+            "ibja": {"rate_22k": 14004, "status": "degraded_mirror", "is_fallback": True},
+        },
+        previous_rate=14145
+    )
+    assert fallback_res["sources_count"] == 2
+    assert fallback_res["consensus_rate"] == 14145
+    print(f"  ✓ [TEST 2] Bayesian consensus blended live IBJA ₹{consensus_res['consensus_rate']} and excluded fallback mirror (2 sources)")
 
     # 2b. IBJA extraction must not mistake the Platinum 999 row for Gold 999.
     ibja_fixture = BeautifulSoup("""
