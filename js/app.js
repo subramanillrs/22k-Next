@@ -1317,9 +1317,10 @@
             fee: $("receiptFee").textContent,
             oldGold: $("receiptOldGoldLine").style.display !== "none" ? $("receiptOldGold").textContent : null,
             total: $("calcResult").textContent,
-            date: state.live ? state.live.date : "Today"
+            date: state.live ? state.live.date : "Today",
+            change: state.live ? state.live.change : 0
           });
-          await handleCanvasShare(canvas, "chennai-gold-quotation.png", "🧾 Chennai 22K Gold Purchase Quotation");
+          await handleCanvasShare(canvas, "chennai-gold-quotation.png", "Chennai 22K Gold Purchase Quotation");
         }
       };
     }
@@ -2149,54 +2150,164 @@
   }
 
   // ==========================================================================
-  // 10. CANVAS SHARE HANDLER
+  // 10. CANVAS SHARE HANDLER (gesture-safe, zero silent auto-download)
   // ==========================================================================
+  let activeSharePayload = null;
+
+  function dataUrlToFile(dataUrl, filename) {
+    const parts = String(dataUrl).split(",");
+    if (parts.length < 2) return null;
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : "image/png";
+    const bin = atob(parts[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new File([bytes], filename, { type: mime });
+  }
+
+  function closeShareSheet() {
+    const sheet = $("shareSheet");
+    const backdrop = $("sheetBackdrop");
+    if (!sheet) return;
+    sheet.classList.remove("active");
+    sheet.inert = true;
+    sheet.setAttribute("aria-hidden", "true");
+    if (backdrop && !($("alarmSheet") && $("alarmSheet").classList.contains("active")) && !($("settingsSheet") && $("settingsSheet").classList.contains("active"))) {
+      backdrop.classList.remove("active");
+    }
+  }
+
+  function openSharePreview(dataUrl, file, filename, title, shareText) {
+    activeSharePayload = { dataUrl, file, filename, title, shareText };
+    const sheet = $("shareSheet");
+    const img = $("sharePreviewImg");
+    const backdrop = $("sheetBackdrop");
+    const shareBtn = $("shareSheetShareBtn");
+    if (!sheet || !img) {
+      if (navigator.share) {
+        navigator.share({ title, text: shareText, url: window.location.href }).catch(() => {});
+      } else {
+        showToast("Sharing isn’t supported in this browser");
+      }
+      return;
+    }
+    img.src = dataUrl;
+    if (shareBtn) {
+      shareBtn.textContent = (navigator.share) ? "Share" : "Copy Link";
+    }
+    if (backdrop) backdrop.classList.add("active");
+    sheet.inert = false;
+    sheet.setAttribute("aria-hidden", "false");
+    sheet.classList.add("active");
+  }
+
   function initShareButtons() {
     const shareSnapshotBtn = $("shareSnapshotBtn");
     if (shareSnapshotBtn) {
-      shareSnapshotBtn.onclick = async () => {
+      shareSnapshotBtn.onclick = () => {
         if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(15);
         if (typeof ShareCards !== "undefined" && state.live) {
-          const canvas = ShareCards.generateSnapshotCard(state.live);
+          const spark = typeof getDailySeriesForRange === "function" ? getDailySeriesForRange("30") : [];
+          const canvas = ShareCards.generateSnapshotCard({ ...state.live, sparkline: spark });
           if (!canvas) { showToast("A verified market rate is not available for sharing"); return; }
           const sovereignRate = Number(state.live.rate_8g) || Number(state.live.rate_22k) * 8;
-          await handleCanvasShare(canvas, "chennai-gold-snapshot.png", `🪙 Chennai 22K Gold Benchmark: ${formatMoney(sovereignRate)} (1 Sov)`);
+          handleCanvasShare(canvas, "chennai-gold-snapshot.png", `Chennai 22K Gold: ₹${sovereignRate.toLocaleString("en-IN")} (1 Sov)`);
         }
       };
     }
-  }
 
-  async function handleCanvasShare(canvas, filename, title) {
-    if (!canvas) return;
+    const closeBtn = $("closeShareBtn");
+    const backdrop = $("sheetBackdrop");
+    const shareActionBtn = $("shareSheetShareBtn");
+    const saveActionBtn = $("shareSheetSaveBtn");
 
-    if (canvas.toBlob && navigator.canShare) {
-      canvas.toBlob(async blob => {
-        const file = new File([blob], filename, { type: "image/png" });
-        if (navigator.canShare({ files: [file] })) {
+    if (closeBtn) closeBtn.addEventListener("click", closeShareSheet);
+    if (backdrop) backdrop.addEventListener("click", () => {
+      if ($("shareSheet") && $("shareSheet").classList.contains("active")) closeShareSheet();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && $("shareSheet") && $("shareSheet").classList.contains("active")) closeShareSheet();
+    });
+
+    if (shareActionBtn) {
+      shareActionBtn.addEventListener("click", async () => {
+        if (!activeSharePayload) return;
+        const { file, title, shareText } = activeSharePayload;
+        if (navigator.share) {
           try {
-            await navigator.share({
-              files: [file],
-              title: title,
-              text: `${title} · Live MJDMA Terminal: ${window.location.href}`
-            });
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title, text: shareText });
+            } else {
+              await navigator.share({ title, text: shareText, url: window.location.href });
+            }
+            closeShareSheet();
             return;
           } catch (e) {
-            console.log("Native share:", e);
+            if (e && e.name === "AbortError") return;
           }
         }
-        fallbackDownload(canvas, filename);
-      }, "image/png");
-    } else {
-      fallbackDownload(canvas, filename);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareText);
+            showToast("Share text & link copied!");
+            closeShareSheet();
+            return;
+          }
+        } catch (_) {}
+        showToast("Long-press the preview image to share");
+      });
+    }
+
+    if (saveActionBtn) {
+      saveActionBtn.addEventListener("click", () => {
+        if (!activeSharePayload) return;
+        downloadDataUrl(activeSharePayload.dataUrl, activeSharePayload.filename);
+      });
     }
   }
 
-  function fallbackDownload(canvas, filename) {
+  function handleCanvasShare(canvas, filename, title) {
+    if (!canvas) return Promise.resolve();
+    const shareText = `${title} · ${window.location.href}`;
+    let dataUrl = "";
+    let file = null;
+    try {
+      dataUrl = canvas.toDataURL("image/png");
+      file = dataUrlToFile(dataUrl, filename);
+    } catch (e) {
+      showToast("Could not prepare share card");
+      return Promise.resolve();
+    }
+
+    // Call navigator.share synchronously inside the tap gesture so Android Chrome
+    // never drops transient user activation or silently falls back to downloading.
+    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        return navigator.share({
+          files: [file],
+          title,
+          text: shareText
+        }).catch(err => {
+          if (err && err.name === "AbortError") return;
+          openSharePreview(dataUrl, file, filename, title, shareText);
+        });
+      } catch (err) {
+        if (err && err.name === "AbortError") return Promise.resolve();
+        openSharePreview(dataUrl, file, filename, title, shareText);
+        return Promise.resolve();
+      }
+    }
+
+    openSharePreview(dataUrl, file, filename, title, shareText);
+    return Promise.resolve();
+  }
+
+  function downloadDataUrl(dataUrl, filename) {
     const a = document.createElement("a");
     a.download = filename;
-    a.href = canvas.toDataURL("image/png");
+    a.href = dataUrl;
     a.click();
-    showToast("Snapshot image downloaded!");
+    showToast("Image saved");
   }
 
   // ==========================================================================

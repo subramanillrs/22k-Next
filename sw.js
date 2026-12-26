@@ -1,11 +1,11 @@
 /**
  * ============================================================================
- * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 48)
+ * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 49)
  * Offline resilient app shell and network-first market data
  * ============================================================================
  */
 
-const CACHE_NAME = "gold-terminal-v48";
+const CACHE_NAME = "gold-terminal-v49";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -13,15 +13,15 @@ const STATIC_ASSETS = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
-  "./css/app.css?v=48",
-  "./js/app.js?v=48",
-  "./js/live-price-config.js?v=48",
-  "./js/local-tools.js?v=48",
-  "./js/ml-engine.js?v=48",
-  "./js/quant-risk.js?v=48",
-  "./js/scheme-optimizer.js?v=48",
-  "./js/share-cards.js?v=48",
-  "./js/audio-chimes.js?v=48"
+  "./css/app.css?v=49",
+  "./js/app.js?v=49",
+  "./js/live-price-config.js?v=49",
+  "./js/local-tools.js?v=49",
+  "./js/ml-engine.js?v=49",
+  "./js/quant-risk.js?v=49",
+  "./js/scheme-optimizer.js?v=49",
+  "./js/share-cards.js?v=49",
+  "./js/audio-chimes.js?v=49"
 ];
 
 self.addEventListener("install", event => {
