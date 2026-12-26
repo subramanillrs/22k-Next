@@ -1958,7 +1958,9 @@ html[data-theme="light"] .modal-sheet {
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 12.5px;
   font-weight: 600;
-  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  white-space: normal;
+  text-align: center;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.22s var(--ease-spring);

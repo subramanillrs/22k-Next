@@ -274,8 +274,16 @@ _SAVE_LOCK = threading.Lock()
 def save_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with _SAVE_LOCK:
+        lock_file = path.with_name(f".{path.name}.lock")
         temp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        lf = None
         try:
+            try:
+                import fcntl
+                lf = open(lock_file, "a+", encoding="utf-8")
+                fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+            except Exception:
+                lf = None
             with open(temp, "w", encoding="utf-8") as f:
                 json.dump(
                     data,
@@ -289,6 +297,14 @@ def save_json(path, data):
         except Exception:
             temp.unlink(missing_ok=True)
             raise
+        finally:
+            if lf is not None:
+                try:
+                    import fcntl
+                    fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+                except Exception:
+                    pass
+                lf.close()
 
 
 # ============================================================
@@ -2469,6 +2485,9 @@ def send_webhook_alert(message, health):
     """
     if not WEBHOOK_URL:
         return False
+    if not WEBHOOK_URL.lower().startswith("https://"):
+        print("Webhook alert skipped: WEBHOOK_URL must use https://")
+        return False
 
     payload = {
         "text": message,
@@ -2481,10 +2500,11 @@ def send_webhook_alert(message, health):
     }
 
     try:
-        resp = SESSION.post(
+        resp = get_http_session().post(
             WEBHOOK_URL,
             json=payload,
             timeout=REQUEST_TIMEOUT,
+            allow_redirects=False,
         )
         resp.raise_for_status()
         return True
@@ -2653,8 +2673,8 @@ def compute_quant_metrics(history_records, live_record, ibja_record=None):
     else:
         daily_vol = 0.010
 
-    annualized_vol = daily_vol * math.sqrt(252)
-    var_95_1d = 1.645 * (annualized_vol / math.sqrt(252)) * rate_22k
+    annualized_vol = daily_vol * math.sqrt(ANNUALIZATION_DAYS)
+    var_95_1d = 1.645 * (annualized_vol / math.sqrt(ANNUALIZATION_DAYS)) * rate_22k
     var_95_1d_pct = (var_95_1d / rate_22k) * 100
 
     max_dd = 0.0
@@ -2911,7 +2931,9 @@ def compute_financial_signals(history_records, current_rate=None, ibja_spread_pc
     recent_losses = losses[-14:] if len(losses) >= 14 else losses
     avg_gain = sum(recent_gains) / max(1, len(recent_gains))
     avg_loss = sum(recent_losses) / max(1, len(recent_losses))
-    if avg_loss == 0:
+    if avg_gain == 0 and avg_loss == 0:
+        rsi = 50.0
+    elif avg_loss == 0:
         rsi = 100.0
     else:
         rs = avg_gain / avg_loss

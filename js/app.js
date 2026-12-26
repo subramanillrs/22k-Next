@@ -2457,14 +2457,14 @@
         return;
       }
       if (Notification.permission === "granted") {
-        notifyStatus.textContent = "Enabled for target price alerts";
-        notifyBtn.textContent = "On";
+        notifyStatus.textContent = translated("alerts.notifyOnDesc", "Enabled for target price alerts");
+        notifyBtn.textContent = translated("alerts.notifyOn", "On");
       } else if (Notification.permission === "denied") {
-        notifyStatus.textContent = "Blocked in browser settings";
-        notifyBtn.textContent = "Blocked";
+        notifyStatus.textContent = translated("alerts.notifyBlockedDesc", "Blocked in browser settings");
+        notifyBtn.textContent = translated("alerts.notifyBlocked", "Blocked");
       } else {
-        notifyStatus.textContent = "Optional alert alongside coin chime";
-        notifyBtn.textContent = "Enable";
+        notifyStatus.textContent = translated("alerts.notifyOptDesc", "Optional alert alongside coin chime");
+        notifyBtn.textContent = translated("alerts.enableNotify", "Enable");
       }
     };
     syncNotifyUI();
@@ -2713,7 +2713,8 @@
     if (shareActionBtn) {
       shareActionBtn.addEventListener("click", async () => {
         if (!activeSharePayload) return;
-        const { file, title, shareText } = activeSharePayload;
+        const payloadRef = activeSharePayload;
+        const { file, title, shareText } = payloadRef;
         if (navigator.share) {
           try {
             let canShareFiles = false;
@@ -2724,7 +2725,7 @@
               const shareUrl = canonicalShareUrl();
               await navigator.share(shareUrl ? { title, text: shareText, url: shareUrl } : { title, text: shareText });
             }
-            closeShareSheet();
+            if (activeSharePayload === payloadRef) closeShareSheet();
             return;
           } catch (e) {
             if (e && e.name === "AbortError") return;
@@ -2734,7 +2735,7 @@
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(shareText);
             showToast("Share text & link copied!");
-            closeShareSheet();
+            if (activeSharePayload === payloadRef) closeShareSheet();
             return;
           }
         } catch (_) {}

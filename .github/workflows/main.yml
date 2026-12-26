@@ -113,8 +113,15 @@ jobs:
       - name: Audit history gaps
         shell: bash
         run: |
-          if ! python3 check_history_gaps.py data/history.json; then
-            echo "::warning::check_history_gaps.py reported historical data issues (non-blocking during scheduled update)."
+          set +e
+          python3 check_history_gaps.py data/history.json
+          rc=$?
+          set -e
+          if [ "$rc" -eq 1 ]; then
+            echo "::warning::check_history_gaps.py reported legacy historical data issues (non-blocking during scheduled update)."
+          elif [ "$rc" -ne 0 ]; then
+            echo "::error::check_history_gaps.py failed with unexpected exit code $rc"
+            exit "$rc"
           fi
 
       - name: Save updated data

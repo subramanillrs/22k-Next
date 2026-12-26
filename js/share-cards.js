@@ -271,7 +271,7 @@
           bgTop: "#d1f2e6", bgMid: "#ebf9f3", bgBot: "#f8fcfa",
           orb: "rgba(16, 185, 129, 0.24)",
           accent: "#047857", accentSoft: "rgba(4, 120, 87, 0.12)", accentBorder: "rgba(4, 120, 87, 0.32)",
-          ink: "#052e23", inkSub: "rgba(5, 46, 35, 0.70)", inkMuted: "rgba(5, 46, 35, 0.52)",
+          ink: "#052e23", inkSub: "rgba(5, 46, 35, 0.80)", inkMuted: "rgba(5, 46, 35, 0.68)",
           card: "rgba(255, 255, 255, 0.80)", cardBorder: "rgba(5, 46, 35, 0.08)",
           pillBg: "rgba(5, 46, 35, 0.07)", hair: "rgba(5, 46, 35, 0.08)",
           good: "#047857", bad: "#be123c"
@@ -279,8 +279,8 @@
         flat: {
           bgTop: "#eef0f4", bgMid: "#f5f6f9", bgBot: "#fbfcfd",
           orb: "rgba(217, 158, 43, 0.18)",
-          accent: "#9a6700", accentSoft: "rgba(154, 103, 0, 0.12)", accentBorder: "rgba(154, 103, 0, 0.32)",
-          ink: "#0f172a", inkSub: "rgba(15, 23, 42, 0.68)", inkMuted: "rgba(15, 23, 42, 0.50)",
+          accent: "#8a5a00", accentSoft: "rgba(138, 90, 0, 0.12)", accentBorder: "rgba(138, 90, 0, 0.32)",
+          ink: "#0f172a", inkSub: "rgba(15, 23, 42, 0.78)", inkMuted: "rgba(15, 23, 42, 0.66)",
           card: "rgba(255, 255, 255, 0.86)", cardBorder: "rgba(15, 23, 42, 0.08)",
           pillBg: "rgba(15, 23, 42, 0.065)", hair: "rgba(15, 23, 42, 0.08)",
           good: "#047857", bad: "#be123c"
@@ -289,7 +289,7 @@
           bgTop: "#fce0e5", bgMid: "#fff0f2", bgBot: "#fffafb",
           orb: "rgba(244, 63, 94, 0.22)",
           accent: "#be123c", accentSoft: "rgba(190, 18, 60, 0.12)", accentBorder: "rgba(190, 18, 60, 0.32)",
-          ink: "#350c17", inkSub: "rgba(53, 12, 23, 0.70)", inkMuted: "rgba(53, 12, 23, 0.52)",
+          ink: "#350c17", inkSub: "rgba(53, 12, 23, 0.80)", inkMuted: "rgba(53, 12, 23, 0.68)",
           card: "rgba(255, 255, 255, 0.82)", cardBorder: "rgba(53, 12, 23, 0.08)",
           pillBg: "rgba(53, 12, 23, 0.07)", hair: "rgba(53, 12, 23, 0.08)",
           good: "#047857", bad: "#be123c"

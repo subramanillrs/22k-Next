@@ -3,3 +3,4 @@
 requests==2.34.2
 beautifulsoup4==4.15.0
 urllib3==2.8.0
+tzdata>=2025.2

@@ -16,17 +16,32 @@ function safeCodePoint(num) {
   return Number.isInteger(num) && num >= 0 && num <= 0x10FFFF ? String.fromCodePoint(num) : "";
 }
 
+const NAMED_ENTITIES = {
+  nbsp: " ",
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+};
+
 function decodeHtml(value) {
-  return String(value || "")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&#(?:8377|x20b9);/gi, "₹")
-    .replace(/&#(\d+);/g, (_, n) => safeCodePoint(Number(n)))
-    .replace(/&#x([\da-f]+);/gi, (_, n) => safeCodePoint(parseInt(n, 16)));
+  return String(value || "").replace(
+    /&(nbsp|amp|lt|gt|quot|apos|#x[\da-f]+|#\d+);/gi,
+    (match, entity) => {
+      const lower = entity.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, lower)) {
+        return NAMED_ENTITIES[lower];
+      }
+      if (lower.startsWith("#x")) {
+        return safeCodePoint(parseInt(lower.slice(2), 16));
+      }
+      if (lower.startsWith("#")) {
+        return safeCodePoint(Number(lower.slice(1)));
+      }
+      return match;
+    }
+  );
 }
 
 function textFromHtml(html) {
@@ -67,7 +82,7 @@ export function getMaxCheckAgeMs(now = new Date()) {
   const inActiveWindow = (hour >= 2 && hour <= 6) || (hour >= 10 && hour <= 16);
   if (!inActiveWindow) return OFF_WINDOW_MAX_CHECK_AGE_MS;
   // Allow transition grace at the start of active windows before the first */4 run finishes
-  if ((hour === 2 || hour === 10) && minute < 6) return OFF_WINDOW_MAX_CHECK_AGE_MS;
+  if ((hour === 2 || hour === 10) && minute < 10) return OFF_WINDOW_MAX_CHECK_AGE_MS;
   return ACTIVE_MAX_CHECK_AGE_MS;
 }
 
@@ -559,6 +574,7 @@ export default {
       await runCheck(env);
     } catch (err) {
       console.error("Scheduled live-price check failed:", err?.message || String(err));
+      throw err;
     }
   },
 };
