@@ -26,6 +26,87 @@
   };
   const LIVE_ACTIVE_POLL_INTERVAL_MS = 60_000;
   const LIVE_IDLE_POLL_INTERVAL_MS = 15 * 60_000;
+  const VALID_TABS = new Set(["market", "analytics", "calc", "schemes"]);
+
+  function numOr(el, fallback) {
+    if (!el) return fallback;
+    const raw = parseFloat(el.value);
+    return Number.isFinite(raw) ? raw : fallback;
+  }
+
+  function isSafeWorkerUrl(url) {
+    try {
+      const u = new URL(url);
+      if (u.protocol === "https:") return true;
+      return u.protocol === "http:" && (u.hostname === "localhost" || u.hostname === "127.0.0.1");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function canonicalShareUrl() {
+    try {
+      const u = new URL(window.location.href);
+      return (u.protocol === "http:" || u.protocol === "https:") ? `${u.origin}${u.pathname}` : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function parseLocalDateMs(dStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dStr || ""));
+    if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+    const parsed = Date.parse(dStr);
+    return Number.isFinite(parsed) ? parsed : NaN;
+  }
+
+  function liveTimestampMs(obj) {
+    if (!obj || typeof obj !== "object") return NaN;
+    const ts = obj.last_checked_at || obj.last_checked || obj.verified_at || obj.timestamp || obj.updated_at;
+    if (ts) {
+      const ms = Date.parse(ts);
+      if (Number.isFinite(ms)) return ms;
+    }
+    if (obj.date) {
+      const t = String(obj.time || "00:00").slice(0, 5);
+      const ms = Date.parse(`${obj.date}T${t}:00+05:30`);
+      if (Number.isFinite(ms)) return ms;
+    }
+    return NaN;
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: ctrl.signal });
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function showInlineError(msg) {
+    let banner = $("inlineErrorBanner");
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "inlineErrorBanner";
+      banner.className = "inline-error-banner";
+      banner.setAttribute("role", "alert");
+      const text = document.createElement("span");
+      text.id = "inlineErrorText";
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.setAttribute("aria-label", "Dismiss error");
+      dismiss.textContent = "✕";
+      dismiss.onclick = () => banner.remove();
+      banner.appendChild(text);
+      banner.appendChild(dismiss);
+      const host = document.querySelector(".views-viewport") || document.body;
+      host.prepend(banner);
+    }
+    const textEl = $("inlineErrorText");
+    if (textEl) textEl.textContent = msg;
+  }
 
   const $ = id => document.getElementById(id);
   const $$ = sel => document.querySelectorAll(sel);
@@ -143,11 +224,14 @@
     const root = document.documentElement;
     const n = Number(chg) || 0;
     const mood = n > 0 ? "mood-up" : (n < 0 ? "mood-down" : "mood-flat");
+    if (state.mood === mood && root.classList.contains(mood)) return;
     root.classList.remove("mood-up", "mood-flat", "mood-down");
     root.classList.add(mood);
     state.mood = mood;
     syncMetaThemeColor();
-    if (state.history && state.history.length > 1) renderInteractiveChart();
+    if (state.activeTab === "analytics" && state.history && state.history.length > 1) {
+      renderInteractiveChart();
+    }
   }
 
   function initTheme() {
@@ -164,7 +248,7 @@
       try { localStorage.setItem("gold_theme_next", active); } catch (_) {}
       syncMetaThemeColor();
 
-      renderInteractiveChart();
+      if (state.activeTab === "analytics") renderInteractiveChart();
       renderHomeChart();
       return active;
     }
@@ -269,47 +353,66 @@
   // ==========================================================================
   // 2. 4-TAB NAVIGATION ROUTER
   // ==========================================================================
-  function initNavigation() {
+  function activateTab(target, { updateHash = true, scroll = true, haptic = true } = {}) {
+    if (!VALID_TABS.has(target)) return;
     const tabs = $$(".tab-btn");
     const pages = $$(".view-page");
+    const btn = Array.from(tabs).find(t => t.getAttribute("data-tab") === target);
+    if (!btn) return;
+    if (target === state.activeTab && btn.classList.contains("active")) return;
 
+    endChartScrub();
+    if (haptic && typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
+
+    tabs.forEach(t => {
+      const isMatch = t === btn;
+      t.classList.toggle("active", isMatch);
+      if (isMatch) t.setAttribute("aria-current", "page");
+      else t.removeAttribute("aria-current");
+    });
+    pages.forEach(p => {
+      p.classList.toggle("active", p.id === `view-${target}`);
+    });
+
+    state.activeTab = target;
+    if (updateHash && window.location.hash !== `#${target}`) {
+      try { window.history.replaceState(null, "", `#${target}`); } catch (_) {}
+    }
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (target === "analytics") {
+      setTimeout(() => {
+        renderAnalyticsView();
+        renderInteractiveChart();
+      }, 40);
+    } else if (target === "calc") {
+      setTimeout(calculate, 40);
+    } else if (target === "schemes") {
+      setTimeout(() => {
+        calculateGoldSchemeVsSip();
+        renderPortfolio();
+      }, 40);
+    }
+  }
+
+  function initNavigation() {
+    const tabs = $$(".tab-btn");
     tabs.forEach(btn => {
       btn.onclick = () => {
         const target = btn.getAttribute("data-tab");
         if (!target || target === state.activeTab) return;
-
-        endChartScrub();
-
-        if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
-
-        tabs.forEach(t => t.classList.toggle("active", t === btn));
-        tabs.forEach(t => {
-          if (t === btn) t.setAttribute("aria-current", "page");
-          else t.removeAttribute("aria-current");
-        });
-        pages.forEach(p => {
-          const isTarget = p.id === `view-${target}`;
-          p.classList.toggle("active", isTarget);
-        });
-
-        state.activeTab = target;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-        if (target === "analytics") {
-          setTimeout(() => {
-            renderAnalyticsView();
-            renderInteractiveChart();
-          }, 40);
-        } else if (target === "calc") {
-          setTimeout(calculate, 40);
-        } else if (target === "schemes") {
-          setTimeout(() => {
-            calculateGoldSchemeVsSip();
-            renderPortfolio();
-          }, 40);
-        }
+        activateTab(target);
       };
     });
+
+    const routeFromHash = () => {
+      const raw = String(window.location.hash || "").replace(/^#/, "").trim();
+      if (VALID_TABS.has(raw) && raw !== state.activeTab) {
+        activateTab(raw, { updateHash: false, scroll: false, haptic: false });
+      }
+    };
+    routeFromHash();
+    window.addEventListener("hashchange", routeFromHash);
   }
 
   // ==========================================================================
@@ -329,119 +432,132 @@
       }
     }
 
-    // 2. Network live fetch
-    await refreshLiveData();
+    // 2. Parallel network hydration for live + history
+    const [, histOutcome] = await Promise.allSettled([
+      refreshLiveData(),
+      (async () => {
+        const resHist = await fetchWithTimeout(`data/history.json?_v=${Date.now()}`, { cache: "no-store" }, 5000);
+        if (!resHist.ok) throw new Error(`HTTP ${resHist.status}`);
+        return resHist.json();
+      })()
+    ]);
 
-    // 3. Network history fetch (once per page load)
-    try {
-      const resHist = await fetch(`data/history.json?_v=${Date.now()}`, { cache: "no-store" });
-      if (resHist.ok) {
-        const hist = await resHist.json();
-        state.history = Array.isArray(hist) ? hist : [];
-        if (state.live) updateDailySnapshot(state.live);
-        renderAnalyticsView();
-        renderInteractiveChart();
-        renderHistoryTable();
-        renderHomeChart();
-        updateHomeGlance();
-      }
-    } catch (e) {
-      console.warn("History fetch:", e);
+    if (histOutcome.status === "fulfilled" && Array.isArray(histOutcome.value)) {
+      state.history = histOutcome.value;
+      if (state.live) updateDailySnapshot(state.live);
+      renderAnalyticsView();
+      if (state.activeTab === "analytics") renderInteractiveChart();
+      renderHistoryTable();
+      renderHomeChart();
+      updateHomeGlance();
+    } else if (histOutcome.status === "rejected") {
+      console.warn("History fetch:", histOutcome.reason);
+      if (!state.history.length) renderHistoryTable();
     }
   }
 
-  let liveRefreshInFlight = false;
+  let liveRefreshPromise = null;
+  const ALLOWED_FAST_FIELDS = [
+    "date", "time", "session", "change", "previous_close_22k",
+    "rate_changed_observed_at", "last_checked_at", "last_verified_at",
+    "verification_status", "ibja"
+  ];
 
-  async function refreshLiveData({ showFeedback = false } = {}) {
-    if (liveRefreshInFlight) return;
-    liveRefreshInFlight = true;
-    const refreshBtn = showFeedback ? $("refreshPriceBtn") : null;
-    if (refreshBtn) {
-      refreshBtn.disabled = true;
-      refreshBtn.setAttribute("aria-busy", "true");
-      refreshBtn.classList.add("is-refreshing");
-    }
-    try {
-      let live = state.live ? { ...state.live } : {};
-      let feedFetched = false;
-      try {
-        const res = await fetch(`data/live.json?_v=${Date.now()}`, {
-          cache: "no-store",
-          headers: { "Cache-Control": "no-cache" }
-        });
-        if (res.ok) {
-          const published = await res.json();
-          if (published && isValidGoldRate(published.rate_22k)) {
-            live = { ...live, ...published };
-            feedFetched = true;
-          } else {
-            console.warn("Published live feed contains no valid 22K rate");
-          }
-        }
-      } catch (staticError) {
-        console.warn("Published live feed unavailable:", staticError);
+  function refreshLiveData({ showFeedback = false } = {}) {
+    if (liveRefreshPromise) return liveRefreshPromise;
+    liveRefreshPromise = (async () => {
+      const refreshBtn = showFeedback ? $("refreshPriceBtn") : null;
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.setAttribute("aria-busy", "true");
+        refreshBtn.classList.add("is-refreshing");
       }
-
-      const workerUrl = typeof window.GOLD_LIVE_WORKER_URL === "string"
-        ? window.GOLD_LIVE_WORKER_URL.trim()
-        : "";
-      if (workerUrl) {
-        const workerController = new AbortController();
-        const workerTimeout = window.setTimeout(() => workerController.abort(), 5000);
+      try {
+        let live = state.live ? { ...state.live } : {};
+        let baseTs = liveTimestampMs(live);
+        let feedFetched = false;
         try {
-          const fastRes = await fetch(`${workerUrl.replace(/\/$/, "")}?_v=${Date.now()}`, {
-            cache: "no-store",
-            headers: { "Cache-Control": "no-cache" },
-            signal: workerController.signal
-          });
-          if (fastRes.ok) {
-            const fast = await fastRes.json();
-            const rate = Number(fast && fast.rate_22k);
-            if (["confirmed", "pending", "unavailable"].includes(fast.verification_status)) {
-              live.verification_status = fast.verification_status;
-              if (fast.last_checked_at) live.last_checked_at = fast.last_checked_at;
+          const res = await fetchWithTimeout(`data/live.json?_v=${Date.now()}`, { cache: "no-store" }, 5000);
+          if (res.ok) {
+            const published = await res.json();
+            if (published && isValidGoldRate(published.rate_22k)) {
+              const pubTs = liveTimestampMs(published);
+              if (!Number.isFinite(baseTs) || !Number.isFinite(pubTs) || pubTs >= baseTs) {
+                live = { ...live, ...published };
+                baseTs = pubTs;
+              }
               feedFetched = true;
+            } else {
+              console.warn("Published live feed contains no valid 22K rate");
             }
-            if (Number.isInteger(rate) && rate >= 5000 && rate <= 50000) {
-              Object.assign(live, fast);
-              live.rate_22k = rate;
-              live.rate_8g = Number(fast.rate_8g) || rate * 8;
-              live.rate_24k = Number(fast.rate_24k) || Number(live.rate_24k) || Math.round(rate * 24 / 22);
-              live.last_checked_at = fast.last_checked_at || live.last_checked_at;
-              feedFetched = true;
+          }
+        } catch (staticError) {
+          console.warn("Published live feed unavailable:", staticError);
+        }
+
+        const rawWorkerUrl = typeof window.GOLD_LIVE_WORKER_URL === "string"
+          ? window.GOLD_LIVE_WORKER_URL.trim()
+          : "";
+        const workerUrl = rawWorkerUrl && isSafeWorkerUrl(rawWorkerUrl) ? rawWorkerUrl : "";
+        if (rawWorkerUrl && !workerUrl) {
+          console.warn("Ignoring unsafe GOLD_LIVE_WORKER_URL:", rawWorkerUrl);
+        }
+        if (workerUrl) {
+          try {
+            const fastRes = await fetchWithTimeout(`${workerUrl.replace(/\/$/, "")}?_v=${Date.now()}`, {
+              cache: "no-store"
+            }, 5000);
+            if (fastRes.ok) {
+              const fast = await fastRes.json();
+              const rate = Number(fast && fast.rate_22k);
+              const fastTs = liveTimestampMs(fast);
+              const isNewerOrUnknown = !Number.isFinite(baseTs) || !Number.isFinite(fastTs) || fastTs >= baseTs;
+              if (fast && ["confirmed", "pending", "unavailable"].includes(fast.verification_status)) {
+                live.verification_status = fast.verification_status;
+                if (fast.last_checked_at && isNewerOrUnknown) live.last_checked_at = fast.last_checked_at;
+                feedFetched = true;
+              }
+              if (fast && isNewerOrUnknown && Number.isInteger(rate) && rate >= 5000 && rate <= 50000) {
+                ALLOWED_FAST_FIELDS.forEach(k => {
+                  if (fast[k] !== undefined) live[k] = fast[k];
+                });
+                live.rate_22k = rate;
+                live.rate_8g = Number(fast.rate_8g) || rate * 8;
+                live.rate_24k = Number(fast.rate_24k) || Number(live.rate_24k) || Math.round(rate * 24 / 22);
+                feedFetched = true;
+              }
+            } else {
+              live.verification_status = "unavailable";
             }
-          } else {
+          } catch (workerError) {
+            console.warn("Minute price check unavailable; using published feed:", workerError);
             live.verification_status = "unavailable";
           }
-        } catch (workerError) {
-          console.warn("Minute price check unavailable; using published feed:", workerError);
-          live.verification_status = "unavailable";
-        } finally {
-          window.clearTimeout(workerTimeout);
+        }
+
+        const validLiveRate = isValidGoldRate(live.rate_22k);
+        const shouldRender = feedFetched || (workerUrl && live.verification_status === "unavailable");
+        if (shouldRender && validLiveRate) {
+          state.live = live;
+          renderMarketView(live);
+          checkTargetPrice(live);
+          if (showFeedback) showToast("Latest price data refreshed");
+        } else if (showFeedback) {
+          showToast("Price refresh failed; showing last available rate");
+        }
+      } catch (e) {
+        console.warn("Live fetch:", e);
+        if (showFeedback) showToast("Offline; showing last available rate");
+      } finally {
+        liveRefreshPromise = null;
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.removeAttribute("aria-busy");
+          refreshBtn.classList.remove("is-refreshing");
         }
       }
-
-      const validLiveRate = isValidGoldRate(live.rate_22k);
-      const shouldRender = feedFetched || (workerUrl && live.verification_status === "unavailable");
-      if (shouldRender && validLiveRate) {
-        state.live = live;
-        renderMarketView(live);
-        checkTargetPrice(live);
-        if (showFeedback) showToast("Latest price data refreshed");
-      } else if (showFeedback) {
-        showToast("Price refresh failed; showing last available rate");
-      }
-    } catch (e) {
-      console.warn("Live fetch:", e);
-      if (showFeedback) showToast("Offline; showing last available rate");
-    } finally {
-      liveRefreshInFlight = false;
-      if (refreshBtn) {
-        refreshBtn.disabled = false;
-        refreshBtn.removeAttribute("aria-busy");
-        refreshBtn.classList.remove("is-refreshing");
-      }
-    }
+    })();
+    return liveRefreshPromise;
   }
 
   function initLiveRefresh() {
@@ -749,11 +865,27 @@
     return daily.slice(-Math.max(2, Math.min(daily.length, days)));
   }
 
+  function getChartSeries(range, mode) {
+    const daily = getFilteredHistory(range);
+    if (mode !== "spread" || !daily.length) return daily;
+    const minDate = daily[0].date;
+    const maxDate = daily[daily.length - 1].date;
+    const raw = (Array.isArray(state.history) ? state.history : [])
+      .filter(h => h && h.date >= minDate && h.date <= maxDate && Number.isFinite(Number(h.rate_22k)) && Number(h.rate_22k) > 0)
+      .sort((a, b) => {
+        if (a.date !== b.date) return a.date > b.date ? 1 : -1;
+        const tA = String(a.time || (a.session === "PM" ? "17:00" : "09:30"));
+        const tB = String(b.time || (b.session === "PM" ? "17:00" : "09:30"));
+        return tA.localeCompare(tB);
+      });
+    return raw.length >= 2 ? raw : daily;
+  }
+
   function renderInteractiveChart() {
     const canvas = $("chart");
     if (!canvas || !state.history.length || typeof QuantRisk === "undefined") return;
 
-    const filtered = getFilteredHistory(state.activeRange);
+    const filtered = getChartSeries(state.activeRange, state.chartMode);
     if (filtered.length < 2) return;
 
     const res = QuantRisk.drawInteractiveChart(canvas, filtered, {
@@ -763,9 +895,15 @@
     });
 
     if (!res) return;
+    state.lastChartMeta = {
+      barCount: Number.isInteger(res.barCount) && res.barCount > 1 ? res.barCount : filtered.length,
+      plotBounds: res.plotBounds || null
+    };
 
-    if ($("chartStart")) $("chartStart").textContent = "From: " + dateText(filtered[0].date);
-    if ($("chartEnd")) $("chartEnd").textContent = "To: " + dateText(filtered[filtered.length - 1].date);
+    const startDate = (res.barDates && res.barDates[0]) || filtered[0].date;
+    const endDate = (res.barDates && res.barDates[res.barDates.length - 1]) || filtered[filtered.length - 1].date;
+    if ($("chartStart")) $("chartStart").textContent = "From: " + dateText(startDate);
+    if ($("chartEnd")) $("chartEnd").textContent = "To: " + dateText(endDate);
     if ($("periodHigh")) $("periodHigh").textContent = formatMoney(res.high);
     if ($("periodLow")) $("periodLow").textContent = formatMoney(res.low);
 
@@ -797,15 +935,20 @@
     if (!canvas) return;
 
     const handleScrub = e => {
-      const filtered = getFilteredHistory(state.activeRange);
-      if (filtered.length < 2) return;
+      const filtered = getChartSeries(state.activeRange, state.chartMode);
+      const count = (state.lastChartMeta && state.lastChartMeta.barCount) || filtered.length;
+      if (count < 2) return;
 
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const x = clientX - rect.left;
-      const L = 52, plotW = rect.width - L - 14;
+      const bounds = state.lastChartMeta && state.lastChartMeta.plotBounds;
+      const fallbackL = (typeof QuantRisk !== "undefined" && QuantRisk.PLOT_MARGINS && QuantRisk.PLOT_MARGINS.L) || 52;
+      const fallbackR = (typeof QuantRisk !== "undefined" && QuantRisk.PLOT_MARGINS && QuantRisk.PLOT_MARGINS.R) || 14;
+      const L = bounds ? bounds.L : fallbackL;
+      const plotW = bounds && bounds.plotW > 0 ? bounds.plotW : Math.max(1, rect.width - L - fallbackR);
       const ratio = Math.max(0, Math.min(1, (x - L) / plotW));
-      const idx = Math.round(ratio * (filtered.length - 1));
+      const idx = Math.round(ratio * (count - 1));
 
       if (idx !== state.scrubIndex) {
         state.scrubIndex = idx;
@@ -871,9 +1014,10 @@
     const currentRate = currentMarketRate() || recordedClose;
     if (!currentRate) return;
 
-    // 1. Returns by Period
+    // 1. Returns by Period (IST date cutoff)
     const calcReturnByDays = days => {
-      const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const cutoffDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      const cutoff = cutoffDate.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
       const pastRecords = daily.filter(h => h.date <= cutoff);
       if (!pastRecords.length) return null;
       const pastVal = Number(pastRecords[pastRecords.length - 1].rate_22k);
@@ -913,7 +1057,10 @@
 
     // Last shift
     if (state.history.length >= 2) {
-      const fullSorted = [...state.history].sort((a, b) => (a.date > b.date ? 1 : -1));
+      const fullSorted = [...state.history].sort((a, b) => {
+        if (a.date !== b.date) return a.date > b.date ? 1 : -1;
+        return String(a.time || "").localeCompare(String(b.time || ""));
+      });
       let lastShift = null, prevRate = null;
       for (let i = fullSorted.length - 1; i > 0; i--) {
         let r1 = Number(fullSorted[i].rate_22k);
@@ -964,8 +1111,11 @@
       if ($("fc7dDelta")) { $("fc7dDelta").textContent = `${d7 >= 0 ? "+" : ""}${d7}%`; $("fc7dDelta").className = "fc-delta " + (d7 >= 0 ? "up" : "down"); }
       if ($("fc30dDelta")) { $("fc30dDelta").textContent = `${d30 >= 0 ? "+" : ""}${d30}%`; $("fc30dDelta").className = "fc-delta " + (d30 >= 0 ? "up" : "down"); }
 
-      // Monte Carlo Risk Engine (10,000 paths)
-      const mc = GoldMLEngine.MonteCarloRiskEngine.simulateVaR(currentRate, 0.0102, 10000);
+      // Monte Carlo Risk Engine (10,000 paths using live GARCH daily volatility)
+      const dailyVol = (fc.volatility && Number.isFinite(Number(fc.volatility.dailyVolPct)) && Number(fc.volatility.dailyVolPct) > 0)
+        ? Number(fc.volatility.dailyVolPct) / 100
+        : 0.0102;
+      const mc = GoldMLEngine.MonteCarloRiskEngine.simulateVaR(currentRate, dailyVol, 10000);
       if ($("var95Val")) $("var95Val").textContent = `₹${mc.var95Amount}/g (₹${mc.var95Sovereign8g} / 8g)`;
       if ($("var99Val")) $("var99Val").textContent = `₹${mc.var99Amount}/g`;
       if ($("cvar95Val")) $("cvar95Val").textContent = `₹${mc.cvar95Amount}/g (Expected Shortfall)`;
@@ -995,13 +1145,18 @@
         $("sentimentRing").style.strokeDashoffset = offset;
       }
 
-      // EMA signal strip
+      // EMA signal strip (guard non-finite values when history is short)
+      const validEma = Number.isFinite(ema9) && Number.isFinite(ema21);
       if ($("emaSignalText")) {
-        const drift = ema9 >= ema21 ? "Bullish Drift" : "Bearish Drift";
-        $("emaSignalText").textContent = `EMA 9: ${formatMoney(ema9)} · EMA 21: ${formatMoney(ema21)} (${drift})`;
+        if (validEma) {
+          const drift = ema9 >= ema21 ? "Bullish Drift" : "Bearish Drift";
+          $("emaSignalText").textContent = `EMA 9: ${formatMoney(ema9)} · EMA 21: ${formatMoney(ema21)} (${drift})`;
+        } else {
+          $("emaSignalText").textContent = "EMA 9/21: Insufficient history";
+        }
       }
       if ($("emaAction")) {
-        $("emaAction").textContent = ema9 >= ema21 ? "ACCUMULATIVE" : "DEFENSIVE";
+        $("emaAction").textContent = validEma ? (ema9 >= ema21 ? "ACCUMULATIVE" : "DEFENSIVE") : "NEUTRAL";
       }
 
       // Algorithmic Decision Signal
@@ -1011,6 +1166,7 @@
         $("actionDecisionBadge").className = "change-badge " + (decision.action.includes("ACCUMULATE") ? "up" : "same");
       }
       if ($("actionDecisionHint")) $("actionDecisionHint").textContent = decision.hint;
+      updateHomeGlance();
     }
   }
 
@@ -1079,7 +1235,12 @@
   function renderHistoryTable() {
     const body = $("historyBody");
     const countEl = $("historyCount");
-    if (!body || !state.history.length) return;
+    if (!body) return;
+    if (!state.history.length) {
+      if (countEl) countEl.textContent = "Offline";
+      body.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:16px 0; color:var(--ink-muted);">History unavailable offline. Reconnect and refresh to load daily records.</td></tr>`;
+      return;
+    }
 
     const daily = getDailyBenchmarks(state.history).reverse();
     if (countEl) countEl.textContent = `${daily.length.toLocaleString("en-IN")} records`;
@@ -1087,7 +1248,7 @@
     body.innerHTML = daily.slice(0, 200).map(r => {
       const r22 = Number(r.rate_22k);
       const r8 = Number(r.rate_8g) || r22 * 8;
-      return `<tr><td>${dateText(r.date)}</td><td>${formatMoney(r22)}</td><td>${formatMoney(r8)}</td></tr>`;
+      return `<tr><td>${escapeHTML(dateText(r.date))}</td><td>${formatMoney(r22)}</td><td>${formatMoney(r8)}</td></tr>`;
     }).join("");
 
     const exportBtn = $("exportCsvBtn");
@@ -1101,23 +1262,16 @@
 
   function exportCsv(records) {
     const headers = ["Date", "Session", "Time", "Rate_22K_Per_Gram", "Rate_8g_Sovereign", "Est_24K_Per_Gram", "Est_18K_Per_Gram"];
-    const rows = records.map(r => {
+    const matrix = [headers, ...records.map(r => {
       const r22 = Number(r.rate_22k) || 0;
       const r8 = Number(r.rate_8g) || r22 * 8;
       const r24 = Math.round(r22 * (0.999 / 0.916));
       const r18 = Math.round(r22 * (0.750 / 0.916));
-      return [
-        r.date || "",
-        r.session || "",
-        r.time || "",
-        r22,
-        r8,
-        r24,
-        r18
-      ].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",");
-    });
-
-    const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
+      return [r.date || "", r.session || "", r.time || "", r22, r8, r24, r18];
+    })];
+    const csvContent = (typeof GoldLocalTools !== "undefined" && typeof GoldLocalTools.buildCsv === "function")
+      ? GoldLocalTools.buildCsv(matrix)
+      : "\uFEFF" + matrix.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1137,11 +1291,11 @@
   function calculate() {
     const rate = currentMarketRate();
     const mode = ($("calcMode") && $("calcMode").value) || "value";
-    const weight = Math.max(0, parseFloat($("weight") ? $("weight").value : 8) || 0);
-    const budget = Math.max(0, parseFloat($("budget") ? $("budget").value : 100000) || 0);
-    const makingPct = Math.max(0, parseFloat($("making") ? $("making").value : 8) || 0);
-    const gstPct = Math.max(0, parseFloat($("gstRate") ? $("gstRate").value : 3) || 0);
-    const flatFee = Math.max(0, parseFloat($("flatFee") ? $("flatFee").value : 45) || 0);
+    const weight = Math.max(0, numOr($("weight"), 8));
+    const budget = Math.max(0, numOr($("budget"), 100000));
+    const makingPct = Math.max(0, numOr($("making"), 8));
+    const gstPct = Math.max(0, numOr($("gstRate"), 3));
+    const flatFee = Math.max(0, numOr($("flatFee"), 45));
 
     if (!rate) {
       if ($("weightField")) $("weightField").style.display = mode === "value" ? "flex" : "none";
@@ -1317,6 +1471,9 @@
             making: $("receiptMaking").textContent,
             makingPct: $("making").value,
             gst: $("receiptGst").textContent,
+            gstPct: $("gstRate") ? $("gstRate").value : 3,
+            mode: ($("calcMode") && $("calcMode").value) || "value",
+            lang: state.language,
             fee: $("receiptFee").textContent,
             oldGold: $("receiptOldGoldLine").style.display !== "none" ? $("receiptOldGold").textContent : null,
             total: $("calcResult").textContent,
@@ -1374,6 +1531,9 @@
     const apply = language => {
       state.language = language === "ta" ? "ta" : "en";
       document.documentElement.lang = state.language;
+      if (state.language === "ta" && typeof window.loadTamilFont === "function") {
+        window.loadTamilFont();
+      }
       document.querySelectorAll("[data-i18n]").forEach(el => {
         if (!el.dataset.enText) el.dataset.enText = el.textContent.trim();
         el.textContent = translated(el.dataset.i18n, el.dataset.enText);
@@ -1478,8 +1638,8 @@
       if (tip) tip.textContent = "Bill comparison will appear when a verified Chennai 22K rate is available.";
       return;
     }
-    const w = parseFloat($("auditWeight") ? $("auditWeight").value : 16) || 0;
-    const quotedBill = parseFloat($("auditShopPrice") ? $("auditShopPrice").value : 0) || 0;
+    const w = Math.max(0, numOr($("auditWeight"), 16));
+    const quotedBill = Math.max(0, numOr($("auditShopPrice"), 0));
     const designType = $("auditType") ? $("auditType").value : "plain";
 
     const fairVaMap = { plain: 10.5, antique: 16.0, temple: 18.0, coin: 2.0 };
@@ -1515,6 +1675,10 @@
         badge.textContent = "Overpriced — Bargain!";
         tip.innerHTML = `🚨 <strong>Overcharge Alert:</strong> Quoted price has <strong>+${formatMoney(diff)} (+${diffPct.toFixed(1)}%)</strong> excess margin! Counter-offer with <strong>${formatMoney(fairTotal + 1000)}</strong> or walk to an alternative showroom in T. Nagar / Sowcarpet.`;
       }
+    } else if (badge && tip) {
+      badge.className = "meter-badge moderate";
+      badge.textContent = "Enter Shop Quote";
+      tip.textContent = "Enter the showroom's quoted bill total to check markup against the Chennai benchmark.";
     }
   }
 
@@ -1537,7 +1701,7 @@
       });
       return;
     }
-    const w = parseFloat($("meltWeight") ? $("meltWeight").value : 24) || 0;
+    const w = Math.max(0, numOr($("meltWeight"), 24));
     const purityKey = $("meltPurity") ? $("meltPurity").value : "916";
 
     const purityFractions = { "999": 0.999, "916": 0.916, "850": 0.850, "750": 0.750 };
@@ -1581,10 +1745,10 @@
       if (tip) tip.textContent = "Scheme comparison will appear when a verified Chennai 22K rate is available.";
       return;
     }
-    const monthlyAmt = parseFloat($("schemeMonthlyAmount") ? $("schemeMonthlyAmount").value : 10000) || 10000;
+    const monthlyAmt = Math.max(0, numOr($("schemeMonthlyAmount"), 10000));
     const profile = $("schemeJewellerProfile") ? $("schemeJewellerProfile").value : "grt";
-    const vaPct = parseFloat($("schemeVaPct") ? $("schemeVaPct").value : 14) || 14;
-    const growthPct = parseFloat($("schemeGrowthPct") ? $("schemeGrowthPct").value : 10) || 10;
+    const vaPct = Math.max(0, numOr($("schemeVaPct"), 14));
+    const growthPct = numOr($("schemeGrowthPct"), 10);
 
     const monthlyFactor = Math.pow(1.0 + growthPct / 100.0, 1.0 / 12.0);
     const monthlyPrices = [];
@@ -1620,7 +1784,12 @@
       invSum += 1.0 / monthlyPrices[i];
     }
     const harmonicMean = 11.0 / invSum;
-    const breakevenPrice = Math.round((12.0 / 11.0) * harmonicMean);
+    const optBreakeven = (typeof SchemeOptimizer !== "undefined" && typeof SchemeOptimizer.computeBreakevenPrice === "function")
+      ? SchemeOptimizer.computeBreakevenPrice(harmonicMean, vaPct, 1.0)
+      : null;
+    const breakevenPrice = Number.isFinite(optBreakeven)
+      ? Math.round(optBreakeven)
+      : Math.round(harmonicMean * (12.0 / 11.0) / (1 + vaPct / 100));
     const breakevenPct = ((breakevenPrice - rate) / rate) * 100;
 
     // Effective XIRR (true signed Newton-Raphson via SchemeOptimizer)
@@ -1813,15 +1982,17 @@
     if (exportCsvBtn) exportCsvBtn.onclick = () => {
       if (!state.portfolioLots.length) { showToast("No holdings to export"); return; }
       const rate = currentMarketRate() || 0;
-      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const rows = [["Date", "Note", "Weight_g", "Buy_Rate_INR", "Invested_INR", "Current_Value_INR", "PnL_INR"].join(",")];
+      const matrix = [["Date", "Note", "Weight_g", "Buy_Rate_INR", "Invested_INR", "Current_Value_INR", "PnL_INR"]];
       state.portfolioLots.forEach(l => {
         const w = Number(l.weight) || 0, r = Number(l.rate) || 0, inv = Math.round(w * r);
         const cur = rate ? Math.round(w * rate) : "";
         const pnl = rate ? cur - inv : "";
-        rows.push([csvCell(l.date), csvCell(l.note || "Holding lot"), w.toFixed(2), r, inv, cur, pnl].join(","));
+        matrix.push([l.date, l.note || "Holding lot", w.toFixed(2), r, inv, cur, pnl]);
       });
-      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const csvText = (typeof GoldLocalTools !== "undefined" && typeof GoldLocalTools.buildCsv === "function")
+        ? GoldLocalTools.buildCsv(matrix)
+        : "\uFEFF" + matrix.map(row => row.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -1924,8 +2095,8 @@
       totCost += cost;
       if (cur !== null) totVal += cur;
 
-      const pDate = new Date(lot.date || nowMs);
-      const days = Math.max(1, Math.round((nowMs - pDate.getTime()) / (1000 * 60 * 60 * 24)));
+      const pMs = parseLocalDateMs(lot.date);
+      const days = Number.isFinite(pMs) ? Math.max(1, Math.round((nowMs - pMs) / (1000 * 60 * 60 * 24))) : 1;
       weightedDays += days * cost;
 
       const safeDate = escapeHTML(dateText(String(lot.date || "")));
@@ -2074,10 +2245,11 @@
     const setAlarm = inputId => {
       const el = $(inputId);
       const val = parseFloat(el ? el.value : 0);
-      if (!val || val <= 0) {
+      if (!Number.isFinite(val) || val <= 0) {
         showToast("Enter a valid target rate");
         return;
       }
+      state._notifiedTarget = false;
       state.alerts = [{ target_rate: val, active: true, created_at: new Date().toISOString() }];
       try {
         localStorage.setItem("gold_target_alerts", JSON.stringify(state.alerts));
@@ -2166,12 +2338,20 @@
       showToast(`Target Reached: Au 22K is ${formatMoney(r22)}!`);
       if (typeof Notification !== "undefined" && Notification.permission === "granted" && !state._notifiedTarget) {
         state._notifiedTarget = true;
-        try {
-          new Notification("Chennai 22K Target Reached", {
-            body: `22K Hallmark hit ${formatMoney(r22)}/g (target ${formatMoney(target)}/g).`,
-            icon: "icon-192.png"
-          });
-        } catch (_) {}
+        const notifTitle = "Chennai 22K Target Reached";
+        const notifOpts = {
+          body: `22K Hallmark hit ${formatMoney(r22)}/g (target ${formatMoney(target)}/g).`,
+          icon: "icon-192.png"
+        };
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready
+            .then(reg => (reg && typeof reg.showNotification === "function")
+              ? reg.showNotification(notifTitle, notifOpts)
+              : new Notification(notifTitle, notifOpts))
+            .catch(() => { try { new Notification(notifTitle, notifOpts); } catch (_) {} });
+        } else {
+          try { new Notification(notifTitle, notifOpts); } catch (_) {}
+        }
       }
     } else {
       if (statusEl) {
@@ -2193,7 +2373,7 @@
       sheet.inert = true;
       sheet.setAttribute("aria-hidden", "true");
       openBtn.setAttribute("aria-expanded", "false");
-      if (backdrop && !($("alarmSheet") && $("alarmSheet").classList.contains("active"))) {
+      if (backdrop && !($("alarmSheet") && $("alarmSheet").classList.contains("active")) && !($("shareSheet") && $("shareSheet").classList.contains("active"))) {
         backdrop.classList.remove("active");
       }
     };
@@ -2244,8 +2424,9 @@
       if (!el) return;
       let startY = 0, dy = 0, dragging = false;
       el.addEventListener("pointerdown", e => {
-        if (e.target.closest("input, select, button, .share-preview-frame")) return;
+        if (el.scrollTop > 0 || e.target.closest("input, select, button, .share-preview-frame")) return;
         startY = e.clientY; dy = 0; dragging = true;
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
         el.classList.add("is-dragging");
       });
       el.addEventListener("pointermove", e => {
@@ -2253,9 +2434,10 @@
         dy = Math.max(0, e.clientY - startY);
         el.style.transform = `translateY(${dy}px)`;
       });
-      const finish = () => {
+      const finish = e => {
         if (!dragging) return;
         dragging = false;
+        try { if (e && e.pointerId != null) el.releasePointerCapture(e.pointerId); } catch (_) {}
         el.classList.remove("is-dragging");
         el.style.transform = "";
         if (dy > 90 && typeof onDismiss === "function") onDismiss();
@@ -2287,6 +2469,9 @@
   function closeShareSheet() {
     const sheet = $("shareSheet");
     const backdrop = $("sheetBackdrop");
+    const img = $("sharePreviewImg");
+    activeSharePayload = null;
+    if (img) img.removeAttribute("src");
     if (!sheet) return;
     sheet.classList.remove("active");
     sheet.inert = true;
@@ -2328,7 +2513,7 @@
         if (typeof ShareCards !== "undefined" && state.live) {
           const spark = typeof getDailySeriesForRange === "function" ? getDailySeriesForRange("30") : [];
           const activeW = [1, 8, 10].includes(Number(state.heroWeight)) ? Number(state.heroWeight) : 8;
-          const canvas = ShareCards.generateSnapshotCard({ ...state.live, sparkline: spark, weight: activeW });
+          const canvas = ShareCards.generateSnapshotCard({ ...state.live, sparkline: spark, weight: activeW, lang: state.language });
           if (!canvas) { showToast("A verified market rate is not available for sharing"); return; }
           const sovereignRate = Number(state.live.rate_8g) || Number(state.live.rate_22k) * 8;
           handleCanvasShare(canvas, "chennai-gold-snapshot.png", `Chennai 22K Gold: ₹${sovereignRate.toLocaleString("en-IN")} (1 Sov)`);
@@ -2355,10 +2540,13 @@
         const { file, title, shareText } = activeSharePayload;
         if (navigator.share) {
           try {
-            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            let canShareFiles = false;
+            try { canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+            if (canShareFiles) {
               await navigator.share({ files: [file], title, text: shareText });
             } else {
-              await navigator.share({ title, text: shareText, url: window.location.href });
+              const shareUrl = canonicalShareUrl();
+              await navigator.share(shareUrl ? { title, text: shareText, url: shareUrl } : { title, text: shareText });
             }
             closeShareSheet();
             return;
@@ -2388,7 +2576,8 @@
 
   function handleCanvasShare(canvas, filename, title) {
     if (!canvas) return Promise.resolve();
-    const shareText = `${title} · ${window.location.href}`;
+    const shareUrl = canonicalShareUrl();
+    const shareText = shareUrl ? `${title} · ${shareUrl}` : title;
     let dataUrl = "";
     let file = null;
     try {
@@ -2401,7 +2590,9 @@
 
     // Call navigator.share synchronously inside the tap gesture so Android Chrome
     // never drops transient user activation or silently falls back to downloading.
-    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+    let canShareFiles = false;
+    try { canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+    if (canShareFiles) {
       try {
         return navigator.share({
           files: [file],
@@ -2433,6 +2624,15 @@
   // ==========================================================================
   // INITIALIZATION
   // ==========================================================================
+  window.addEventListener("error", event => {
+    if (!event || !event.message) return;
+    console.error("Unhandled app error:", event.error || event.message);
+    showInlineError("Something went wrong. Tap refresh or reload if data looks stale.");
+  });
+  window.addEventListener("unhandledrejection", event => {
+    console.error("Unhandled promise rejection:", event && event.reason);
+  });
+
   window.addEventListener("DOMContentLoaded", () => {
     // Bind the primary navigation first, then isolate optional feature boot
     // failures so a calculator/chart issue cannot disable every tab and feed.
@@ -2549,7 +2749,9 @@
       }
       return d;
     };
-    const linePath = smoothLine(coords);
+    const linePath = (typeof QuantRisk !== "undefined" && typeof QuantRisk.drawMonotoneSvgPath === "function")
+      ? QuantRisk.drawMonotoneSvgPath(coords.map(c => ({ x: c[0], y: c[1] })), 1)
+      : smoothLine(coords);
     const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${H} L${coords[0][0].toFixed(1)},${H} Z`;
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     const mood = state.mood || "mood-flat";
@@ -2683,7 +2885,7 @@
           ? "var(--bad)"
           : "var(--ink-primary)";
     }
-    const rsi = $("rsiValText");
+    const rsi = $("rsiVal");
     if (subEl && rsi && rsi.textContent) {
       subEl.textContent = `RSI ${rsi.textContent.trim()} · Details →`;
     }

@@ -30,15 +30,30 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
 
       - name: Install pipeline dependencies
-        run: python -m pip install requests beautifulsoup4
+        run: python -m pip install -r requirements.txt
 
       - name: Run market-data and layout checks
         run: |
           python tests/test_quant_pipeline.py
           python tests/test_mobile_alignment.py
+
+      - name: Audit history gaps
+        shell: bash
+        run: |
+          if ! python3 check_history_gaps.py data/history.json; then
+            echo "::warning::check_history_gaps.py reported issues in data/history.json (non-blocking until legacy PM-before-AM inversions and intraday spikes are cleaned)."
+          fi
 
       - name: Run client, calculator, and Worker tests
         run: |
@@ -52,4 +67,4 @@ jobs:
       - name: Check JavaScript syntax and JSON payloads
         run: |
           for file in js/*.js workers/live-prices/src/*.mjs sw.js; do node --check "$file"; done
-          python -c 'import json,pathlib; files=list(pathlib.Path("data").glob("*.json")); [json.loads(p.read_text(encoding="utf-8")) for p in files]; print(f"Validated {len(files)} JSON data files")'
+          python -c 'import json,pathlib; files=sorted(pathlib.Path("data").glob("*.json")); [json.loads(p.read_text(encoding="utf-8")) for p in files]; print(f"Validated {len(files)} JSON data files")'

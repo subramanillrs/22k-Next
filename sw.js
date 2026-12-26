@@ -1,11 +1,11 @@
 /**
  * ============================================================================
- * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 50)
+ * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 51)
  * Offline resilient app shell and network-first market data
  * ============================================================================
  */
 
-const CACHE_NAME = "gold-terminal-v50";
+const CACHE_NAME = "gold-terminal-v51";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -13,22 +13,33 @@ const STATIC_ASSETS = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
-  "./css/app.css?v=50",
-  "./js/app.js?v=50",
-  "./js/live-price-config.js?v=50",
-  "./js/local-tools.js?v=50",
-  "./js/ml-engine.js?v=50",
-  "./js/quant-risk.js?v=50",
-  "./js/scheme-optimizer.js?v=50",
-  "./js/share-cards.js?v=50",
-  "./js/audio-chimes.js?v=50"
+  "./icon-maskable-192.png",
+  "./icon-maskable-512.png",
+  "./css/app.css?v=51",
+  "./js/app.js?v=51",
+  "./js/live-price-config.js?v=51",
+  "./js/local-tools.js?v=51",
+  "./js/ml-engine.js?v=51",
+  "./js/quant-risk.js?v=51",
+  "./js/scheme-optimizer.js?v=51",
+  "./js/share-cards.js?v=51",
+  "./js/audio-chimes.js?v=51"
 ];
 
 self.addEventListener("install", event => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then(cache =>
+      cache.addAll(STATIC_ASSETS).catch(err => {
+        console.warn("SW precache skipped failed assets:", err);
+      })
+    )
   );
+});
+
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", event => {
@@ -45,24 +56,35 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
+  if (event.request.method !== "GET") return;
 
-  // Navigation / HTML requests: Network-first with cache fallback
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/sw.js")) return;
+
+  // Navigation / HTML requests: Network-first with offline app-shell fallback
   if (event.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          if (!response || response.status !== 200) return response;
+          if (!response || response.status !== 200 || response.type !== "basic") return response;
           return caches.open(CACHE_NAME)
             .then(cache => cache.put(event.request, response.clone()))
             .then(() => response, () => response);
         })
-        .catch(() => caches.match(event.request, { ignoreSearch: true }))
+        .catch(() =>
+          caches.match(event.request, { ignoreSearch: true })
+            .then(cached => cached || caches.match("./index.html", { ignoreSearch: true }))
+            .then(res => res || new Response("Offline", {
+              status: 503,
+              headers: { "Content-Type": "text/plain; charset=utf-8" }
+            }))
+        )
     );
     return;
   }
 
-  // Data requests: Network-first with cache fallback
+  // Same-origin data requests: Network-first with cache fallback and 503 on miss
   if (url.pathname.includes("/data/") || url.pathname.endsWith("/live")) {
     // Pollers add a fresh query string on every check. Keep one current entry
     // per data path instead of accumulating a cache key every minute.
@@ -70,27 +92,38 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          if (!response || response.status !== 200) return response;
+          if (!response || response.status !== 200 || response.type !== "basic") return response;
           return caches.open(CACHE_NAME)
             .then(cache => cache.put(cacheKey, response.clone()))
             .then(() => response, () => response);
         })
-        .catch(() => caches.match(cacheKey))
+        .catch(() =>
+          caches.match(cacheKey).then(cached =>
+            cached || new Response(JSON.stringify({ error: "offline" }), {
+              status: 503,
+              headers: { "Content-Type": "application/json; charset=utf-8" }
+            })
+          )
+        )
     );
     return;
   }
 
-  // App shell / static assets: stale-while-revalidate. Keep query strings in
-  // cache keys so a versioned URL never receives an older build.
+  // Same-origin app shell / static assets: stale-while-revalidate. Keep query
+  // strings in cache keys so a versioned URL never receives an older build.
   event.respondWith(
     caches.match(event.request).then(cached => {
       const networkFetch = fetch(event.request).then(response => {
-        if (!response || response.status !== 200) return response;
+        if (!response || response.status !== 200 || response.type !== "basic") return response;
         return caches.open(CACHE_NAME)
           .then(cache => cache.put(event.request, response.clone()))
           .then(() => response, () => response);
-      }).catch(() => cached);
+      }).catch(() => cached || new Response("Offline", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      }));
 
+      event.waitUntil(networkFetch);
       return cached || networkFetch;
     })
   );

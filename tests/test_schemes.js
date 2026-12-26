@@ -56,13 +56,23 @@ if (cashRes.voucherValue === 120000 && cashRes.effectiveXIRRPct > 14.0 && cashRe
   throw new Error("[TEST 3 FAIL] Invalid cash scheme result: " + JSON.stringify(cashRes));
 }
 
-// [TEST 4] Analytical Harmonic Mean Breakeven Gold Price
+// [TEST 4] Analytical Harmonic Mean Breakeven Gold Price (H * (11+b) / (11*(1+va)))
 const breakeven = SchemeOptimizer.computeBreakevenPrice(14145, 14.0, 1.0);
-if (breakeven > 14000 && breakeven < 16000) {
-  print("  ✓ [TEST 4] Breakeven price computed: ₹" + breakeven + "/g (appreciation threshold)");
+const breakevenZeroVa = SchemeOptimizer.computeBreakevenPrice(14145, 0.0, 1.0);
+if (breakeven === 13536 && breakevenZeroVa === 15431) {
+  print("  ✓ [TEST 4] Breakeven prices verified: ₹" + breakeven + "/g (14% VA), ₹" + breakevenZeroVa + "/g (0% VA)");
 } else {
-  throw new Error("[TEST 4 FAIL] Invalid breakeven: " + breakeven);
+  throw new Error("[TEST 4 FAIL] Expected 13536 / 15431, got: " + breakeven + " / " + breakevenZeroVa);
 }
+
+// [TEST 5] XIRR Safety Guards (all-negative flows & invalid dates return null)
+if (SchemeOptimizer.solveXIRR([{ date: "2026-01-01", amount: -1000 }, { date: "2026-02-01", amount: -1000 }]) !== null) {
+  throw new Error("[TEST 5a FAIL] All-negative cashflows must return null");
+}
+if (SchemeOptimizer.solveXIRR([{ date: "not-a-date", amount: -1000 }, { date: "2026-12-01", amount: 1100 }]) !== null) {
+  throw new Error("[TEST 5b FAIL] Invalid dates must return null");
+}
+print("  ✓ [TEST 5] XIRR rejects same-sign cashflows and invalid dates cleanly");
 
 print("============================================================");
 print("ALL GOLD SCHEME & XIRR TESTS PASSED 100%! ✓");

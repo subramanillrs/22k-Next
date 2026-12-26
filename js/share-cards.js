@@ -1,8 +1,8 @@
 /**
  * ============================================================================
- * CHENNAI 22K GOLD NEXT: v49 LIVE MARKET MOOD SHARE CARDS
+ * CHENNAI 22K GOLD NEXT: v51 LIVE MARKET MOOD SHARE CARDS
  * Mood-reactive high-DPI cards (Up / Flat / Down × Dark / Light) matching the
- * Plus Jakarta Sans + Inter atmospheric design system.
+ * Plus Jakarta Sans + Noto Sans Tamil + Inter atmospheric design system.
  * ============================================================================
  */
 
@@ -15,8 +15,89 @@
 })(typeof self !== "undefined" ? self : this, function() {
   "use strict";
 
-  const FONT_DISPLAY = "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif";
-  const FONT_UI = "'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
+  const FONT_DISPLAY = "'Plus Jakarta Sans', 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif";
+  const FONT_UI = "'Inter', 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
+
+  const LABELS = {
+    en: {
+      brandSnap: "Chennai 22K",
+      brandSubSnap: "916",
+      latestFix: "Latest fix",
+      latestFixTitle: "Latest Fix",
+      trend30: "30-Day Trend",
+      hero1g: "1g · 22K Hallmark",
+      hero8g: "1 Sovereign · 8g Hallmark",
+      hero10g: "10g · 22K Hallmark",
+      unchanged: "Unchanged",
+      billPrefix: "8g Est. Bill",
+      p24: "24K PURE",
+      p24Sub: "99.9% bullion",
+      p22: "22K HALLMARK",
+      p22Sub: "916 standard",
+      p18: "18K STUDDED",
+      p18Sub: "750 jewellery",
+      perG: "per g",
+      snapFooter: "Official MJDMA Benchmark · Chennai",
+      salem: "Salem",
+      coimbatore: "Coimbatore",
+      madurai: "Madurai",
+      trichy: "Trichy",
+      recTitleValue: "Purchase Quotation",
+      recTitleGrams: "Budget Estimate",
+      recSub: "Chennai 22K",
+      heroValue: "Net Payable Estimate",
+      heroGrams: "Estimated Weight",
+      sumValue: "Total Payable",
+      sumGrams: "Fits Budget",
+      vaWord: "VA",
+      liveMjdma: "Live MJDMA rate",
+      baseGold: "Base 22K Gold",
+      makingPrefix: "Making Charges",
+      gstWord: "GST",
+      hallmarkFee: "Hallmarking Fee",
+      oldGoldCredit: "Old Gold Exchange Credit",
+      recFooter: "Chennai 22K · Itemized Estimate"
+    },
+    ta: {
+      brandSnap: "சென்னை 22K",
+      brandSubSnap: "916",
+      latestFix: "சமீபத்திய விலை",
+      latestFixTitle: "சமீபத்திய விலை",
+      trend30: "30 நாள் போக்கு",
+      hero1g: "1 கிராம் · 22K ஹால்மார்க்",
+      hero8g: "1 சவரன் · 8 கிராம் ஹால்மார்க்",
+      hero10g: "10 கிராம் · 22K ஹால்மார்க்",
+      unchanged: "மாற்றமில்லை",
+      billPrefix: "8g மதிப்பு",
+      p24: "24K தூய தங்கம்",
+      p24Sub: "99.9% சுத்தத் தங்கம்",
+      p22: "22K ஹால்மார்க்",
+      p22Sub: "916 தரம்",
+      p18: "18K கல் நகை",
+      p18Sub: "750 நகை",
+      perG: "கிராமுக்கு",
+      snapFooter: "அதிகாரப்பூர்வ MJDMA விலை · சென்னை",
+      salem: "சேலம்",
+      coimbatore: "கோயம்புத்தூர்",
+      madurai: "மதுரை",
+      trichy: "திருச்சி",
+      recTitleValue: "கொள்முதல் மதிப்பீடு",
+      recTitleGrams: "பட்ஜெட் மதிப்பீடு",
+      recSub: "சென்னை 22K",
+      heroValue: "செலுத்த வேண்டிய தொகை",
+      heroGrams: "மதிப்பிடப்பட்ட எடை",
+      sumValue: "மொத்த தொகை",
+      sumGrams: "பட்ஜெட்டிற்குள்",
+      vaWord: "செய்கூலி",
+      liveMjdma: "நேரடி MJDMA விலை",
+      baseGold: "22K தங்க மதிப்பு",
+      makingPrefix: "செய்கூலி",
+      gstWord: "GST",
+      hallmarkFee: "ஹால்மார்க் கட்டணம்",
+      oldGoldCredit: "பழைய தங்க கழிவு",
+      recFooter: "சென்னை 22K · பில் விவர மதிப்பீடு"
+    }
+  };
 
   function roundRect(ctx, x, y, w, h, r) {
     const rad = Math.min(r, w / 2, h / 2);
@@ -29,14 +110,105 @@
     ctx.closePath();
   }
 
+  function sanitizeText(str, maxLen) {
+    if (str == null) return "";
+    const cleaned = String(str).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim();
+    return maxLen ? cleaned.slice(0, maxLen) : cleaned;
+  }
+
   function formatCompact(n) {
     const val = Math.round(Number(n) || 0);
     return (val < 0 ? "-₹" : "₹") + Math.abs(val).toLocaleString("en-IN");
   }
 
-  function cleanRupee(str) {
-    if (!str) return "₹0";
-    return String(str).replace(/₹\s+/g, "₹").trim();
+  function cleanRupee(str, fallback = "₹0") {
+    const s = sanitizeText(str, 64);
+    if (!s) return fallback;
+    return s.replace(/₹\s+/g, "₹").trim() || fallback;
+  }
+
+  function formatMoneyOrRupee(val, fallback) {
+    if (val === undefined || val === null || val === "") return fallback;
+    if (typeof val === "number") {
+      return Number.isFinite(val) ? formatCompact(val) : fallback;
+    }
+    const cleaned = cleanRupee(val, "");
+    if (!cleaned) return fallback;
+    if (/^-?\d[\d,]*(\.\d+)?$/.test(cleaned)) {
+      return formatCompact(Number(cleaned.replace(/,/g, "")));
+    }
+    return cleaned;
+  }
+
+  function cleanCredit(val) {
+    if (val === undefined || val === null || val === "") return "";
+    if (typeof val === "number") {
+      if (!Number.isFinite(val) || val === 0) return "";
+      return `-${formatCompact(Math.abs(val))}`;
+    }
+    const raw = sanitizeText(val, 64);
+    if (!raw) return "";
+    const stripped = raw.replace(/^[\s\-–−]+/, "").trim();
+    if (!stripped) return "";
+    const normalized = cleanRupee(stripped, "");
+    if (!normalized) return "";
+    if (/^\d[\d,]*(\.\d+)?$/.test(normalized)) {
+      return `-${formatCompact(Number(normalized.replace(/,/g, "")))}`;
+    }
+    return `-${normalized}`;
+  }
+
+  function formatPct(val, fallback) {
+    if (val === undefined || val === null || String(val).trim() === "") return String(fallback);
+    const num = Number(val);
+    if (!Number.isFinite(num) || num < 0) return String(fallback);
+    return String(Math.round(num * 100) / 100);
+  }
+
+  function fmtDatePill(d, fallbackText) {
+    const s = sanitizeText(d, 40);
+    if (!s) return fallbackText;
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return s;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const mo = months[Number(m[2]) - 1] || m[2];
+    return `${Number(m[3])} ${mo} ${m[1]}`;
+  }
+
+  function fitFont(ctx, text, weight, maxPx, minPx, family, maxWidth) {
+    let size = maxPx;
+    ctx.font = `${weight} ${size}px ${family}`;
+    if (!Number.isFinite(maxWidth) || maxWidth <= 0) return size;
+    while (size > minPx && ctx.measureText(text).width > maxWidth) {
+      size = Math.max(minPx, size - 1);
+      ctx.font = `${weight} ${size}px ${family}`;
+    }
+    return size;
+  }
+
+  function truncateText(ctx, text, maxWidth) {
+    const s = String(text || "");
+    if (!Number.isFinite(maxWidth) || maxWidth <= 0) return "";
+    if (ctx.measureText(s).width <= maxWidth) return s;
+    const ell = "…";
+    let out = s;
+    while (out.length > 0 && ctx.measureText(out + ell).width > maxWidth) {
+      out = out.slice(0, -1);
+    }
+    return out ? out.trimEnd() + ell : ell;
+  }
+
+  function getActiveLang(langHint) {
+    if (langHint === "ta" || langHint === "en") return langHint;
+    if (typeof document !== "undefined" && document.documentElement) {
+      const docLang = (
+        document.documentElement.lang ||
+        (document.documentElement.getAttribute && document.documentElement.getAttribute("lang")) ||
+        ""
+      ).toLowerCase();
+      if (docLang.startsWith("ta")) return "ta";
+    }
+    return "en";
   }
 
   function getActiveTheme() {
@@ -149,6 +321,10 @@
   }
 
   function paintBrandHeader(ctx, W, p, titleText, subText, pillText) {
+    const safeTitle = sanitizeText(titleText, 64);
+    const safeSub = sanitizeText(subText, 40);
+    const safePill = sanitizeText(pillText, 64);
+
     // Glowing mood dot (drawn via roundRect circle for mock-canvas compatibility)
     ctx.fillStyle = p.accentSoft;
     roundRect(ctx, 38, 37, 22, 22, 11);
@@ -157,21 +333,14 @@
     roundRect(ctx, 43, 42, 12, 12, 6);
     ctx.fill();
 
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = p.ink;
-    ctx.font = `700 20px ${FONT_DISPLAY}`;
-    ctx.fillText(titleText, 70, 48);
+    let pillX = W - 38;
+    if (safePill) {
+      const maxPillW = Math.round(W * 0.42);
+      fitFont(ctx, safePill, 600, 12, 10, FONT_UI, maxPillW - 24);
+      const measuredPill = ctx.measureText(safePill).width + 26;
+      const pillW = Math.min(maxPillW, measuredPill);
+      pillX = W - 38 - pillW;
 
-    const titleW = ctx.measureText(titleText).width;
-    ctx.fillStyle = p.inkMuted;
-    ctx.font = `600 13px ${FONT_UI}`;
-    ctx.fillText(subText, 70 + titleW + 10, 49);
-
-    if (pillText) {
-      ctx.font = `600 12px ${FONT_UI}`;
-      const pillW = ctx.measureText(pillText).width + 26;
-      const pillX = W - 38 - pillW;
       ctx.fillStyle = p.pillBg;
       roundRect(ctx, pillX, 33, pillW, 30, 15);
       ctx.fill();
@@ -181,40 +350,114 @@
 
       ctx.fillStyle = p.inkSub;
       ctx.textAlign = "center";
-      ctx.fillText(pillText, pillX + pillW / 2, 48);
+      ctx.textBaseline = "middle";
+      const pillTextMaxW = pillW - 18;
+      ctx.fillText(safePill, pillX + pillW / 2, 48, pillTextMaxW);
     }
+
+    const leftX = 70;
+    const rightLimit = safePill ? pillX - 16 : W - 38;
+    const availW = Math.max(80, rightLimit - leftX);
+    const titleMaxW = safeSub ? Math.max(80, Math.min(availW * 0.72, availW - 56)) : availW;
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = p.ink;
+    fitFont(ctx, safeTitle, 700, 20, 14, FONT_DISPLAY, titleMaxW);
+    const drawnTitleW = Math.min(titleMaxW, ctx.measureText(safeTitle).width);
+    ctx.fillText(safeTitle, leftX, 48, titleMaxW);
+
+    if (safeSub) {
+      const subX = leftX + drawnTitleW + 10;
+      const subMaxW = rightLimit - subX;
+      if (subMaxW >= 24) {
+        ctx.fillStyle = p.inkMuted;
+        fitFont(ctx, safeSub, 600, 13, 10.5, FONT_UI, subMaxW);
+        const subToDraw = ctx.measureText(safeSub).width > subMaxW * 1.25
+          ? truncateText(ctx, safeSub, subMaxW)
+          : safeSub;
+        ctx.fillText(subToDraw, subX, 49, subMaxW);
+      }
+    }
+
+    // Reset baseline so callers never inherit state from header
+    ctx.textBaseline = "alphabetic";
   }
 
   function drawSmoothSparkline(ctx, values, x, y, w, h, strokeColor, fillTopColor) {
     if (!Array.isArray(values) || values.length < 2) return;
-    const nums = values.map(v => Number(v && typeof v === "object" ? v.rate : v)).filter(n => Number.isFinite(n) && n > 0);
+    const nums = values
+      .map(v => Number(v && typeof v === "object" ? v.rate : v))
+      .filter(n => Number.isFinite(n) && n > 0);
     if (nums.length < 2) return;
+
     const min = Math.min(...nums);
     const max = Math.max(...nums);
-    const span = Math.max(1, max - min);
-    const pts = nums.map((n, i) => [
-      x + (i / (nums.length - 1)) * w,
-      y + (1 - (n - min) / span) * h
+    const isFlat = Math.abs(max - min) < 1e-9;
+    const n = nums.length;
+    const pts = nums.map((val, i) => [
+      x + (i / (n - 1)) * w,
+      isFlat ? y + h / 2 : y + (1 - (val - min) / (max - min)) * h
     ]);
 
-    // Catmull-Rom interpolation using plain lineTo segments (works cleanly on mock canvas too)
+    // Fritsch-Carlson monotone cubic Hermite interpolation (no overshoot, plain lineTo for mock canvas)
+    const dx = w / (n - 1);
+    const d = [];
+    for (let i = 0; i < n - 1; i++) {
+      d.push((pts[i + 1][1] - pts[i][1]) / dx);
+    }
+    const m = new Array(n).fill(0);
+    if (n === 2) {
+      m[0] = d[0];
+      m[1] = d[0];
+    } else {
+      m[0] = d[0];
+      m[n - 1] = d[n - 2];
+      for (let i = 1; i < n - 1; i++) {
+        if (d[i - 1] * d[i] <= 0) {
+          m[i] = 0;
+        } else {
+          m[i] = (d[i - 1] + d[i]) / 2;
+        }
+      }
+      for (let i = 0; i < n - 1; i++) {
+        if (Math.abs(d[i]) < 1e-12) {
+          m[i] = 0;
+          m[i + 1] = 0;
+        } else {
+          const a = m[i] / d[i];
+          const b = m[i + 1] / d[i];
+          const s = a * a + b * b;
+          if (s > 9) {
+            const tau = 3 / Math.sqrt(s);
+            m[i] = tau * a * d[i];
+            m[i + 1] = tau * b * d[i];
+          }
+        }
+      }
+    }
+
     const dense = [];
     const steps = 6;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[Math.max(0, i - 1)];
-      const p1 = pts[i];
-      const p2 = pts[i + 1];
-      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let i = 0; i < n - 1; i++) {
+      const x0 = pts[i][0];
+      const y0 = pts[i][1];
+      const y1 = pts[i + 1][1];
       for (let s = 0; s < steps; s++) {
         const t = s / steps;
         const t2 = t * t;
         const t3 = t2 * t;
-        const px = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
-        const py = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+        const h00 = 2 * t3 - 3 * t2 + 1;
+        const h10 = t3 - 2 * t2 + t;
+        const h01 = -2 * t3 + 3 * t2;
+        const h11 = t3 - t2;
+        const px = x0 + t * dx;
+        const rawPy = h00 * y0 + h10 * dx * m[i] + h01 * y1 + h11 * dx * m[i + 1];
+        const py = Math.max(y, Math.min(y + h, rawPy));
         dense.push([px, py]);
       }
     }
-    dense.push(pts[pts.length - 1]);
+    dense.push(pts[n - 1]);
 
     // Soft vertical area fill
     const areaGrad = ctx.createLinearGradient(0, y, 0, y + h + 18);
@@ -229,13 +472,17 @@
     ctx.fillStyle = areaGrad;
     ctx.fill();
 
-    // Smooth curve stroke
+    // Smooth curve stroke with rounded caps and joins
     ctx.beginPath();
     ctx.moveTo(dense[0][0], dense[0][1]);
     for (let i = 1; i < dense.length; i++) ctx.lineTo(dense[i][0], dense[i][1]);
     ctx.strokeStyle = strokeColor;
     ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
     ctx.stroke();
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
 
     // Glowing end dot
     const last = dense[dense.length - 1];
@@ -250,6 +497,28 @@
     ctx.fill();
   }
 
+  function resolveRegionalCities(marketData, r22, t) {
+    const rp = marketData.submarket_spreads && marketData.submarket_spreads.regional_parity;
+    const specs = [
+      { key: "salem", label: t.salem, fallbackOffset: -10 },
+      { key: "coimbatore", label: t.coimbatore, fallbackOffset: -15 },
+      { key: "madurai", label: t.madurai, fallbackOffset: 15 },
+      { key: "trichy", label: t.trichy, fallbackOffset: -5 }
+    ];
+    return specs.map(spec => {
+      const entry = rp && typeof rp === "object" ? rp[spec.key] : null;
+      let rate;
+      if (entry && Number.isFinite(Number(entry.rate_22k)) && Number(entry.rate_22k) > 0) {
+        rate = Number(entry.rate_22k);
+      } else if (entry && Number.isFinite(Number(entry.basis_spread))) {
+        rate = r22 + Number(entry.basis_spread);
+      } else {
+        rate = r22 + spec.fallbackOffset;
+      }
+      return [spec.label, formatCompact(rate)];
+    });
+  }
+
   /**
    * Generates Live Market Mood Snapshot Card (820 x 560)
    */
@@ -257,6 +526,8 @@
     const r22 = Number(marketData.rate_22k);
     if (!Number.isInteger(r22) || r22 < 5000 || r22 > 50000) return null;
 
+    const lang = getActiveLang(marketData.lang);
+    const t = LABELS[lang];
     const isLight = getActiveTheme() === "light";
     const chg = Number.isFinite(Number(marketData.change)) ? Number(marketData.change) : 0;
     const mood = getActiveMood(chg);
@@ -276,82 +547,95 @@
     paintMoodBackdrop(ctx, W, H, p);
 
     // 2. Minimal header (glowing dot + brand + frosted date pill)
-    const fmtDatePill = (d) => {
-      if (!d) return "Latest fix";
-      const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!m) return String(d);
-      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      const mo = months[Number(m[2]) - 1] || m[2];
-      return `${Number(m[3])} ${mo} ${m[1]}`;
-    };
-    const dateStr = fmtDatePill(marketData.date);
-    const sessionStr = marketData.session ? `${marketData.session} Fix` : "MJDMA";
-    paintBrandHeader(ctx, W, p, "Chennai 22K", "916", `${dateStr} · ${sessionStr}`);
+    const dateStr = fmtDatePill(marketData.date, t.latestFix);
+    const sessionRaw = sanitizeText(marketData.session, 20);
+    const sessionStr = sessionRaw ? `${sessionRaw} Fix` : "MJDMA";
+    paintBrandHeader(ctx, W, p, t.brandSnap, t.brandSubSnap, `${dateStr} · ${sessionStr}`);
 
     // Optional smooth mini sparkline on the right half of hero
+    const sparkX = 470;
     const hasSpark = Array.isArray(marketData.sparkline) && marketData.sparkline.length >= 2;
     if (hasSpark) {
-      drawSmoothSparkline(ctx, marketData.sparkline, 470, 126, 304, 86, p.accent, p.accentSoft);
+      drawSmoothSparkline(ctx, marketData.sparkline, sparkX, 126, 304, 86, p.accent, p.accentSoft);
       ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
       ctx.fillStyle = p.inkMuted;
-      ctx.font = `600 11px ${FONT_UI}`;
-      ctx.fillText("30-Day Trend", 774, 108);
+      fitFont(ctx, t.trend30, 600, 11, 9.5, FONT_UI, 304);
+      ctx.fillText(t.trend30, 774, 108, 304);
     }
 
-    // 3. Box-free Atmospheric Hero Rate
+    // 3. Box-free Atmospheric Hero Rate (clamped away from sparkline when present)
+    const heroMaxW = hasSpark ? sparkX - 18 - 42 : W - 84;
     const weight = [1, 8, 10].includes(Number(marketData.weight)) ? Number(marketData.weight) : 8;
     const candidateRate8 = Number(marketData.rate_8g);
     const heroVal = weight === 8 && Number.isInteger(candidateRate8) && candidateRate8 > 0
       ? candidateRate8
       : Math.round(r22 * weight);
-    const heroLabelMap = { 1: "1g · 22K Hallmark", 8: "1 Sovereign · 8g Hallmark", 10: "10g · 22K Hallmark" };
+    const heroLabelMap = { 1: t.hero1g, 8: t.hero8g, 10: t.hero10g };
     const bill8 = Math.round((r22 * 8 * 1.08 + 45) * 1.03);
 
     ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
     ctx.fillStyle = p.inkMuted;
-    ctx.font = `600 13.5px ${FONT_UI}`;
-    ctx.fillText(heroLabelMap[weight], 42, 118);
+    fitFont(ctx, heroLabelMap[weight], 600, 13.5, 11, FONT_UI, heroMaxW);
+    ctx.fillText(heroLabelMap[weight], 42, 118, heroMaxW);
 
-    ctx.fillStyle = p.ink;
-    ctx.font = `800 62px ${FONT_DISPLAY}`;
     const heroText = formatCompact(heroVal);
-    ctx.fillText(heroText, 40, 174);
+    ctx.fillStyle = p.ink;
+    fitFont(ctx, heroText, 800, 62, 36, FONT_DISPLAY, heroMaxW);
+    ctx.fillText(heroText, 40, 174, heroMaxW);
 
-    // Single-line delta pill right beneath hero numeral
+    // Single-line delta pill right beneath hero numeral (clamped away from sparkline)
     const chgWVal = Math.round(chg * weight);
     const isUp = chgWVal > 0;
     const isDown = chgWVal < 0;
     const chgAbs = Math.abs(chgWVal).toLocaleString("en-IN");
-    const chgText = isUp ? `▲ +₹${chgAbs} (${weight}g)` : (isDown ? `▼ -₹${chgAbs} (${weight}g)` : "● Unchanged");
+    const chgText = isUp ? `▲ +₹${chgAbs} (${weight}g)` : (isDown ? `▼ -₹${chgAbs} (${weight}g)` : `● ${t.unchanged}`);
+    const sublineText = `1g ${formatCompact(r22)}  ·  ${t.billPrefix} ${formatCompact(bill8)}`;
 
-    ctx.font = `700 13px ${FONT_UI}`;
-    const chgW = ctx.measureText(chgText).width + 26;
+    const maxPillW = hasSpark ? Math.min(220, heroMaxW) : Math.min(340, heroMaxW);
+    fitFont(ctx, chgText, 700, 13, 10.5, FONT_UI, maxPillW - 22);
+    const chgW = Math.min(maxPillW, ctx.measureText(chgText).width + 26);
+
     ctx.fillStyle = p.accentSoft;
     roundRect(ctx, 42, 210, chgW, 30, 15);
     ctx.fill();
 
     ctx.fillStyle = isUp ? p.good : (isDown ? p.bad : p.accent);
     ctx.textAlign = "center";
-    ctx.fillText(chgText, 42 + chgW / 2, 225);
+    ctx.textBaseline = "middle";
+    ctx.fillText(chgText, 42 + chgW / 2, 225, chgW - 16);
 
+    const inlineSubX = 42 + chgW + 14;
+    const inlineSubMaxW = (42 + heroMaxW) - inlineSubX;
     ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
     ctx.fillStyle = p.inkSub;
-    ctx.font = `600 13px ${FONT_UI}`;
-    ctx.fillText(`1g ${formatCompact(r22)}  ·  8g Est. Bill ${formatCompact(bill8)}`, 42 + chgW + 16, 225);
+    fitFont(ctx, sublineText, 600, 13, 10.5, FONT_UI, Math.max(1, inlineSubMaxW));
+    if (inlineSubMaxW >= 100 && ctx.measureText(sublineText).width <= inlineSubMaxW) {
+      ctx.fillText(sublineText, inlineSubX, 225, inlineSubMaxW);
+    } else {
+      // Place neatly below delta pill when sparkline narrows the inline slot
+      const stackedMaxW = W - 84;
+      fitFont(ctx, sublineText, 600, 12.5, 10.5, FONT_UI, stackedMaxW);
+      ctx.fillText(sublineText, 42, 256, stackedMaxW);
+    }
 
     // 4. Frosted 3-Column Purity Cards
-    const r24 = Number(marketData.rate_24k) || Math.round(r22 * (0.999 / 0.916));
+    const rawR24 = Number(marketData.rate_24k);
+    const r24 = Number.isFinite(rawR24) && rawR24 > 0 ? rawR24 : Math.round(r22 * (0.999 / 0.916));
     const r18 = Math.round(r22 * (0.750 / 0.916));
     const purities = [
-      { label: "24K PURE", sub: "99.9% bullion", val: formatCompact(r24) },
-      { label: "22K HALLMARK", sub: "916 standard", val: formatCompact(r22), highlight: true },
-      { label: "18K STUDDED", sub: "750 jewellery", val: formatCompact(r18) }
+      { label: t.p24, sub: t.p24Sub, val: formatCompact(r24) },
+      { label: t.p22, sub: t.p22Sub, val: formatCompact(r22), highlight: true },
+      { label: t.p18, sub: t.p18Sub, val: formatCompact(r18) }
     ];
 
     const gridY = 274;
     const gridGap = 14;
     const cardW = (W - 84 - gridGap * 2) / 3;
     const cardH = 128;
+    const cardInnerW = cardW - 40;
 
     purities.forEach((item, i) => {
       const cx = 42 + i * (cardW + gridGap);
@@ -363,20 +647,22 @@
       ctx.stroke();
 
       ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
       ctx.fillStyle = item.highlight ? p.accent : p.inkMuted;
-      ctx.font = `700 11.5px ${FONT_UI}`;
-      ctx.fillText(item.label, cx + 20, gridY + 30);
+      fitFont(ctx, item.label, 700, 11.5, 9.5, FONT_UI, cardInnerW);
+      ctx.fillText(item.label, cx + 20, gridY + 30, cardInnerW);
 
       ctx.fillStyle = p.ink;
-      ctx.font = `800 30px ${FONT_DISPLAY}`;
-      ctx.fillText(item.val, cx + 20, gridY + 72);
+      fitFont(ctx, item.val, 800, 30, 18, FONT_DISPLAY, cardInnerW);
+      ctx.fillText(item.val, cx + 20, gridY + 72, cardInnerW);
 
+      const subLine = `${item.sub} · ${t.perG}`;
       ctx.fillStyle = p.inkSub;
-      ctx.font = `500 12px ${FONT_UI}`;
-      ctx.fillText(`${item.sub} · per g`, cx + 20, gridY + 102);
+      fitFont(ctx, subLine, 500, 12, 9.5, FONT_UI, cardInnerW);
+      ctx.fillText(subLine, cx + 20, gridY + 102, cardInnerW);
     });
 
-    // 5. Frosted Regional Parity Strip
+    // 5. Frosted Regional Parity Strip (uses submarket_spreads.regional_parity when provided)
     const stripY = 422;
     const stripW = W - 84;
     ctx.fillStyle = p.card;
@@ -386,13 +672,9 @@
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    const cities = [
-      ["Salem", formatCompact(r22 - 10)],
-      ["Coimbatore", formatCompact(r22 - 15)],
-      ["Madurai", formatCompact(r22 + 15)],
-      ["Trichy", formatCompact(r22 - 5)]
-    ];
+    const cities = resolveRegionalCities(marketData, r22, t);
     const cityW = stripW / cities.length;
+    const cityMaxW = cityW - 16;
     cities.forEach(([name, price], i) => {
       const cx = 42 + i * cityW;
       if (i > 0) {
@@ -403,41 +685,69 @@
         ctx.stroke();
       }
       ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
       ctx.fillStyle = p.inkMuted;
-      ctx.font = `600 11px ${FONT_UI}`;
-      ctx.fillText(name, cx + cityW / 2, stripY + 20);
+      fitFont(ctx, name, 600, 11, 9, FONT_UI, cityMaxW);
+      ctx.fillText(name, cx + cityW / 2, stripY + 20, cityMaxW);
+
       ctx.fillStyle = p.ink;
-      ctx.font = `700 14px ${FONT_DISPLAY}`;
-      ctx.fillText(price, cx + cityW / 2, stripY + 39);
+      fitFont(ctx, price, 700, 14, 10.5, FONT_DISPLAY, cityMaxW);
+      ctx.fillText(price, cx + cityW / 2, stripY + 39, cityMaxW);
     });
 
     // 6. Clean Footer
+    const footerSpan = W - 84;
+    ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     ctx.fillStyle = p.inkMuted;
-    ctx.font = `500 12px ${FONT_UI}`;
-    ctx.fillText("Official MJDMA Benchmark · Chennai", 42, 514);
+    fitFont(ctx, t.snapFooter, 500, 12, 10, FONT_UI, footerSpan * 0.56);
+    ctx.fillText(t.snapFooter, 42, 514, footerSpan * 0.56);
 
+    const domain = "subramanillrs.github.io/22k-Next";
     ctx.textAlign = "right";
     ctx.fillStyle = p.accent;
-    ctx.font = `700 12px ${FONT_UI}`;
-    ctx.fillText("subramanillrs.github.io/22k-Next", W - 42, 514);
+    fitFont(ctx, domain, 700, 12, 10, FONT_UI, footerSpan * 0.41);
+    ctx.fillText(domain, W - 42, 514, footerSpan * 0.41);
 
+    ctx.textBaseline = "alphabetic";
     return canvas;
   }
 
   /**
-   * Generates Live Market Mood Quotation Receipt Card (720 x 640)
+   * Generates Live Market Mood Quotation Receipt Card (720 x dynamic H)
    */
   function generateReceiptCard(receiptData = {}) {
+    const lang = getActiveLang(receiptData.lang);
+    const t = LABELS[lang];
     const isLight = getActiveTheme() === "light";
     const mood = getActiveMood(receiptData.change);
     const p = getMoodPalette(mood, isLight);
+    const isGramsMode = receiptData.mode === "grams";
+    const makingPct = formatPct(receiptData.makingPct, 8);
+    const gstPct = formatPct(receiptData.gstPct, 3);
 
-    const canvas = document.createElement("canvas");
+    // Build breakdown rows BEFORE sizing canvas so adding oldGold never collides with footer
+    const lines = [
+      [t.baseGold, formatMoneyOrRupee(receiptData.base, "₹0"), false],
+      [`${t.makingPrefix} (${makingPct}%)`, formatMoneyOrRupee(receiptData.making, "₹0"), false],
+      [`${t.gstWord} (${gstPct}%)`, formatMoneyOrRupee(receiptData.gst, "₹0"), false],
+      [t.hallmarkFee, formatMoneyOrRupee(receiptData.fee, "₹0"), false]
+    ];
+    const creditVal = cleanCredit(receiptData.oldGold);
+    if (creditVal) {
+      lines.push([t.oldGoldCredit, creditVal, true]);
+    }
+
     const W = 720;
-    const H = 640;
+    const rowH = 52;
+    const boxY = 252;
+    const boxH = rowH * lines.length + 24;
+    const sumY = boxY + boxH + 18;
+    const sumH = 72;
+    const H = sumY + sumH + 66; // 640px for 4 rows, 692px for 5 rows
     const dpr = Math.min(2, Math.max(1, (typeof window !== "undefined" && window.devicePixelRatio) || 1.5));
 
+    const canvas = document.createElement("canvas");
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     const ctx = canvas.getContext("2d");
@@ -447,49 +757,42 @@
     paintMoodBackdrop(ctx, W, H, p);
 
     // 2. Header
-    const fmtRecDate = (d) => {
-      if (!d) return "Latest Fix";
-      const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!m) return String(d);
-      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      return `${Number(m[3])} ${months[Number(m[2]) - 1] || m[2]} ${m[1]}`;
-    };
-    paintBrandHeader(ctx, W, p, "Purchase Quotation", "Chennai 22K", fmtRecDate(receiptData.date));
+    paintBrandHeader(
+      ctx,
+      W,
+      p,
+      isGramsMode ? t.recTitleGrams : t.recTitleValue,
+      t.recSub,
+      fmtDatePill(receiptData.date, t.latestFixTitle)
+    );
 
     // 3. Total Hero Directly in Atmosphere
+    const heroLabel = isGramsMode ? t.heroGrams : t.heroValue;
+    const heroTotalText = cleanRupee(receiptData.total, isGramsMode ? "—" : "₹—");
+    const heroMaxW = W - 84;
+
     ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
     ctx.fillStyle = p.inkMuted;
-    ctx.font = `600 13px ${FONT_UI}`;
-    ctx.fillText("Net Payable Estimate", 42, 114);
+    fitFont(ctx, heroLabel, 600, 13, 11, FONT_UI, heroMaxW);
+    ctx.fillText(heroLabel, 42, 114, heroMaxW);
 
     ctx.fillStyle = p.ink;
-    ctx.font = `800 54px ${FONT_DISPLAY}`;
-    ctx.fillText(cleanRupee(receiptData.total || "₹—"), 40, 166);
+    fitFont(ctx, heroTotalText, 800, 54, 30, FONT_DISPLAY, heroMaxW);
+    ctx.fillText(heroTotalText, 40, 166, heroMaxW);
 
-    ctx.font = `600 12.5px ${FONT_UI}`;
-    const metaText = `${receiptData.makingPct || "8"}% VA · 3% GST · Live MJDMA rate`;
-    const metaW = ctx.measureText(metaText).width + 26;
+    const metaText = `${makingPct}% ${t.vaWord} · ${gstPct}% ${t.gstWord} · ${t.liveMjdma}`;
+    fitFont(ctx, metaText, 600, 12.5, 10, FONT_UI, heroMaxW - 26);
+    const metaW = Math.min(heroMaxW, ctx.measureText(metaText).width + 26);
     ctx.fillStyle = p.accentSoft;
     roundRect(ctx, 42, 198, metaW, 28, 14);
     ctx.fill();
     ctx.fillStyle = p.accent;
     ctx.textAlign = "center";
-    ctx.fillText(metaText, 42 + metaW / 2, 212);
+    ctx.textBaseline = "middle";
+    ctx.fillText(metaText, 42 + metaW / 2, 212, metaW - 18);
 
     // 4. Frosted Hairline Breakdown Card
-    const lines = [
-      ["Base 22K Gold", cleanRupee(receiptData.base || "₹0")],
-      [`Making Charges (${receiptData.makingPct || "8"}%)`, cleanRupee(receiptData.making || "₹0")],
-      ["GST (3%)", cleanRupee(receiptData.gst || "₹0")],
-      ["Hallmarking Fee", cleanRupee(receiptData.fee || "₹0")]
-    ];
-    if (receiptData.oldGold) {
-      lines.push(["Old Gold Exchange Credit", `-${cleanRupee(receiptData.oldGold)}`]);
-    }
-
-    const rowH = 52;
-    const boxY = 252;
-    const boxH = rowH * lines.length + 24;
     ctx.fillStyle = p.card;
     roundRect(ctx, 42, boxY, W - 84, boxH, 22);
     ctx.fill();
@@ -497,9 +800,10 @@
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    lines.forEach(([label, val], i) => {
+    const rowSpan = W - 128;
+    const rowValCap = Math.round(rowSpan * 0.44);
+    lines.forEach(([label, val, isCredit], i) => {
       const cy = boxY + 12 + i * rowH + rowH / 2;
-      const isCredit = label.includes("Credit");
       if (i > 0) {
         ctx.strokeStyle = p.hair;
         ctx.beginPath();
@@ -507,47 +811,62 @@
         ctx.lineTo(W - 64, boxY + 12 + i * rowH);
         ctx.stroke();
       }
-      ctx.textAlign = "left";
-      ctx.fillStyle = p.inkSub;
-      ctx.font = `500 15px ${FONT_UI}`;
-      ctx.fillText(label, 64, cy);
-
+      ctx.textBaseline = "middle";
       ctx.textAlign = "right";
       ctx.fillStyle = isCredit ? p.good : p.ink;
-      ctx.font = `700 16px ${FONT_DISPLAY}`;
-      ctx.fillText(val, W - 64, cy);
+      fitFont(ctx, val, 700, 16, 12, FONT_DISPLAY, rowValCap);
+      const valDrawnW = Math.min(rowValCap, ctx.measureText(val).width);
+      ctx.fillText(val, W - 64, cy, rowValCap);
+
+      const labelMaxW = Math.max(80, rowSpan - valDrawnW - 18);
+      ctx.textAlign = "left";
+      ctx.fillStyle = p.inkSub;
+      fitFont(ctx, label, 500, 15, 11.5, FONT_UI, labelMaxW);
+      ctx.fillText(label, 64, cy, labelMaxW);
     });
 
     // 5. Net Highlight Footer Card
-    const sumY = boxY + boxH + 18;
     ctx.fillStyle = p.accentSoft;
-    roundRect(ctx, 42, sumY, W - 84, 72, 20);
+    roundRect(ctx, 42, sumY, W - 84, sumH, 20);
     ctx.fill();
     ctx.strokeStyle = p.accentBorder;
     ctx.lineWidth = 1.25;
     ctx.stroke();
 
-    ctx.textAlign = "left";
-    ctx.fillStyle = p.accent;
-    ctx.font = `700 14px ${FONT_UI}`;
-    ctx.fillText("Total Payable", 64, sumY + 36);
+    const sumLabel = isGramsMode ? t.sumGrams : t.sumValue;
+    const sumValueText = isGramsMode
+      ? formatMoneyOrRupee(receiptData.budget, heroTotalText)
+      : heroTotalText;
+    const sumValCap = Math.round(rowSpan * 0.54);
 
+    ctx.textBaseline = "middle";
     ctx.textAlign = "right";
     ctx.fillStyle = p.ink;
-    ctx.font = `800 28px ${FONT_DISPLAY}`;
-    ctx.fillText(cleanRupee(receiptData.total || "₹—"), W - 64, sumY + 37);
+    fitFont(ctx, sumValueText, 800, 28, 17, FONT_DISPLAY, sumValCap);
+    const sumValW = Math.min(sumValCap, ctx.measureText(sumValueText).width);
+    ctx.fillText(sumValueText, W - 64, sumY + sumH / 2 + 1, sumValCap);
+
+    const sumLabelMaxW = Math.max(80, rowSpan - sumValW - 18);
+    ctx.textAlign = "left";
+    ctx.fillStyle = p.accent;
+    fitFont(ctx, sumLabel, 700, 14, 11, FONT_UI, sumLabelMaxW);
+    ctx.fillText(sumLabel, 64, sumY + sumH / 2, sumLabelMaxW);
 
     // 6. Bottom Brand Footer
+    const footerSpan = W - 84;
+    ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     ctx.fillStyle = p.inkMuted;
-    ctx.font = `500 12px ${FONT_UI}`;
-    ctx.fillText("Chennai 22K · Itemized Estimate", 42, H - 30);
+    fitFont(ctx, t.recFooter, 500, 12, 10, FONT_UI, footerSpan * 0.54);
+    ctx.fillText(t.recFooter, 42, H - 30, footerSpan * 0.54);
 
+    const domain = "subramanillrs.github.io/22k-Next";
     ctx.textAlign = "right";
     ctx.fillStyle = p.accent;
-    ctx.font = `700 12px ${FONT_UI}`;
-    ctx.fillText("subramanillrs.github.io/22k-Next", W - 42, H - 30);
+    fitFont(ctx, domain, 700, 12, 10, FONT_UI, footerSpan * 0.43);
+    ctx.fillText(domain, W - 42, H - 30, footerSpan * 0.43);
 
+    ctx.textBaseline = "alphabetic";
     return canvas;
   }
 

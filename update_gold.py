@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 
+import hashlib
 import json
 import math
 import os
 import re
 import statistics
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -14,6 +16,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 # ============================================================
 # PATHS & CONSTANTS
@@ -53,8 +57,19 @@ BANKBAZAAR_URL = "https://www.bankbazaar.com/gold-rate/gold-rate-in-chennai.html
 POLICYBAZAAR_URL = "https://www.policybazaar.com/investment/gold-rate/gold-rate-in-chennai/"
 MONEYCONTROL_URL = "https://www.moneycontrol.com/commodity/gold-price-in-india.html"
 
+# Historical 0/590 success sources are disabled by default to avoid needless
+# latency and failure-streak inflation. Opt in with ENABLE_EXPERIMENTAL_SOURCES=true.
+ENABLE_EXPERIMENTAL_SOURCES = (
+    os.environ.get("ENABLE_EXPERIMENTAL_SOURCES", "false").strip().lower() == "true"
+)
+DISABLED_SOURCES = ("bankbazaar", "moneycontrol", "policybazaar")
+IBJA_FALLBACK_STATUSES = frozenset(
+    {"degraded_mirror", "cached_anchor", "cached_mirror", "synthetic_anchor"}
+)
+ANNUALIZATION_DAYS = 365
+
 POLL_SECONDS = 10
-REQUEST_TIMEOUT = 20
+REQUEST_TIMEOUT = (5, 15)  # (connect_timeout_s, read_timeout_s)
 
 AM_START = (9, 30)
 AM_END = (12, 30)
@@ -84,6 +99,7 @@ def _agreement_tolerance(rate):
         return SOURCE_AGREEMENT_TOLERANCE_MIN
     return max(SOURCE_AGREEMENT_TOLERANCE_MIN, round(rate * (SOURCE_AGREEMENT_TOLERANCE_PCT / 100)))
 
+
 ALERT_STALE_HOURS = 20
 ALERT_DISAGREE_HOURS = 3
 ALERT_COOLDOWN_HOURS = 12
@@ -109,23 +125,48 @@ NEAR_WINDOW_MARGIN_MINUTES = 20
 # made and health_status.json reports webhook_configured: false.
 WEBHOOK_URL = os.environ.get("WEBHOOK_URL", os.environ.get("ALERT_WEBHOOK_URL", "")).strip()
 
-SESSION = requests.Session()
-SESSION.headers.update(
-    {
-        "User-Agent": (
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-            "AppleWebKit/605.1.15 (KHTML, like Gecko) "
-            "Version/18.0 Safari/605.1.15"
-        ),
-        "Accept": (
-            "text/html,application/xhtml+xml,application/xml;"
-            "q=0.9,*/*;q=0.8"
-        ),
-        "Accept-Language": "en-IN,en;q=0.9",
-        "Cache-Control": "no-cache",
-        "Pragma": "no-cache",
-    }
-)
+DEFAULT_HTTP_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/605.1.15 (KHTML, like Gecko) "
+        "Version/18.0 Safari/605.1.15"
+    ),
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;"
+        "q=0.9,*/*;q=0.8"
+    ),
+    "Accept-Language": "en-IN,en;q=0.9",
+    "Cache-Control": "no-cache",
+    "Pragma": "no-cache",
+}
+
+_THREAD_LOCAL = threading.local()
+
+
+def get_http_session():
+    """Return a thread-local requests.Session configured with exponential backoff retries."""
+    session = getattr(_THREAD_LOCAL, "session", None)
+    if session is None:
+        session = requests.Session()
+        session.headers.update(DEFAULT_HTTP_HEADERS)
+        retry = Retry(
+            total=3,
+            connect=2,
+            read=2,
+            backoff_factor=0.6,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset(["GET", "HEAD"]),
+            respect_retry_after_header=True,
+            raise_on_status=False,
+        )
+        adapter = HTTPAdapter(max_retries=retry)
+        session.mount("https://", adapter)
+        session.mount("http://", adapter)
+        _THREAD_LOCAL.session = session
+    return session
+
+
+SESSION = get_http_session()
 
 
 # ============================================================
@@ -210,7 +251,22 @@ def load_json(path, default):
         return default
 
 
-import threading
+def _parse_iso_ist(value):
+    """Parse an ISO timestamp string into IST; naive timestamps are treated as IST."""
+    dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=IST)
+    return dt.astimezone(IST)
+
+
+def _is_ibja_fallback(ibja_obj):
+    if not isinstance(ibja_obj, dict):
+        return True
+    return (
+        bool(ibja_obj.get("is_fallback"))
+        or ibja_obj.get("status") in IBJA_FALLBACK_STATUSES
+    )
+
 
 _SAVE_LOCK = threading.Lock()
 
@@ -219,23 +275,25 @@ def save_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with _SAVE_LOCK:
         temp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-        with open(temp, "w", encoding="utf-8") as f:
-            json.dump(
-                data,
-                f,
-                ensure_ascii=False,
-                indent=2,
-            )
-            f.flush()
-            os.fsync(f.fileno())
-        temp.replace(path)
+        try:
+            with open(temp, "w", encoding="utf-8") as f:
+                json.dump(
+                    data,
+                    f,
+                    ensure_ascii=False,
+                    indent=2,
+                )
+                f.flush()
+                os.fsync(f.fileno())
+            temp.replace(path)
+        except Exception:
+            temp.unlink(missing_ok=True)
+            raise
 
 
 # ============================================================
 # ADAPTIVE MULTI-STRATEGY PARSING ENGINE
 # ============================================================
-
-import hashlib
 
 
 class PageFingerprint:
@@ -263,69 +321,79 @@ class PageFingerprint:
 class SelectorMemory:
     def __init__(self, filepath=SELECTOR_MEMORY_FILE):
         self.filepath = Path(filepath)
+        self._lock = threading.Lock()
         self.memory = load_json(self.filepath, {})
+        if not isinstance(self.memory, dict):
+            self.memory = {}
 
     def get_preferred_strategy(self, source_name: str):
-        return self.memory.get(source_name, {}).get("strategy")
+        with self._lock:
+            return self.memory.get(source_name, {}).get("strategy")
 
     def record_success(self, source_name: str, strategy: str, selector: str = None):
-        if source_name not in self.memory:
-            self.memory[source_name] = {}
-        self.memory[source_name] = {
-            "strategy": strategy,
-            "selector": selector,
-            "updated_at": now_ist().isoformat(),
-        }
-        save_json(self.filepath, self.memory)
+        with self._lock:
+            self.memory[source_name] = {
+                "strategy": strategy,
+                "selector": selector,
+                "updated_at": now_ist().isoformat(),
+            }
+            snapshot = json.loads(json.dumps(self.memory))
+        save_json(self.filepath, snapshot)
 
 
 class SourceReliabilityTracker:
     def __init__(self, filepath=SOURCE_RELIABILITY_FILE):
         self.filepath = Path(filepath)
+        self._lock = threading.Lock()
         self.data = load_json(self.filepath, {})
+        if not isinstance(self.data, dict):
+            self.data = {}
 
     def record_attempt(self, source_name: str, success: bool, confidence: float = 0.0):
         now = now_ist().isoformat()
-        entry = self.data.setdefault(
-            source_name,
-            {
-                "attempts": 0,
-                "successes": 0,
-                "success_rate": 1.0,
-                "avg_parse_confidence": 0.85,
-                "last_success_at": None,
-                "failure_streak": 0,
-                "history": [],
-            },
-        )
-        entry["attempts"] += 1
-        if success:
-            entry["successes"] += 1
-            entry["failure_streak"] = 0
-            entry["last_success_at"] = now
-        else:
-            entry["failure_streak"] += 1
+        with self._lock:
+            entry = self.data.setdefault(
+                source_name,
+                {
+                    "attempts": 0,
+                    "successes": 0,
+                    "success_rate": 1.0,
+                    "avg_parse_confidence": 0.85,
+                    "last_success_at": None,
+                    "failure_streak": 0,
+                    "history": [],
+                },
+            )
+            entry["attempts"] += 1
+            if success:
+                entry["successes"] += 1
+                entry["failure_streak"] = 0
+                entry["last_success_at"] = now
+            else:
+                entry["failure_streak"] += 1
 
-        history = entry.setdefault("history", [])
-        history.append({"ts": now, "success": success, "confidence": confidence})
-        if len(history) > 20:
-            entry["history"] = history[-20:]
+            history = entry.setdefault("history", [])
+            history.append({"ts": now, "success": success, "confidence": confidence})
+            if len(history) > 20:
+                entry["history"] = history[-20:]
 
-        recent_succ = sum(1 for h in entry["history"] if h["success"])
-        entry["success_rate"] = round(recent_succ / len(entry["history"]), 2)
-        confs = [h["confidence"] for h in entry["history"] if h["success"]]
-        entry["avg_parse_confidence"] = (
-            round(sum(confs) / len(confs), 2) if confs else 0.5
-        )
-        save_json(self.filepath, self.data)
+            recent_succ = sum(1 for h in entry["history"] if h["success"])
+            entry["success_rate"] = round(recent_succ / len(entry["history"]), 2)
+            confs = [h["confidence"] for h in entry["history"] if h["success"]]
+            entry["avg_parse_confidence"] = (
+                round(sum(confs) / len(confs), 2) if confs else 0.5
+            )
+            snapshot = json.loads(json.dumps(self.data))
+        save_json(self.filepath, snapshot)
 
     def get_effective_weight(self, source_name: str, base_weight: float) -> float:
-        entry = self.data.get(source_name)
-        if not entry:
-            return base_weight
-        streak = entry.get("failure_streak", 0)
-        succ_rate = entry.get("success_rate", 1.0)
-        conf = entry.get("avg_parse_confidence", 1.0)
+        with self._lock:
+            entry = self.data.get(source_name)
+            if not entry:
+                return base_weight
+            streak = entry.get("failure_streak", 0)
+            succ_rate = entry.get("success_rate", 1.0)
+            conf = entry.get("avg_parse_confidence", 1.0)
         weight = base_weight * (0.3 + 0.7 * succ_rate) * conf
         if streak >= 3:
             weight *= 0.5
@@ -482,14 +550,9 @@ def _hours_since(iso_string, now):
         return None
 
     try:
-        then = datetime.fromisoformat(iso_string)
-
-        if then.tzinfo is None:
-            then = then.replace(tzinfo=IST)
-        else:
-            then = then.astimezone(IST)
-
-        return (now - then).total_seconds() / 3600
+        then = _parse_iso_ist(iso_string)
+        now_ist_dt = now.replace(tzinfo=IST) if now.tzinfo is None else now.astimezone(IST)
+        return (now_ist_dt - then).total_seconds() / 3600
 
     except Exception:
         return None
@@ -506,9 +569,16 @@ DAY_HALF_SPLIT_HOUR = 14
 DAY_HALF_AM_START_HOUR = 6
 
 
-def session_for_time(dt=None):
+def _ensure_ist(dt=None):
     if dt is None:
-        dt = now_ist()
+        return now_ist()
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=IST)
+    return dt.astimezone(IST)
+
+
+def session_for_time(dt=None):
+    dt = _ensure_ist(dt)
     hour = dt.hour
 
     if DAY_HALF_AM_START_HOUR <= hour < DAY_HALF_SPLIT_HOUR:
@@ -518,8 +588,21 @@ def session_for_time(dt=None):
         return "PM"
 
     # Overnight 00:00-05:59 IST prior to the morning fix
-    # reflects the prevailing PM fix
+    # reflects the prevailing PM fix from the previous calendar day.
     return "PM"
+
+
+def effective_session_date(dt=None):
+    """Return (effective_date_iso, session) in IST.
+
+    Overnight 00:00-05:59 IST heartbeats belong to the previous calendar
+    day's prevailing PM session rather than opening a new PM row on the
+    new calendar date before AM.
+    """
+    dt = _ensure_ist(dt)
+    if dt.hour < DAY_HALF_AM_START_HOUR:
+        return (dt.date() - timedelta(days=1)).isoformat(), "PM"
+    return dt.date().isoformat(), session_for_time(dt)
 
 
 def session_for_minutes(mins):
@@ -567,26 +650,27 @@ def extract_history_records(data):
     return []
 
 
+def _history_record_timestamp(record):
+    timestamp = record.get("timestamp")
+    if timestamp:
+        try:
+            return _parse_iso_ist(timestamp).timestamp()
+        except Exception:
+            pass
+    date = str(record.get("date") or "")
+    time_value = str(record.get("time") or "23:59:59")
+    try:
+        return _parse_iso_ist(f"{date}T{time_value}").timestamp()
+    except Exception:
+        return 0
+
+
 def get_previous_rate():
     records = extract_history_records(load_json(HISTORY_FILE, []))
 
-    def record_key(record):
-        timestamp = record.get("timestamp")
-        if timestamp:
-            try:
-                return datetime.fromisoformat(str(timestamp)).timestamp()
-            except Exception:
-                pass
-        date = str(record.get("date") or "")
-        time_value = str(record.get("time") or "23:59:59")
-        try:
-            return datetime.fromisoformat(f"{date}T{time_value}+05:30").timestamp()
-        except Exception:
-            return 0
-
     valid_records = [r for r in records if valid_gold_rate(r.get("rate_22k"))]
     if valid_records:
-        latest = max(valid_records, key=record_key)
+        latest = max(valid_records, key=_history_record_timestamp)
         return int(latest["rate_22k"])
 
     live = load_json(LIVE_FILE, {})
@@ -608,7 +692,7 @@ def get_previous_close_record(before_date=None):
         if isinstance(r, dict) and r.get("date") and str(r.get("date")) < str(before_date) and valid_gold_rate(r.get("rate_22k"))
     ]
     if prev_day_records:
-        return prev_day_records[-1]
+        return max(prev_day_records, key=_history_record_timestamp)
     return None
 
 

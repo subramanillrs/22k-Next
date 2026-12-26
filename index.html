@@ -7,9 +7,19 @@
 <meta name="theme-color" content="#1b1f27" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Chennai 22K Gold Terminal Next — Daily MJDMA benchmark, price trends, jewellery bill calculator, scheme comparison & personal gold vault.">
 
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gold 22K Next">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chennai 22K Gold Terminal Next">
+<meta property="og:description" content="Daily MJDMA 22K/24K gold benchmark, interactive price trends, jewellery bill calculator, scheme comparison & local gold vault.">
+<meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chennai 22K Gold Terminal Next">
+<meta name="twitter:description" content="Daily MJDMA 22K/24K gold benchmark, interactive price trends, jewellery bill calculator, scheme XIRR & local gold vault.">
+<meta name="twitter:image" content="icon-512.png">
 
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -17,9 +27,32 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link id="baseFontsCss" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<script>
+  (function() {
+    var baseLink = document.getElementById("baseFontsCss");
+    if (baseLink) {
+      var promote = function() { if (baseLink.rel !== "stylesheet") baseLink.rel = "stylesheet"; };
+      baseLink.addEventListener("load", promote, { once: true });
+      baseLink.addEventListener("error", promote, { once: true });
+      window.addEventListener("load", promote, { once: true });
+    }
+    window.loadTamilFont = function() {
+      if (document.getElementById("tamilFontCss")) return;
+      var l = document.createElement("link");
+      l.id = "tamilFontCss";
+      l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap";
+      document.head.appendChild(l);
+    };
+    try {
+      if (localStorage.getItem("gold_ui_language_next") === "ta") window.loadTamilFont();
+    } catch (_) {}
+  })();
+</script>
 
-<link rel="stylesheet" href="css/app.css?v=50">
+<link rel="stylesheet" href="css/app.css?v=51">
 
 <title>Chennai 22K Gold Next</title>
 <script id="gold-bootstrap" type="application/json">
@@ -40,7 +73,7 @@
       </button>
 
       <div class="masthead-actions">
-        <button class="icon-btn" id="openAlarmBtn" type="button" aria-label="Target Price Alarm">
+        <button class="icon-btn" id="openAlarmBtn" type="button" aria-label="Target Price Alarm" aria-controls="alarmSheet" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
         <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="More options" aria-controls="settingsSheet" aria-expanded="false">
@@ -55,9 +88,9 @@
     <!-- ====================================================================
          TAB 1: HOME (MARKET)
          ==================================================================== -->
-    <section class="view-page active" id="view-market">
+    <section class="view-page active" id="view-market" aria-label="Live market rates">
       <div class="hero-band" id="heroCard" role="region" aria-label="Chennai 22K Gold benchmark quote">
-        <div class="hero-eyebrow" id="heroWeightLabel">1 Sovereign · 8g Hallmark</div>
+        <h1 class="hero-eyebrow" id="heroWeightLabel" style="margin:0;">1 Sovereign · 8g Hallmark</h1>
         <div class="hero-price" id="hero8Price">—</div>
 
         <div class="hero-pill-row">
@@ -252,7 +285,7 @@
     <!-- ====================================================================
          TAB 2: TRENDS (ANALYTICS)
          ==================================================================== -->
-    <section class="view-page" id="view-analytics">
+    <section class="view-page" id="view-analytics" aria-label="Price trends and outlook">
       <div class="hero-band">
         <div class="pane-kicker">
           <span id="chartMetricLabel" data-i18n="trends.perf">Period Performance</span>
@@ -262,15 +295,15 @@
         <div class="pane-hero-sub">High <strong id="periodHigh">—</strong> · Low <strong id="periodLow">—</strong></div>
 
         <div class="subtabs" role="tablist" aria-label="Analytics views" data-subtab-group="analytics">
-          <button class="subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="analyticsPaneChart" data-i18n="trends.chart">Chart</button>
-          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="analyticsPaneOutlook" data-i18n="trends.outlook">Outlook</button>
-          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="analyticsPaneHistory" data-i18n="trends.history">History</button>
+          <button class="subtab-btn active" id="tabAnalyticsChart" type="button" role="tab" aria-selected="true" aria-controls="analyticsPaneChart" data-subtab-target="analyticsPaneChart" data-i18n="trends.chart">Chart</button>
+          <button class="subtab-btn" id="tabAnalyticsOutlook" type="button" role="tab" aria-selected="false" aria-controls="analyticsPaneOutlook" data-subtab-target="analyticsPaneOutlook" data-i18n="trends.outlook">Outlook</button>
+          <button class="subtab-btn" id="tabAnalyticsHistory" type="button" role="tab" aria-selected="false" aria-controls="analyticsPaneHistory" data-subtab-target="analyticsPaneHistory" data-i18n="trends.history">History</button>
         </div>
       </div>
 
       <div class="content-stack">
         <!-- PANE 1: CHART -->
-        <div class="subpane active" id="analyticsPaneChart" data-subpane-group="analytics">
+        <div class="subpane active" id="analyticsPaneChart" role="tabpanel" aria-labelledby="tabAnalyticsChart" data-subpane-group="analytics">
           <div class="card">
             <div class="range-scroll" id="ranges">
               <button type="button" data-range="7">7D</button>
@@ -353,7 +386,7 @@
         </div>
 
         <!-- PANE 2: OUTLOOK -->
-        <div class="subpane" id="analyticsPaneOutlook" data-subpane-group="analytics">
+        <div class="subpane" id="analyticsPaneOutlook" role="tabpanel" aria-labelledby="tabAnalyticsOutlook" data-subpane-group="analytics">
           <div class="card">
             <div class="card-head">
               <h2 class="card-title" data-i18n="trends.sentiment">Market Sentiment</h2>
@@ -422,7 +455,7 @@
         </div>
 
         <!-- PANE 3: HISTORY -->
-        <div class="subpane" id="analyticsPaneHistory" data-subpane-group="analytics">
+        <div class="subpane" id="analyticsPaneHistory" role="tabpanel" aria-labelledby="tabAnalyticsHistory" data-subpane-group="analytics">
           <div class="card">
             <div class="card-head">
               <h2 class="card-title" data-i18n="trends.historyTitle">Daily Rate History</h2>
@@ -445,7 +478,7 @@
     <!-- ====================================================================
          TAB 3: CALCULATOR (ESTIMATE / AUDIT / MELT)
          ==================================================================== -->
-    <section class="view-page" id="view-calc">
+    <section class="view-page" id="view-calc" aria-label="Jewellery calculator, bill audit, and old gold melt">
       <div class="hero-band">
         <div class="pane-kicker">
           <span id="liveCalcLabel" data-i18n="calc.netPayable">Net Payable</span>
@@ -459,15 +492,15 @@
         </div>
 
         <div class="subtabs" role="tablist" aria-label="Calculator tools" data-subtab-group="calc">
-          <button class="subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="calcPaneEstimate" data-i18n="calc.tabEst">Estimate</button>
-          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="calcPaneAudit" data-i18n="calc.tabAudit">Audit</button>
-          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="calcPaneMelt" data-i18n="calc.tabMelt">Melt</button>
+          <button class="subtab-btn active" id="tabCalcEstimate" type="button" role="tab" aria-selected="true" aria-controls="calcPaneEstimate" data-subtab-target="calcPaneEstimate" data-i18n="calc.tabEst">Estimate</button>
+          <button class="subtab-btn" id="tabCalcAudit" type="button" role="tab" aria-selected="false" aria-controls="calcPaneAudit" data-subtab-target="calcPaneAudit" data-i18n="calc.tabAudit">Audit</button>
+          <button class="subtab-btn" id="tabCalcMelt" type="button" role="tab" aria-selected="false" aria-controls="calcPaneMelt" data-subtab-target="calcPaneMelt" data-i18n="calc.tabMelt">Melt</button>
         </div>
       </div>
 
       <div class="content-stack">
         <!-- PANE 1: ESTIMATE -->
-        <div class="subpane active" id="calcPaneEstimate" data-subpane-group="calc">
+        <div class="subpane active" id="calcPaneEstimate" role="tabpanel" aria-labelledby="tabCalcEstimate" data-subpane-group="calc">
           <div class="card form-stack">
             <div class="calc-segmented-mode">
               <button class="calc-mode-btn active" type="button" data-mode="value" data-i18n="calc.weightMode">By Weight</button>
@@ -489,15 +522,15 @@
             <div class="field-row">
               <div class="field" id="weightField">
                 <label for="weight" data-i18n="calc.weight">Weight (g)</label>
-                <input class="calc-input" id="weight" type="number" inputmode="decimal" value="8" step="0.01">
+                <input class="calc-input" id="weight" type="number" inputmode="decimal" value="8" min="0.01" max="10000" step="0.01">
               </div>
               <div class="field" id="budgetField" style="display:none;">
                 <label for="budget" data-i18n="calc.budget">Budget (₹)</label>
-                <input class="calc-input" id="budget" type="number" inputmode="decimal" value="100000" step="100">
+                <input class="calc-input" id="budget" type="number" inputmode="decimal" value="100000" min="100" max="100000000" step="100">
               </div>
               <div class="field">
                 <label for="making" data-i18n="calc.making">Making (%)</label>
-                <input class="calc-input" id="making" type="number" inputmode="decimal" value="8.0" step="0.1">
+                <input class="calc-input" id="making" type="number" inputmode="decimal" value="8.0" min="0" max="100" step="0.1">
               </div>
             </div>
 
@@ -528,11 +561,11 @@
               </summary>
               <div class="drawer-body form-stack">
                 <div class="field-row">
-                  <div class="field"><label for="gstRate" data-i18n="calc.gst">GST (%)</label><input class="calc-input" id="gstRate" type="number" inputmode="decimal" value="3.0" step="0.1"></div>
-                  <div class="field"><label for="flatFee" data-i18n="calc.fee">Hallmark (₹)</label><input class="calc-input" id="flatFee" type="number" inputmode="decimal" value="45" step="1"></div>
+                  <div class="field"><label for="gstRate" data-i18n="calc.gst">GST (%)</label><input class="calc-input" id="gstRate" type="number" inputmode="decimal" value="3.0" min="0" max="50" step="0.1"></div>
+                  <div class="field"><label for="flatFee" data-i18n="calc.fee">Hallmark (₹)</label><input class="calc-input" id="flatFee" type="number" inputmode="decimal" value="45" min="0" max="100000" step="1"></div>
                 </div>
                 <div class="field-row">
-                  <div class="field"><label for="oldWeight" data-i18n="calc.scrapWeight">Old gold (g)</label><input class="calc-input" id="oldWeight" type="number" inputmode="decimal" value="0" step="0.01"></div>
+                  <div class="field"><label for="oldWeight" data-i18n="calc.scrapWeight">Old gold (g)</label><input class="calc-input" id="oldWeight" type="number" inputmode="decimal" value="0" min="0" max="10000" step="0.01"></div>
                   <div class="field">
                     <label for="oldPurity" data-i18n="calc.purity">Purity</label>
                     <select class="calc-input" id="oldPurity">
@@ -555,7 +588,7 @@
                 <div class="preset-tools">
                   <label for="calcPreset" data-i18n="calc.saved">Saved setup</label>
                   <select id="calcPreset" class="calc-input" aria-label="Load a saved calculator setup"><option value="" data-i18n="calc.choose">Choose a setup…</option></select>
-                  <input id="calcPresetName" class="calc-input" type="text" maxlength="32" placeholder="Name this setup" aria-label="Name this setup">
+                  <input id="calcPresetName" class="calc-input" type="text" maxlength="32" placeholder="Name this setup" data-i18n-placeholder="calc.name" aria-label="Name this setup">
                   <button id="saveCalcPreset" type="button" class="chip" data-i18n="calc.save">Save setup</button>
                 </div>
               </div>
@@ -808,7 +841,7 @@
       </div>
     </section>
 
-    <div class="build-meta" aria-label="App version">Chennai 22K Next · v50</div>
+    <div class="build-meta" aria-label="App version">Chennai 22K Next · v51</div>
   </main>
 
   <!-- Shared Modal Backdrop -->
@@ -925,27 +958,49 @@
   </script>
 
   <!-- Modular Scripts -->
-  <script src="js/audio-chimes.js?v=50"></script>
-  <script src="js/ml-engine.js?v=50"></script>
-  <script src="js/quant-risk.js?v=50"></script>
-  <script src="js/scheme-optimizer.js?v=50"></script>
-  <script src="js/share-cards.js?v=50"></script>
-  <script src="js/local-tools.js?v=50"></script>
-  <script src="js/live-price-config.js?v=50"></script>
-  <script src="js/app.js?v=50"></script>
+  <script src="js/audio-chimes.js?v=51"></script>
+  <script src="js/ml-engine.js?v=51"></script>
+  <script src="js/quant-risk.js?v=51"></script>
+  <script src="js/scheme-optimizer.js?v=51"></script>
+  <script src="js/share-cards.js?v=51"></script>
+  <script src="js/local-tools.js?v=51"></script>
+  <script src="js/live-price-config.js?v=51"></script>
+  <script src="js/app.js?v=51"></script>
 
-  <!-- Service Worker Registration (instant updates) -->
+  <!-- Service Worker Registration (non-destructive update prompt) -->
   <script>
     if ('serviceWorker' in navigator) {
       let swRefreshing = false;
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      const showUpdateToast = (worker) => {
+        if (!worker || document.getElementById('swUpdateToast')) return;
+        const bar = document.createElement('div');
+        bar.id = 'swUpdateToast';
+        bar.className = 'sw-update-toast';
+        bar.setAttribute('role', 'status');
+        bar.setAttribute('aria-live', 'polite');
+        bar.innerHTML = '<span>Update ready</span><button type="button" id="swReloadBtn">Reload</button>';
+        document.body.appendChild(bar);
+        bar.querySelector('#swReloadBtn')?.addEventListener('click', () => {
+          worker.postMessage({ type: 'SKIP_WAITING' });
+        });
+      };
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (swRefreshing) return;
+        if (!hadController || swRefreshing) return;
         swRefreshing = true;
         window.location.reload();
       });
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
           .then(reg => {
+            if (reg.waiting && hadController) showUpdateToast(reg.waiting);
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateToast(nw);
+              });
+            });
             reg.update().catch(() => {});
             document.addEventListener('visibilitychange', () => {
               if (document.visibilityState === 'visible') reg.update().catch(() => {});

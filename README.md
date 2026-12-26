@@ -26,48 +26,49 @@ An installable, mobile-first market and jewellery tool for Chennai's 22K MJDMA b
 - **Saved Calculator Setups**: Keep up to 30 named calculator configurations on this device.
 - **Portfolio Backup**: Export/import JSON backups; imports validate, deduplicate, and merge without replacing existing holdings. 22k-Pro backup files are accepted.
 - **English/Tamil Controls**: Toggle common navigation, calculator, and portfolio labels; market/quant detail remains English where not translated.
-- **Two themes**: Material 3 Expressive daylight (`#f7f7ff` canvas, indigo benchmark card) and optional OLED night mode.
+- **Two themes × Live Market Mood**: Dynamic Up/Flat/Down palettes in OLED Dark and Light modes using Plus Jakarta Sans / Inter typography (with Tamil font loaded on demand).
 - **Physical Acoustic 22K Coin Chime**: Pure Web Audio API harmonic physical resonance synthesis (5420Hz harmonic coin drop) with haptic feedback.
-- **Dynamic High-DPI Share Cards**: Snapshot and itemized quotation receipt generators that dynamically adhere to the active Day or Night theme.
-- **Offline-aware PWA (cache v36)**: Bootstrap data renders immediately, market data revalidates in the background, repeated polls reuse one cache entry per feed, and the Market quote states its market date and last check in the card.
+- **Dynamic High-DPI Share Cards**: Snapshot and itemized quotation receipt generators that dynamically adhere to the active Day or Night theme and live market mood.
+- **Offline-aware PWA (cache v51)**: Bootstrap data renders immediately, same-origin assets revalidate in the background without caching cross-origin `/live` polls or fonts, updates prompt non-destructively via `SKIP_WAITING`, and the Market quote states its market date and last check in the card.
 
 ---
 
 ## Architecture & File Structure
 
 ```text
-Chennai-22k-gold-next/
-├── .github/workflows/main.yml    # GitHub Actions 5-minute fallback monitoring
+22k-Next/
+├── .github/workflows/
+│   ├── main.yml                  # GitHub Actions scheduled fallback data updater
+│   └── quality.yml               # Read-only CI syntax, JSON, and test checks
 ├── css/
-│   ├── design-system.css         # Material semantic tokens and themes
-│   ├── navigation.css            # Responsive masthead and four-tab dock
-│   ├── bento-grid.css            # Bento grid, chips, carousel, quote card
-│   └── upgrade.css               # Shared responsive and accessibility refinements
+│   └── app.css                   # Unified Live Market Mood design system (Dark/Light)
 ├── js/
 │   ├── ml-engine.js              # Kalman, GARCH, ARIMA, Monte Carlo risk, Bayesian consensus
 │   ├── scheme-optimizer.js       # Newton-Raphson XIRR & scheme comparator
 │   ├── audio-chimes.js           # Web Audio API 22K acoustic resonance synthesizer
-│   ├── share-cards.js            # High-DPI Day/Night dynamic canvas share cards
-│   ├── quant-risk.js             # Canvas spline charts, EMA(9/21), RSI(14)
+│   ├── share-cards.js            # High-DPI Day/Night mood-matched canvas share cards
+│   ├── quant-risk.js             # Canvas spline & candlestick charts, EMA(9/21), RSI(14)
 │   ├── local-tools.js            # Safe presets and additive portfolio backup helpers
-│   ├── live-price-config.js       # Optional deployed Worker endpoint
-│   └── app.js                    # Tab router, quote calculator, shop auditor
+│   ├── live-price-config.js      # Deployed Cloudflare Worker endpoint config
+│   └── app.js                    # Tab router, quote calculator, auditor, vault, i18n
 ├── data/                         # Published JSON market-data payloads
 ├── tests/
 │   ├── test_ml_engine.js         # ML & risk verification test suite
 │   ├── test_schemes.js           # XIRR & scheme mathematical test suite
 │   ├── test_ui_navigation.js     # 4-tab docked routing & theme test suite
 │   ├── test_local_tools.js       # Preset/backup validation and merge tests
-│   ├── test_live_price_worker.mjs # Minute-check parsing and confirmation tests
-│   ├── test_feature_parity.js   # Feature parity & formula accuracy tests
-│   ├── test_mobile_alignment.py # Responsive alignment & asset-version tests
-│   └── test_quant_pipeline.py   # Python pipeline & bootstrap regression suite
-├── index.html                    # 4-tab docked application shell
-├── sw.js                         # Offline Service Worker (cache v36)
-├── manifest.webmanifest          # PWA manifest
+│   ├── test_live_price_worker.mjs # Scheduled-check parsing and confirmation tests
+│   ├── test_feature_parity.js    # Feature parity & formula accuracy tests
+│   ├── test_mobile_alignment.py  # Responsive alignment & asset-version tests
+│   └── test_quant_pipeline.py    # Python pipeline & bootstrap regression suite
+├── index.html                    # 4-tab docked application shell (v51)
+├── sw.js                         # Offline Service Worker (cache v51)
+├── manifest.webmanifest          # PWA manifest (separate any & maskable icons)
+├── icon-maskable-192.png         # Opaque square maskable icon (192×192)
+├── icon-maskable-512.png         # Opaque square maskable icon (512×512)
 ├── check_history_gaps.py         # Historical dataset integrity auditor
 ├── update_gold.py                # Automated multi-source ingestion & quant pipeline
-└── workers/live-prices/          # Optional Cloudflare four-minute source checker + KV feed
+└── workers/live-prices/          # Cloudflare four-minute source checker + KV feed
 ```
 
 ---
@@ -105,7 +106,7 @@ node tests/test_local_tools.js
 node tests/test_live_price_worker.mjs
 ```
 
-While visible, the browser checks every minute during Chennai's morning and evening fix windows and every 15 minutes outside them. The Cloudflare Worker checks LiveChennai and GoodReturns every four minutes during those windows, confirms source agreement, and serves the last confirmed price from KV. GitHub Actions remains the five-minute fallback and updates history and analytics. With on-time schedules, the expected source-to-screen delay is at most about five minutes during fix windows. Schedules are best effort; no scheduler can guarantee when an external publisher updates or that the app always displays a change within five minutes. A separate read-only GitHub Actions quality workflow runs on pushes and pull requests; it does not scrape sources or write market data.
+While visible, the browser checks every minute during Chennai's morning and evening fix windows and every 15 minutes outside them. The Cloudflare Worker checks LiveChennai and GoodReturns every four minutes during those windows, confirms source agreement, and serves the last confirmed price from KV. GitHub Actions runs a best-effort scheduled fallback (`*/5` cron windows plus hourly off-window heartbeats; note that GitHub Actions schedules can be delayed/throttled under load) and updates history and analytics. A separate read-only GitHub Actions quality workflow runs on pushes and pull requests; it does not scrape sources or write market data.
 
 ### Enable the lower-usage source checker
 

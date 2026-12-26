@@ -5,6 +5,9 @@
   "account_id": "baa1b1a62a7618bb27af5b8f0b7058de",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
   "kv_namespaces": [
     {
       "binding": "LIVE_PRICE_KV",
