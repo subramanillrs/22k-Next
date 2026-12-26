@@ -153,7 +153,9 @@
     const normalized = cleanRupee(stripped, "");
     if (!normalized) return "";
     if (/^\d[\d,]*(\.\d+)?$/.test(normalized)) {
-      return `-${formatCompact(Number(normalized.replace(/,/g, "")))}`;
+      const amt = Number(normalized.replace(/,/g, ""));
+      if (!Number.isFinite(amt) || amt === 0) return "";
+      return `-${formatCompact(amt)}`;
     }
     return `-${normalized}`;
   }
@@ -530,7 +532,8 @@
     const t = LABELS[lang];
     const isLight = getActiveTheme() === "light";
     const chg = Number.isFinite(Number(marketData.change)) ? Number(marketData.change) : 0;
-    const mood = getActiveMood(chg);
+    const moodWeight = [1, 8, 10].includes(Number(marketData.weight)) ? Number(marketData.weight) : 8;
+    const mood = getActiveMood(Math.round(chg * moodWeight));
     const p = getMoodPalette(mood, isLight);
 
     const canvas = document.createElement("canvas");
@@ -554,9 +557,12 @@
 
     // Optional smooth mini sparkline on the right half of hero
     const sparkX = 470;
-    const hasSpark = Array.isArray(marketData.sparkline) && marketData.sparkline.length >= 2;
+    const validSpark = Array.isArray(marketData.sparkline)
+      ? marketData.sparkline.filter(pt => Number.isFinite(Number(pt && typeof pt === "object" ? pt.rate : pt)) && Number(pt && typeof pt === "object" ? pt.rate : pt) > 0)
+      : [];
+    const hasSpark = validSpark.length >= 2;
     if (hasSpark) {
-      drawSmoothSparkline(ctx, marketData.sparkline, sparkX, 126, 304, 86, p.accent, p.accentSoft);
+      drawSmoothSparkline(ctx, validSpark, sparkX, 126, 304, 86, p.accent, p.accentSoft);
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       ctx.fillStyle = p.inkMuted;

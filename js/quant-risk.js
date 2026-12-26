@@ -162,6 +162,9 @@
     grouped.sort((a, b) => {
       if (a.date && b.date && a.date !== b.date) return a.date < b.date ? -1 : 1;
       if (a.key === b.key) return 0;
+      if (a.key.startsWith("__idx_") && b.key.startsWith("__idx_")) {
+        return Number(a.key.slice(6)) - Number(b.key.slice(6));
+      }
       return a.key < b.key ? -1 : 1;
     });
 
@@ -176,14 +179,17 @@
         return a.origIdx - b.origIdx;
       });
 
+      const hasDaytime = entries.some(e => !e.isPreMorningOvernight);
+      const barEntries = hasDaytime ? entries.filter(e => !e.isPreMorningOvernight) : entries;
+
       let amEntry = null;
       let closingPmEntry = null;
       let dayHigh = -Infinity;
       let dayLow = Infinity;
       const rates = [];
 
-      for (let i = 0; i < entries.length; i++) {
-        const e = entries[i];
+      for (let i = 0; i < barEntries.length; i++) {
+        const e = barEntries[i];
         rates.push(e.val);
         if (e.val > dayHigh) dayHigh = e.val;
         if (e.val < dayLow) dayLow = e.val;
@@ -194,8 +200,8 @@
         }
       }
 
-      const openEntry = amEntry || entries[0];
-      const closeEntry = closingPmEntry || entries[entries.length - 1];
+      const openEntry = amEntry || barEntries[0];
+      const closeEntry = closingPmEntry || barEntries[barEntries.length - 1];
 
       return {
         date: day.date,

@@ -1,11 +1,11 @@
 /**
  * ============================================================================
- * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 53)
+ * CHENNAI 22K GOLD NEXT: SERVICE WORKER (VERSION 54)
  * Offline resilient app shell and network-first market data
  * ============================================================================
  */
 
-const CACHE_NAME = "gold-terminal-v53";
+const CACHE_NAME = "gold-terminal-v54";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -15,15 +15,15 @@ const STATIC_ASSETS = [
   "./icon-512.png",
   "./icon-maskable-192.png",
   "./icon-maskable-512.png",
-  "./css/app.css?v=53",
-  "./js/app.js?v=53",
-  "./js/live-price-config.js?v=53",
-  "./js/local-tools.js?v=53",
-  "./js/ml-engine.js?v=53",
-  "./js/quant-risk.js?v=53",
-  "./js/scheme-optimizer.js?v=53",
-  "./js/share-cards.js?v=53",
-  "./js/audio-chimes.js?v=53"
+  "./css/app.css?v=54",
+  "./js/app.js?v=54",
+  "./js/live-price-config.js?v=54",
+  "./js/local-tools.js?v=54",
+  "./js/ml-engine.js?v=54",
+  "./js/quant-risk.js?v=54",
+  "./js/scheme-optimizer.js?v=54",
+  "./js/share-cards.js?v=54",
+  "./js/audio-chimes.js?v=54"
 ];
 
 self.addEventListener("install", event => {
@@ -67,7 +67,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          if (!response || response.status !== 200 || response.type !== "basic") return response;
+          if (!response || response.status !== 200 || response.type !== "basic" || response.redirected) return response;
           return caches.open(CACHE_NAME)
             .then(cache => cache.put(event.request, response.clone()))
             .then(() => response, () => response);

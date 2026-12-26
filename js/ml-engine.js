@@ -516,7 +516,9 @@
         moneycontrol: 0.10,
         policybazaar: 0.10
       };
-      const weightOf = (key) => reliabilityMap[key] || 0.15;
+      const weightOf = (key) => Object.prototype.hasOwnProperty.call(reliabilityMap, key)
+        ? reliabilityMap[key]
+        : 0.15;
 
       // Single uncorroborated source
       if (entries.length === 1) {
@@ -671,9 +673,11 @@
 
       let score = 50; // Neutral start
 
+      const toFiniteNum = v => (v === null || v === undefined || typeof v === "boolean" || (typeof v === "string" && v.trim() === "")) ? NaN : Number(v);
+
       // 1. RSI evaluation (smooth linear ramp outside 45..55 deadband)
       let rsiDelta = 0;
-      const rsi = Number(rsiVal);
+      const rsi = toFiniteNum(rsiVal);
       if (Number.isFinite(rsi)) {
         if (rsi <= 30) rsiDelta = 25;
         else if (rsi < 45) rsiDelta = Math.round(((45 - rsi) / 15) * 25);
@@ -684,7 +688,7 @@
 
       // 2. Momentum evaluation (percentage points, smooth ramp outside ±0.15% deadband)
       let momentumDelta = 0;
-      const mom = Number(momentumPct);
+      const mom = toFiniteNum(momentumPct);
       if (Number.isFinite(mom)) {
         if (mom <= -1.0) momentumDelta = 15;
         else if (mom < -0.15) momentumDelta = Math.round(((-mom - 0.15) / 0.85) * 15);
@@ -696,8 +700,8 @@
       // 3. Tail-risk evaluation from 1D 95% VaR (₹/g converted to % of spot)
       let varDelta = 0;
       let varPct = 0;
-      const risk = Number(varRisk);
-      if (varRisk !== null && varRisk !== undefined && Number.isFinite(risk) && risk >= 0) {
+      const risk = toFiniteNum(varRisk);
+      if (Number.isFinite(risk) && risk >= 0) {
         varPct = (risk / rate) * 100;
         if (varPct <= 1.2) varDelta = 5;
         else if (varPct <= 2.2) varDelta = 0;
@@ -708,7 +712,7 @@
 
       // 4. 7D Forward forecast with ±0.25% deadband (prevents ±₹1 flipping score by 20pts)
       let forecastDelta = 0;
-      const fc7 = Number(forecast7d);
+      const fc7 = toFiniteNum(forecast7d);
       if (Number.isFinite(fc7) && fc7 > 0) {
         const fcDeltaPct = ((fc7 - rate) / rate) * 100;
         if (fcDeltaPct >= 1.0) forecastDelta = 10;

@@ -52,7 +52,7 @@
   })();
 </script>
 
-<link rel="stylesheet" href="css/app.css?v=53">
+<link rel="stylesheet" href="css/app.css?v=54">
 
 <title>Chennai 22K Gold Next</title>
 <script id="gold-bootstrap" type="application/json">
@@ -616,7 +616,7 @@
         </div>
 
         <!-- PANE 2: BILL AUDIT -->
-        <div class="subpane" id="calcPaneAudit" data-subpane-group="calc">
+        <div class="subpane" id="calcPaneAudit" role="tabpanel" aria-labelledby="tabCalcAudit" data-subpane-group="calc">
           <div class="card" id="billAuditorBlock">
             <div class="card-head">
               <h2 class="card-title" data-i18n="audit.verdict">Fair Price Verdict</h2>
@@ -653,7 +653,7 @@
         </div>
 
         <!-- PANE 3: MELT -->
-        <div class="subpane" id="calcPaneMelt" data-subpane-group="calc">
+        <div class="subpane" id="calcPaneMelt" role="tabpanel" aria-labelledby="tabCalcMelt" data-subpane-group="calc">
           <div class="card" id="oldGoldMeltBlock">
             <div class="card-head">
               <h2 class="card-title" data-i18n="melt.title">New Exchange Value</h2>
@@ -700,15 +700,15 @@
         <div class="pane-hero-sub">Net return: <strong id="portNetProfit" class="profit-val">₹ 0 (0.0%)</strong> · <span id="portCagrText">—</span></div>
 
         <div class="subtabs" role="tablist" aria-label="Vault and scheme tools" data-subtab-group="schemes">
-          <button class="subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="schemesPaneVault" data-i18n="vault.tabVault">Vault</button>
-          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="schemesPaneCalc" data-i18n="vault.tabSchemes">Schemes</button>
-          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="schemesPaneAlerts" data-i18n="vault.tabAlerts">Alerts</button>
+          <button class="subtab-btn active" id="tabSchemesVault" type="button" role="tab" aria-selected="true" aria-controls="schemesPaneVault" data-subtab-target="schemesPaneVault" data-i18n="vault.tabVault">Vault</button>
+          <button class="subtab-btn" id="tabSchemesCalc" type="button" role="tab" aria-selected="false" aria-controls="schemesPaneCalc" data-subtab-target="schemesPaneCalc" data-i18n="vault.tabSchemes">Schemes</button>
+          <button class="subtab-btn" id="tabSchemesAlerts" type="button" role="tab" aria-selected="false" aria-controls="schemesPaneAlerts" data-subtab-target="schemesPaneAlerts" data-i18n="vault.tabAlerts">Alerts</button>
         </div>
       </div>
 
       <div class="content-stack">
         <!-- PANE 1: VAULT (GPay-style transaction list!) -->
-        <div class="subpane active" id="schemesPaneVault" data-subpane-group="schemes">
+        <div class="subpane active" id="schemesPaneVault" role="tabpanel" aria-labelledby="tabSchemesVault" data-subpane-group="schemes">
           <div class="card">
             <div class="card-head"><h2 class="card-title" data-i18n="portfolio.title">Holdings Summary</h2></div>
             <div class="row-list">
@@ -778,10 +778,10 @@
         </div>
 
         <!-- PANE 2: SCHEMES -->
-        <div class="subpane" id="schemesPaneCalc" data-subpane-group="schemes">
+        <div class="subpane" id="schemesPaneCalc" role="tabpanel" aria-labelledby="tabSchemesCalc" data-subpane-group="schemes">
           <div class="card">
             <div class="card-head">
-              <h2 class="card-title" data-i18n="schemes.xirrTitle">11-Month Effective XIRR</h2>
+              <h2 class="card-title" id="schemeCardTitle" data-i18n="schemes.xirrTitle">Scheme Net XIRR</h2>
               <span class="meter-badge fair" id="schemeVerdictBadge">Weight Scheme Wins</span>
             </div>
             <div class="pane-hero-val num" id="schemeXirrVal" style="color:var(--gold);">—</div>
@@ -820,7 +820,7 @@
         </div>
 
         <!-- PANE 3: ALERTS -->
-        <div class="subpane" id="schemesPaneAlerts" data-subpane-group="schemes">
+        <div class="subpane" id="schemesPaneAlerts" role="tabpanel" aria-labelledby="tabSchemesAlerts" data-subpane-group="schemes">
           <div class="card">
             <div class="card-head">
               <h2 class="card-title" data-i18n="alerts.title">Target Price Alarm</h2>
@@ -829,7 +829,10 @@
             <p style="font-size:13px;color:var(--ink-secondary);margin-bottom:14px;">Set a target price per gram. We check the latest fix and ring an acoustic chime with vibration when reached.</p>
             <div class="form-stack">
               <div class="field"><label for="targetRateInput">Target rate per gram (₹)</label><input class="calc-input" type="number" id="targetRateInput" placeholder="e.g. 11500" step="50" inputmode="numeric"></div>
-              <button class="btn-gold" id="setAlarmBtn" type="button">Set Price Alarm</button>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="btn-gold" id="setAlarmBtn" type="button" style="flex:1;">Set Price Alarm</button>
+                <button class="chip" id="clearAlarmBtn" type="button" hidden>Clear</button>
+              </div>
             </div>
             <div id="activeAlarmStatus" class="alarm-status"></div>
             <div class="notify-box">
@@ -841,7 +844,7 @@
       </div>
     </section>
 
-    <div class="build-meta" aria-label="App version">Chennai 22K Next · v53</div>
+    <div class="build-meta" aria-label="App version">Chennai 22K Next · v54</div>
   </main>
 
   <!-- Shared Modal Backdrop -->
@@ -958,22 +961,25 @@
   </script>
 
   <!-- Modular Scripts -->
-  <script src="js/audio-chimes.js?v=53"></script>
-  <script src="js/ml-engine.js?v=53"></script>
-  <script src="js/quant-risk.js?v=53"></script>
-  <script src="js/scheme-optimizer.js?v=53"></script>
-  <script src="js/share-cards.js?v=53"></script>
-  <script src="js/local-tools.js?v=53"></script>
-  <script src="js/live-price-config.js?v=53"></script>
-  <script src="js/app.js?v=53"></script>
+  <script src="js/audio-chimes.js?v=54"></script>
+  <script src="js/ml-engine.js?v=54"></script>
+  <script src="js/quant-risk.js?v=54"></script>
+  <script src="js/scheme-optimizer.js?v=54"></script>
+  <script src="js/share-cards.js?v=54"></script>
+  <script src="js/local-tools.js?v=54"></script>
+  <script src="js/live-price-config.js?v=54"></script>
+  <script src="js/app.js?v=54"></script>
 
   <!-- Service Worker Registration (non-destructive update prompt) -->
   <script>
     if ('serviceWorker' in navigator) {
       let swRefreshing = false;
-      const hadController = Boolean(navigator.serviceWorker.controller);
+      let userRequestedReload = false;
+      let pendingWorker = null;
       const showUpdateToast = (worker) => {
-        if (!worker || document.getElementById('swUpdateToast')) return;
+        if (!worker) return;
+        pendingWorker = worker;
+        if (document.getElementById('swUpdateToast')) return;
         const bar = document.createElement('div');
         bar.id = 'swUpdateToast';
         bar.className = 'sw-update-toast';
@@ -982,31 +988,33 @@
         bar.innerHTML = '<span>Update ready</span><button type="button" id="swReloadBtn">Reload</button>';
         document.body.appendChild(bar);
         bar.querySelector('#swReloadBtn')?.addEventListener('click', () => {
-          worker.postMessage({ type: 'SKIP_WAITING' });
+          userRequestedReload = true;
+          (pendingWorker || worker).postMessage({ type: 'SKIP_WAITING' });
         });
       };
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!hadController || swRefreshing) return;
+        if (!userRequestedReload || swRefreshing) return;
         swRefreshing = true;
         window.location.reload();
       });
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
           .then(reg => {
-            if (reg.waiting && hadController) showUpdateToast(reg.waiting);
-            reg.addEventListener('updatefound', () => {
-              const nw = reg.installing;
+            const watchWorker = (nw) => {
               if (!nw) return;
               nw.addEventListener('statechange', () => {
                 if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateToast(nw);
               });
-            });
+            };
+            if (reg.waiting && navigator.serviceWorker.controller) showUpdateToast(reg.waiting);
+            if (reg.installing) watchWorker(reg.installing);
+            reg.addEventListener('updatefound', () => watchWorker(reg.installing));
             reg.update().catch(() => {});
             document.addEventListener('visibilitychange', () => {
               if (document.visibilityState === 'visible') reg.update().catch(() => {});
             });
           })
-          .catch(err => console.log('SW fail:', err));
+          .catch(err => console.warn('SW fail:', err));
       });
     }
   </script>

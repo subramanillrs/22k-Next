@@ -44,6 +44,10 @@
     ].filter(Boolean);
   }
 
+  function isTopModalSheet(sheet) {
+    return modalState.openSheets.length > 0 && modalState.openSheets[modalState.openSheets.length - 1] === sheet;
+  }
+
   function enterModalA11y(sheet, triggerEl, initialFocusEl) {
     if (!sheet) return;
     if (!modalState.openSheets.includes(sheet)) {
@@ -61,10 +65,15 @@
           el.inert = true;
           el.setAttribute("aria-hidden", "true");
         });
+      } else {
+        const lower = modalState.openSheets[modalState.openSheets.length - 1];
+        lower.inert = true;
+        lower.setAttribute("aria-hidden", "true");
       }
       modalState.openSheets.push(sheet);
       modalState.returnFocus.set(sheet, triggerEl || document.activeElement);
     }
+    sheet.style.zIndex = String(80 + modalState.openSheets.length);
     const backdrop = $("sheetBackdrop");
     if (backdrop) {
       backdrop.setAttribute("aria-hidden", "true");
@@ -83,6 +92,7 @@
     sheet.classList.remove("active");
     sheet.inert = true;
     sheet.setAttribute("aria-hidden", "true");
+    sheet.style.zIndex = "";
     const idx = modalState.openSheets.indexOf(sheet);
     if (idx !== -1) modalState.openSheets.splice(idx, 1);
     const backdrop = $("sheetBackdrop");
@@ -96,10 +106,14 @@
       modalState.prevBgState = [];
       document.body.style.overflow = modalState.prevOverflow;
       window.scrollTo(0, modalState.prevScrollY);
+    } else {
+      const nextTop = modalState.openSheets[modalState.openSheets.length - 1];
+      nextTop.inert = false;
+      nextTop.setAttribute("aria-hidden", "false");
     }
     const ret = modalState.returnFocus.get(sheet);
     modalState.returnFocus.delete(sheet);
-    if (ret && ret.isConnected && typeof ret.focus === "function") {
+    if (ret && ret.isConnected && !ret.closest("[inert]") && typeof ret.focus === "function") {
       ret.focus();
     }
   }
@@ -493,6 +507,9 @@
 
   function initNavigation() {
     const tabs = $$(".tab-btn");
+    const domActive = Array.from(tabs).find(t => t.classList.contains("active"));
+    const domTab = domActive && domActive.getAttribute("data-tab");
+    if (domTab && VALID_TABS.has(domTab)) state.activeTab = domTab;
     tabs.forEach(btn => {
       btn.onclick = () => {
         const target = btn.getAttribute("data-tab");
@@ -579,7 +596,11 @@
             if (published && isValidGoldRate(published.rate_22k)) {
               const pubTs = liveTimestampMs(published);
               if (!Number.isFinite(baseTs) || !Number.isFinite(pubTs) || pubTs >= baseTs) {
-                live = { ...live, ...published };
+                const prevRate = live.rate_22k;
+                live = { ...published };
+                if (live.verification_status === undefined && published.rate_22k === prevRate) {
+                  live.verification_status = "confirmed";
+                }
                 baseTs = pubTs;
               }
               feedFetched = true;
@@ -608,12 +629,12 @@
               const rate = Number(fast && fast.rate_22k);
               const fastTs = liveTimestampMs(fast);
               const isNewerOrUnknown = !Number.isFinite(baseTs) || !Number.isFinite(fastTs) || fastTs >= baseTs;
-              if (fast && ["confirmed", "pending", "unavailable"].includes(fast.verification_status)) {
+              if (fast && isNewerOrUnknown && ["confirmed", "pending", "unavailable"].includes(fast.verification_status)) {
                 live.verification_status = fast.verification_status;
-                if (fast.last_checked_at && isNewerOrUnknown) live.last_checked_at = fast.last_checked_at;
+                if (fast.last_checked_at) live.last_checked_at = fast.last_checked_at;
                 feedFetched = true;
               }
-              if (fast && isNewerOrUnknown && Number.isInteger(rate) && rate >= 5000 && rate <= 50000) {
+              if (fast && isNewerOrUnknown && fast.verification_status === "confirmed" && Number.isInteger(rate) && rate >= 5000 && rate <= 50000) {
                 ALLOWED_FAST_FIELDS.forEach(k => {
                   if (fast[k] !== undefined) live[k] = fast[k];
                 });
@@ -781,9 +802,11 @@
     const chainSpread = retailRate - sowRate;
 
     if ($("sowcarpetWholesaleVal")) $("sowcarpetWholesaleVal").textContent = formatMoney(sowRate);
-    if ($("sowcarpetDiscountPct")) $("sowcarpetDiscountPct").textContent = `-₹45/g (-0.32%) Bullion Disc`;
+    const sowPct = r22 > 0 ? ((sowRate - r22) / r22) * 100 : 0;
+    const retPct = r22 > 0 ? ((retailRate - r22) / r22) * 100 : 0;
+    if ($("sowcarpetDiscountPct")) $("sowcarpetDiscountPct").textContent = `-₹45/g (${sowPct.toFixed(2)}%) Bullion Disc`;
     if ($("retailShowroomVal")) $("retailShowroomVal").textContent = formatMoney(retailRate);
-    if ($("retailShowroomSpreadVal")) $("retailShowroomSpreadVal").textContent = `+₹180/g (+1.27%) Retail Markup`;
+    if ($("retailShowroomSpreadVal")) $("retailShowroomSpreadVal").textContent = `+₹180/g (+${retPct.toFixed(2)}%) Retail Markup`;
     if ($("arbitrageSpreadVal")) {
       $("arbitrageSpreadVal").innerHTML = `Wholesale-to-Retail Value Chain Spread: <strong>₹${chainSpread}/g</strong>`;
     }
@@ -1020,14 +1043,14 @@
       if ($("chartMetricLabel")) $("chartMetricLabel").textContent = "Selected Benchmark";
       if ($("periodChange")) {
         $("periodChange").textContent = formatMoney(res.activeVal) + "/g";
-        $("periodChange").className = "";
+        $("periodChange").className = "pane-hero-val num";
       }
     } else {
       if ($("chartMetricLabel")) $("chartMetricLabel").textContent = "Period Performance";
       if ($("periodChange")) {
         const sign = res.delta >= 0 ? "+" : "";
         $("periodChange").textContent = `${sign}${formatMoney(res.delta)} (${sign}${res.pct.toFixed(1)}%)`;
-        $("periodChange").className = res.delta > 0 ? "positive" : res.delta < 0 ? "negative" : "";
+        $("periodChange").className = "pane-hero-val num" + (res.delta > 0 ? " positive" : res.delta < 0 ? " negative" : "");
       }
     }
   }
@@ -1049,7 +1072,8 @@
       if (count < 2) return;
 
       const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+      if (!Number.isFinite(clientX)) return;
       const x = clientX - rect.left;
       const bounds = state.lastChartMeta && state.lastChartMeta.plotBounds;
       const fallbackL = (typeof QuantRisk !== "undefined" && QuantRisk.PLOT_MARGINS && QuantRisk.PLOT_MARGINS.L) || 52;
@@ -1186,7 +1210,7 @@
         if ($("lastTime")) $("lastTime").textContent = "Previous rate was " + formatMoney(prevRate);
         if ($("lastAmount")) {
           $("lastAmount").textContent = (amt > 0 ? "▲ +" : "▼ -") + formatMoney(Math.abs(amt));
-          $("lastAmount").className = "amount " + (amt > 0 ? "positive" : "negative");
+          $("lastAmount").className = "row-val amount " + (amt > 0 ? "positive" : "negative");
         }
       }
     }
@@ -1272,7 +1296,7 @@
       const decision = GoldMLEngine.PurchaseTimingAdvisor.advise(currentRate, rsi, fc.driftPct, mc.var95Amount, fc.fc7d);
       if ($("actionDecisionBadge")) {
         $("actionDecisionBadge").textContent = decision.action;
-        $("actionDecisionBadge").className = "change-badge " + (decision.action.includes("ACCUMULATE") ? "up" : "same");
+        $("actionDecisionBadge").className = "change-badge " + (decision.action.includes("ACCUMULATE") ? "up" : decision.action.includes("DEFER") ? "down" : "same");
       }
       if ($("actionDecisionHint")) $("actionDecisionHint").textContent = decision.hint;
       updateHomeGlance();
@@ -1454,8 +1478,9 @@
       if ($("weightChipsGroup")) $("weightChipsGroup").style.display = "none";
 
       const totalFunds = budget + oldGoldCredit;
-      const applicableFee = totalFunds > flatFee ? flatFee : 0;
-      const effB = totalFunds > applicableFee ? (totalFunds - applicableFee) / (1 + gstPct / 100) : 0;
+      const preGstFunds = totalFunds / (1 + gstPct / 100);
+      const applicableFee = preGstFunds > flatFee ? flatFee : 0;
+      const effB = preGstFunds > applicableFee ? (preGstFunds - applicableFee) : 0;
       const goldBase = effB > 0 ? effB / (1 + makingPct / 100) : 0;
       const grams = rate > 0 ? goldBase / rate : 0;
       const makeAmt = Math.round(goldBase * (makingPct / 100));
@@ -1582,6 +1607,7 @@
             gst: $("receiptGst").textContent,
             gstPct: $("gstRate") ? $("gstRate").value : 3,
             mode: ($("calcMode") && $("calcMode").value) || "value",
+            budget: $("budget") ? formatMoney($("budget").value) : "",
             lang: state.language,
             fee: $("receiptFee").textContent,
             oldGold: $("receiptOldGoldLine").style.display !== "none" ? $("receiptOldGold").textContent : null,
@@ -1763,7 +1789,7 @@
     const goldVal = Math.round(w * rate);
     const fairMaking = Math.round(goldVal * (benchmarkVa / 100));
     const gstVal = Math.round((goldVal + fairMaking) * 0.03);
-    const hallmarkFee = 45;
+    const hallmarkFee = w > 0 ? 45 : 0;
     const fairTotal = goldVal + fairMaking + gstVal + hallmarkFee;
 
     if ($("auditGoldVal")) $("auditGoldVal").textContent = formatMoney(goldVal);
@@ -1785,7 +1811,11 @@
       const diff = quotedBill - fairTotal;
       const diffPct = (diff / fairTotal) * 100;
 
-      if (diffPct <= 1.0) {
+      if (goldVal > 0 && quotedBill < goldVal * 0.9) {
+        badge.className = "meter-badge overpriced";
+        badge.textContent = "Below Melt — Verify!";
+        tip.innerHTML = `⚠️ <strong>Suspiciously Low Quote:</strong> Quoted bill is below 90% of raw 22K gold value (${formatMoney(goldVal)}). Verify BIS 916 HUID purity and net weight before paying.${vaNote}`;
+      } else if (diffPct <= 1.0) {
         badge.className = "meter-badge fair";
         badge.textContent = "Fair Deal";
         tip.innerHTML = `✅ <strong>Excellent Deal:</strong> Quoted price matches the official Chennai benchmark. No excessive markup detected.${vaNote}`;
@@ -1890,7 +1920,7 @@
 
     if (comparison && comparison.profiles && comparison.profiles[profile] && comparison.coinSip) {
       const active = comparison.profiles[profile];
-      const coin = comparison.coinSip;
+      const coin = (profile === "tanishq" && comparison.coinSipTanishq) ? comparison.coinSipTanishq : comparison.coinSip;
       const isWeightModel = profile === "grt" || profile === "lalitha";
       const activeGrams = Number(active.gramsObtained) || 0;
       const coinGrams = Number(coin.gramsObtained) || 0;
@@ -1898,6 +1928,9 @@
       const coinXirr = Number.isFinite(coin.effectiveXIRRPct) ? coin.effectiveXIRRPct : null;
       const breakevenPrice = Math.round(Number(profile === "tanishq" ? comparison.breakevenVsTanishq : comparison.breakevenVsKalyan) || rate);
       const breakevenPct = ((breakevenPrice - rate) / rate) * 100;
+      if ($("schemeCardTitle") && state.language !== "ta") {
+        $("schemeCardTitle").textContent = `${active.months}-Month Scheme Net XIRR`;
+      }
 
       if ($("schemeGoldGrams")) $("schemeGoldGrams").textContent = activeGrams.toFixed(3) + "g";
       if ($("schemeXirrVal")) $("schemeXirrVal").textContent = Number.isFinite(netXirr) ? `${netXirr.toFixed(1)}% p.a. net` : "—";
@@ -1926,16 +1959,18 @@
         const capNote = isWeightModel && Number.isFinite(active.vaWaiverCapPct) && vaPct > active.vaWaiverCapPct
           ? ` Waiver capped at <strong>${active.vaWaiverCapPct}%</strong> (residual <strong>${(vaPct - active.vaWaiverCapPct).toFixed(1)}%</strong> payable).`
           : "";
-        const taxNote = ` Includes 3% GST + ₹45 HUID (post-tax net XIRR; pre-tax ${Number(active.effectiveXIRRPct || 0).toFixed(1)}%).`;
+        const preTaxStr = Number.isFinite(active.preTaxXIRRPct) ? `${active.preTaxXIRRPct.toFixed(1)}%` : "—";
+        const taxNote = ` Includes 3% GST + ₹45 HUID (post-tax net XIRR; pre-tax ${preTaxStr}).`;
+        const beatsCoin = activeGrams >= coinGrams;
         if (isWeightModel) {
-          verdictBadge.className = "meter-badge fair";
-          verdictBadge.textContent = "Weight Scheme Wins";
+          verdictBadge.className = beatsCoin ? "meter-badge fair" : "meter-badge moderate";
+          verdictBadge.textContent = beatsCoin ? "Weight Scheme Wins" : "Compare Coin SIP";
           verdictTip.innerHTML = `⚖️ <strong>Quantitative Verdict:</strong> The <strong>Weight-based Model (${profile.toUpperCase()})</strong> locks in gold weight monthly (DCA) and waives making charges up to <strong>${active.effectiveVaWaivedPct}%</strong> at month ${active.maturityMonths}.${capNote} Breakeven vs cash chit: <strong>${formatMoney(breakevenPrice)}/g</strong>.${taxNote}`;
         } else {
-          verdictBadge.className = "meter-badge moderate";
-          verdictBadge.textContent = "Cash Bonus Model";
+          verdictBadge.className = beatsCoin ? "meter-badge fair" : "meter-badge moderate";
+          verdictBadge.textContent = beatsCoin ? "Cash Bonus Model" : "Coin SIP More Grams";
           const bonusPct = Math.round((Number(active.bonusFraction) || 0) * 100);
-          verdictTip.innerHTML = `⚠️ <strong>Cash Chit Analysis (${profile.toUpperCase()}):</strong> Pays ${active.months} installments with a <strong>${bonusPct}%</strong> 1-month bonus at month ${active.maturityMonths}, locking gold rate only at maturity. If gold passes <strong>${formatMoney(breakevenPrice)}/g (${breakevenPct >= 0 ? "+" : ""}${breakevenPct.toFixed(1)}%)</strong>, a weight chit yields more grams.${taxNote}`;
+          verdictTip.innerHTML = `⚠️ <strong>Cash Chit Analysis (${profile.toUpperCase()}):</strong> Pays ${active.months} installments with a <strong>${bonusPct}%</strong> 1-month bonus at month ${active.maturityMonths}, locking gold rate only at maturity (matched vs ${coin.months}m Coin SIP). If gold passes <strong>${formatMoney(breakevenPrice)}/g (${breakevenPct >= 0 ? "+" : ""}${breakevenPct.toFixed(1)}%)</strong>, a weight chit yields more grams.${taxNote}`;
         }
       }
       return;
@@ -2343,28 +2378,29 @@
     const openSheet = event => {
       if (sheet.classList.contains("active")) return;
       if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(10);
+      if (openBtn) openBtn.setAttribute("aria-expanded", "true");
       enterModalA11y(sheet, event && event.currentTarget ? event.currentTarget : document.activeElement, closeBtn);
     };
 
     const closeSheet = () => {
       if (!sheet.classList.contains("active")) return;
+      if (openBtn) openBtn.setAttribute("aria-expanded", "false");
       exitModalA11y(sheet);
     };
 
     if (openBtn) openBtn.onclick = openSheet;
     if (closeBtn) closeBtn.onclick = closeSheet;
     if (backdrop) backdrop.addEventListener("click", () => {
-      if (sheet.classList.contains("active")) closeSheet();
+      if (isTopModalSheet(sheet)) closeSheet();
     });
 
-    sheet.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && isTopModalSheet(sheet)) {
         event.preventDefault();
         closeSheet();
-        return;
       }
-      trapSheetFocus(sheet, event);
     });
+    sheet.addEventListener("keydown", event => trapSheetFocus(sheet, event));
 
     const setAlarm = inputId => {
       const el = $(inputId);
@@ -2396,6 +2432,19 @@
     const modalSetBtn = $("modalSetAlarmBtn");
     if (modalSetBtn) {
       modalSetBtn.onclick = () => setAlarm("modalTargetRateInput");
+    }
+
+    const clearBtn = $("clearAlarmBtn");
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        state.alerts = [];
+        state._notifiedTarget = false;
+        state._alertedTargetKey = null;
+        try { localStorage.removeItem("gold_target_alerts"); } catch (_) {}
+        if ($("activeAlarmStatus")) $("activeAlarmStatus").textContent = "";
+        clearBtn.hidden = true;
+        showToast("Price alarm cleared");
+      };
     }
 
     const notifyBtn = $("enableNotifyBtn");
@@ -2431,24 +2480,35 @@
     }
 
     try {
-      state.alerts = JSON.parse(localStorage.getItem("gold_target_alerts") || "[]");
+      const parsed = JSON.parse(localStorage.getItem("gold_target_alerts") || "[]");
+      state.alerts = Array.isArray(parsed)
+        ? parsed.filter(a => a && typeof a === "object" && Number.isFinite(Number(a.target_rate)) && Number(a.target_rate) > 0)
+            .map(a => ({ target_rate: Number(a.target_rate), active: Boolean(a.active), created_at: a.created_at || "" }))
+        : [];
     } catch (_) {
       state.alerts = [];
     }
+    if ($("clearAlarmBtn")) $("clearAlarmBtn").hidden = !state.alerts.some(a => a.active);
   }
 
   function checkTargetPrice(live) {
-    if (!live || !state.alerts.length) return;
-    const r22 = Number(live.rate_22k);
+    const clearBtn = $("clearAlarmBtn");
     const statusEl = $("activeAlarmStatus");
-
-    const alert = state.alerts[0];
-    if (!alert || !alert.active) {
-      if (statusEl) statusEl.textContent = "";
+    if (!live || !state.alerts.length) {
+      if (clearBtn) clearBtn.hidden = true;
       return;
     }
+    const r22 = Number(live.rate_22k);
 
-    const target = alert.target_rate;
+    const alert = state.alerts[0];
+    if (!alert || !alert.active || !Number.isFinite(Number(alert.target_rate)) || Number(alert.target_rate) <= 0) {
+      if (statusEl) statusEl.textContent = "";
+      if (clearBtn) clearBtn.hidden = true;
+      return;
+    }
+    if (clearBtn) clearBtn.hidden = false;
+
+    const target = Number(alert.target_rate);
     const diff = r22 - target;
 
     if (r22 <= target) {
@@ -2517,10 +2577,10 @@
     });
     if (closeBtn) closeBtn.addEventListener("click", closeSettings);
     if (backdrop) backdrop.addEventListener("click", () => {
-      if (sheet.classList.contains("active")) closeSettings();
+      if (isTopModalSheet(sheet)) closeSettings();
     });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && sheet.classList.contains("active")) closeSettings();
+      if (e.key === "Escape" && isTopModalSheet(sheet)) closeSettings();
     });
     const chimeBtn = $("settingsChimeBtn");
     if (chimeBtn) {
@@ -2641,13 +2701,13 @@
     const saveActionBtn = $("shareSheetSaveBtn");
 
     if (closeBtn) closeBtn.addEventListener("click", closeShareSheet);
-    if (backdrop) backdrop.addEventListener("click", () => {
-      if ($("shareSheet") && $("shareSheet").classList.contains("active")) closeShareSheet();
-    });
     const shareSheetEl = $("shareSheet");
+    if (backdrop) backdrop.addEventListener("click", () => {
+      if (shareSheetEl && isTopModalSheet(shareSheetEl)) closeShareSheet();
+    });
     if (shareSheetEl) shareSheetEl.addEventListener("keydown", e => trapSheetFocus(shareSheetEl, e));
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && $("shareSheet") && $("shareSheet").classList.contains("active")) closeShareSheet();
+      if (e.key === "Escape" && shareSheetEl && isTopModalSheet(shareSheetEl)) closeShareSheet();
     });
 
     if (shareActionBtn) {
@@ -3087,11 +3147,14 @@
       const group = bar.getAttribute("data-subtab-group");
       const btns = bar.querySelectorAll(".subtab-btn[data-subtab-target]");
       const panes = document.querySelectorAll(`.subpane[data-subpane-group="${group}"]`);
-      const activate = (targetId) => {
-        btns.forEach(b => {
+      const btnList = Array.from(btns);
+      const activate = (targetId, { focusTab = false } = {}) => {
+        btnList.forEach(b => {
           const isMatch = b.getAttribute("data-subtab-target") === targetId;
           b.classList.toggle("active", isMatch);
           b.setAttribute("aria-selected", isMatch ? "true" : "false");
+          b.setAttribute("tabindex", isMatch ? "0" : "-1");
+          if (isMatch && focusTab) b.focus();
         });
         panes.forEach(p => {
           p.classList.toggle("active", p.id === targetId);
@@ -3104,11 +3167,23 @@
           if (band) band.classList.toggle("calc-hero-compact", targetId !== "calcPaneEstimate");
         }
       };
-      btns.forEach(btn => {
+      btnList.forEach((btn, idx) => {
+        btn.setAttribute("tabindex", btn.classList.contains("active") ? "0" : "-1");
         btn.addEventListener("click", () => {
           if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
           activate(btn.getAttribute("data-subtab-target"));
           window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        btn.addEventListener("keydown", e => {
+          let nextIdx = null;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % btnList.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + btnList.length) % btnList.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = btnList.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            activate(btnList[nextIdx].getAttribute("data-subtab-target"), { focusTab: true });
+          }
         });
       });
     });

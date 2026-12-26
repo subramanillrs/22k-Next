@@ -1625,25 +1625,25 @@ def fetch_all_sources():
             fetch_ibja
         )
 
-        f_bank = executor.submit(
-            fetch_bankbazaar
-        )
-
-        f_money = executor.submit(
-            fetch_moneycontrol
-        )
-
-        f_policy = executor.submit(
-            fetch_policybazaar
-        )
+        if ENABLE_EXPERIMENTAL_SOURCES:
+            f_bank = executor.submit(fetch_bankbazaar)
+            f_money = executor.submit(fetch_moneycontrol)
+            f_policy = executor.submit(fetch_policybazaar)
+            bank_res = f_bank.result()
+            money_res = f_money.result()
+            policy_res = f_policy.result()
+        else:
+            bank_res = None
+            money_res = None
+            policy_res = None
 
         return (
             f_live.result(),
             f_good.result(),
             f_ibja.result(),
-            f_bank.result(),
-            f_money.result(),
-            f_policy.result(),
+            bank_res,
+            money_res,
+            policy_res,
         )
 
 
@@ -1696,12 +1696,9 @@ def calculate_bayesian_consensus(sources, previous_rate=None):
             candidates[key] = float(src["rate_22k"])
 
     ib = sources.get("ibja")
-    if isinstance(ib, dict) and valid_gold_rate(ib.get("rate_22k")):
+    if isinstance(ib, dict) and not _is_ibja_fallback(ib) and valid_gold_rate(ib.get("rate_22k")):
         ibja_raw = float(ib["rate_22k"])
-        ratio = 1.0145
-        if previous_rate and (1.00 <= float(previous_rate) / ibja_raw <= 1.05):
-            ratio = float(previous_rate) / ibja_raw
-        candidates["ibja"] = round(ibja_raw * ratio)
+        candidates["ibja"] = round(ibja_raw * 1.0145)
 
     if not candidates:
         return {
@@ -1833,7 +1830,7 @@ def select_rate(
                     "rate_22k": int(good_rate),
                     "source": "GoodReturns (LiveChennai implausible)",
                     "agreement": False,
-                    "livechennai": live,
+                    "livechennai": None,
                     "goodreturns": good,
                     "warning": "LiveChennai rate rejected because change exceeded plausibility threshold.",
                 }
@@ -1842,7 +1839,7 @@ def select_rate(
                     "rate_22k": int(previous_rate),
                     "source": "Previous verified rate",
                     "agreement": False,
-                    "livechennai": live,
+                    "livechennai": None,
                     "goodreturns": good,
                     "warning": "LiveChennai rate rejected because change exceeded plausibility threshold.",
                 }
@@ -2347,9 +2344,10 @@ def run_health_check():
         "goodreturns_rate"
     )
 
-    ibja_rate = live.get(
-        "ibja_rate_22k"
-    ) or (live.get("ibja") or {}).get("rate_22k")
+    ibja_obj = live.get("ibja")
+    ibja_rate = None if _is_ibja_fallback(ibja_obj) else (
+        live.get("ibja_rate_22k") or (ibja_obj or {}).get("rate_22k")
+    )
 
     source_count = sum(
         1
@@ -2405,10 +2403,11 @@ def run_health_check():
     ):
         status = "ok"
 
-    # LiveChennai (authoritative Chennai benchmark) is active and fresh.
+    # LiveChennai (authoritative Chennai benchmark) is active and fresh with no disagreement.
     elif (
         valid_gold_rate(live_rate)
         and live.get("source") != "Previous verified rate"
+        and agreement is not False
     ):
         status = "ok"
 
@@ -2566,7 +2565,8 @@ def run_alert_check(health):
             f"{disagree_hours:.1f}h (LiveChennai vs GoodReturns).",
             health,
         )
-        state["last_disagree_alert_at"] = now.isoformat()
+        if sent:
+            state["last_disagree_alert_at"] = now.isoformat()
         if not WEBHOOK_URL:
             print(
                 "ALERT (no webhook configured): sources disagree "
@@ -2594,7 +2594,8 @@ def run_alert_check(health):
             f"({age if age is not None else '?'}h since last update).",
             health,
         )
-        state["last_stale_alert_at"] = now.isoformat()
+        if sent:
+            state["last_stale_alert_at"] = now.isoformat()
         if not WEBHOOK_URL:
             print(
                 "ALERT (no webhook configured): feed stale "

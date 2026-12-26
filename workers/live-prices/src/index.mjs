@@ -95,30 +95,36 @@ export function extractLiveChennai(html) {
     const rows = rowsFromTable(tableMatch[1]);
     if (rows.length < 3) continue;
     const expand = row => row.flatMap(cell => Array(cell.colspan).fill(cell.text.toLowerCase()));
+    const expandRaw = row => row.flatMap(cell => Array(cell.colspan).fill(cell.text));
     const top = expand(rows[0]);
     let sub = expand(rows[1]);
     if (top.length > sub.length) sub = [...Array(top.length - sub.length).fill(""), ...sub];
+    const is1g = txt => /\b1\s*(?:g|gm|gms|gram|grams)\b|^1\b(?!\d)/i.test(txt.trim());
+    const is8g = txt => /\b8\s*(?:g|gm|gms|gram|grams)\b|^8\b(?!\d)/i.test(txt.trim());
     let col22 = -1;
     let col24 = -1;
     let col8g = -1;
     for (let i = 0; i < Math.min(top.length, sub.length); i++) {
       if ((top[i].includes("22") || top[i].includes("standard")) && !top[i].includes("24")) {
-        if (sub[i].includes("8")) col8g = i;
-        else if (sub[i].includes("1")) col22 = i;
-      } else if ((top[i].includes("24") || top[i].includes("pure")) && !top[i].includes("22") && sub[i].includes("1")) {
+        if (is8g(sub[i])) col8g = i;
+        else if (is1g(sub[i])) col22 = i;
+      } else if ((top[i].includes("24") || top[i].includes("pure")) && !top[i].includes("22") && is1g(sub[i])) {
         col24 = i;
       }
     }
     if (col22 < 0) continue;
     for (const row of rows.slice(2)) {
-      const rate22 = parseRate(row[col22]?.text);
+      const vals = expandRaw(row);
+      const rate22 = parseRate(vals[col22]);
       if (!rate22) continue;
-      const rate24 = parseRate(row[col24]?.text);
-      const rate8g = Number((row[col8g]?.text || "").replace(/[^\d]/g, ""));
+      const raw24 = col24 >= 0 ? parseRate(vals[col24]) : null;
+      const rate24 = isValidRate(raw24) && raw24 > rate22 ? raw24 : null;
+      const raw8g = col8g >= 0 ? Number(String(vals[col8g] || "").replace(/[^\d]/g, "")) : NaN;
+      const valid8g = Number.isInteger(raw8g) && raw8g >= 40000 && raw8g <= 500000 && Math.abs(raw8g - rate22 * 8) <= rate22 * 0.05;
       return {
         rate_22k: rate22,
-        rate_24k: isValidRate(rate24) ? rate24 : null,
-        rate_8g: Number.isInteger(rate8g) && rate8g >= 40000 && rate8g <= 500000 ? rate8g : rate22 * 8,
+        rate_24k: rate24,
+        rate_8g: valid8g ? raw8g : rate22 * 8,
       };
     }
   }
@@ -336,7 +342,7 @@ export async function runCheck(env, now = new Date()) {
     verification_status: totalOutage ? "unavailable" : "pending",
     last_checked_at: checkedAt,
     last_verified_at: previousVerifiedAt,
-    consecutive_failures: totalOutage ? previousFailures + 1 : previousFailures,
+    consecutive_failures: previousFailures + 1,
     source_observed_at: totalOutage ? (base.source_observed_at || null) : checkedAt,
     sources,
     source_rates: rates,

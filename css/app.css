@@ -1774,7 +1774,6 @@ html[data-theme="light"] select.calc-input option {
   font-size: 11px;
   color: var(--ink-muted);
   padding: 14px 0 6px;
-  opacity: 0.72;
 }
 
 /* ============================================================================
@@ -1888,14 +1887,24 @@ html[data-theme="light"] select.calc-input option {
   background-image: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
   border-top: 1px solid var(--card-border);
   box-shadow: var(--shadow-modal);
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  visibility: hidden;
   transform: translateY(105%);
-  transition: transform 0.28s var(--ease-spring);
+  transition: transform 0.28s var(--ease-spring), visibility 0s linear 0.28s;
 }
 html[data-theme="light"] .modal-sheet {
   background: #ffffff;
   background-image: none;
 }
-.modal-sheet.active { transform: translateY(0); }
+.modal-sheet.active {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.28s var(--ease-spring), visibility 0s linear 0s;
+}
 
 .sheet-handle {
   width: 38px;
@@ -2136,8 +2145,20 @@ html[lang="ta"] select {
   padding: 5px 11px;
   border-radius: var(--radius-pill);
   background: var(--bad);
-  color: #ffffff;
+  color: var(--bad-ink, #0b0e14);
   font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
+}
+
+.positive { color: var(--good); }
+.negative { color: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

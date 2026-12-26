@@ -903,6 +903,9 @@
    * Simulates a named Tamil Nadu jeweller scheme profile from SCHEME_PROFILES.
    */
   function simulateSchemeByProfile(profileId, monthlyAmount = 10000, currentRate, options = {}) {
+    if (typeof profileId !== "string" || !Object.prototype.hasOwnProperty.call(SCHEME_PROFILES, profileId)) {
+      return null;
+    }
     const profile = SCHEME_PROFILES[profileId];
     if (!profile || !isPositiveFinite(monthlyAmount) || !isPositiveFinite(currentRate)) return null;
 
@@ -965,6 +968,7 @@
       vaPct,
       jewelleryVaPct: vaPct
     };
+    if (opts.maturityMonths !== undefined) sharedOpts.maturityMonths = opts.maturityMonths;
 
     const grt = simulateSchemeByProfile("grt", monthlyAmount, currentRate, sharedOpts);
     const lalitha = simulateSchemeByProfile("lalitha", monthlyAmount, currentRate, sharedOpts);
@@ -976,8 +980,14 @@
       gstPct,
       maturityMonths: opts.maturityMonths !== undefined ? opts.maturityMonths : 11
     });
+    const coinSipTanishq = simulateCoinSIP(monthlyAmount, SCHEME_PROFILES.tanishq.installments, currentRate, {
+      startDate,
+      growthPct,
+      gstPct,
+      maturityMonths: opts.maturityMonths !== undefined ? opts.maturityMonths : SCHEME_PROFILES.tanishq.maturityMonths
+    });
 
-    if (!grt || !lalitha || !tanishq || !kalyan || !coinSip) return null;
+    if (!grt || !lalitha || !tanishq || !kalyan || !coinSip || !coinSipTanishq) return null;
 
     const breakevenVsKalyan = computeBreakevenPrice(
       grt.harmonicMeanRate,
@@ -998,6 +1008,7 @@
       inputs: { monthlyAmount, currentRate, vaPct, growthPct, gstPct, huidFee, startDate },
       profiles: { grt, lalitha, tanishq, kalyan },
       coinSip,
+      coinSipTanishq,
       breakevenVsKalyan,
       breakevenVsTanishq
     };
