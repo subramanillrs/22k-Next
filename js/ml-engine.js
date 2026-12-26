@@ -368,6 +368,18 @@
       }
 
       const vol = (Number.isFinite(dailyVol) && dailyVol >= 0) ? dailyVol : 0.0102;
+      if (vol === 0) {
+        const rounded = Math.round(price);
+        return {
+          var95Amount: 0,
+          var95Pct: 0,
+          var95Sovereign8g: 0,
+          var99Amount: 0,
+          cvar95Amount: 0,
+          range95Lower: rounded,
+          range95Upper: rounded
+        };
+      }
       const sims = (Number.isFinite(numSimulations) && numSimulations >= 1)
         ? Math.floor(numSimulations)
         : 10000;

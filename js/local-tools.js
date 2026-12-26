@@ -122,8 +122,9 @@
     if (actualBytes > MAX_BACKUP_BYTES || (fileSize !== undefined && Number(fileSize) > MAX_BACKUP_BYTES)) {
       throw new Error("Backup is too large (maximum 500 KB)");
     }
+    const cleanText = text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text;
     let parsed;
-    try { parsed = JSON.parse(text); } catch (_) { throw new Error("This backup is not valid JSON"); }
+    try { parsed = JSON.parse(cleanText); } catch (_) { throw new Error("This backup is not valid JSON"); }
     let source;
     if (Array.isArray(parsed)) source = parsed;
     else if (parsed && parsed.version === 1 && ["22k-next-portfolio", "22k-pro-portfolio"].includes(parsed.format)) source = parsed.lots;

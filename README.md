@@ -29,7 +29,7 @@ An installable, mobile-first market and jewellery tool for Chennai's 22K MJDMA b
 - **Two themes × Live Market Mood**: Dynamic Up/Flat/Down palettes in OLED Dark and Light modes using Plus Jakarta Sans / Inter typography (with Tamil font loaded on demand).
 - **Physical Acoustic 22K Coin Chime**: Pure Web Audio API harmonic physical resonance synthesis (5420Hz harmonic coin drop) with haptic feedback.
 - **Dynamic High-DPI Share Cards**: Snapshot and itemized quotation receipt generators that dynamically adhere to the active Day or Night theme and live market mood.
-- **Offline-aware PWA (cache v51)**: Bootstrap data renders immediately, same-origin assets revalidate in the background without caching cross-origin `/live` polls or fonts, updates prompt non-destructively via `SKIP_WAITING`, and the Market quote states its market date and last check in the card.
+- **Offline-aware PWA (cache v52)**: Bootstrap data renders immediately, same-origin assets revalidate in the background without caching cross-origin `/live` polls or fonts, updates prompt non-destructively via `SKIP_WAITING`, and the Market quote states its market date and last check in the card.
 
 ---
 
@@ -61,8 +61,8 @@ An installable, mobile-first market and jewellery tool for Chennai's 22K MJDMA b
 │   ├── test_feature_parity.js    # Feature parity & formula accuracy tests
 │   ├── test_mobile_alignment.py  # Responsive alignment & asset-version tests
 │   └── test_quant_pipeline.py    # Python pipeline & bootstrap regression suite
-├── index.html                    # 4-tab docked application shell (v51)
-├── sw.js                         # Offline Service Worker (cache v51)
+├── index.html                    # 4-tab docked application shell (v52)
+├── sw.js                         # Offline Service Worker (cache v52)
 ├── manifest.webmanifest          # PWA manifest (separate any & maskable icons)
 ├── icon-maskable-192.png         # Opaque square maskable icon (192×192)
 ├── icon-maskable-512.png         # Opaque square maskable icon (512×512)

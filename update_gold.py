@@ -2128,11 +2128,7 @@ def save_history(
     )
 
     current = now_ist()
-    today = current.strftime(
-        "%Y-%m-%d"
-    )
-
-    current_session = session_for_time(
+    today, current_session = effective_session_date(
         current
     )
 
@@ -3057,7 +3053,12 @@ def bake_instant_bootstrap(live_data, history_data, quant_metrics, ibja_data, si
     if INDEX_HTML_FILE.exists():
         try:
             html_content = INDEX_HTML_FILE.read_text(encoding="utf-8")
-            serialized = json.dumps(payload, ensure_ascii=False)
+            serialized = (
+                json.dumps(payload, ensure_ascii=False)
+                .replace("</", "<\\/")
+                .replace("\u2028", "\\u2028")
+                .replace("\u2029", "\\u2029")
+            )
             script_tag = f'<script id="gold-bootstrap" type="application/json">\n{serialized}\n</script>'
 
             pattern = re.compile(
@@ -3065,7 +3066,7 @@ def bake_instant_bootstrap(live_data, history_data, quant_metrics, ibja_data, si
                 re.DOTALL
             )
             if pattern.search(html_content):
-                updated_html = pattern.sub(script_tag, html_content, count=1)
+                updated_html = pattern.sub(lambda _m: script_tag, html_content, count=1)
             else:
                 if "</head>" in html_content:
                     updated_html = html_content.replace("</head>", f"{script_tag}\n</head>", 1)

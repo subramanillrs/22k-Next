@@ -458,7 +458,7 @@
 
   let liveRefreshPromise = null;
   const ALLOWED_FAST_FIELDS = [
-    "date", "time", "session", "change", "previous_close_22k",
+    "date", "time", "session", "previous_close_22k",
     "rate_changed_observed_at", "last_checked_at", "last_verified_at",
     "verification_status", "ibja"
   ];
@@ -524,6 +524,11 @@
                 live.rate_22k = rate;
                 live.rate_8g = Number(fast.rate_8g) || rate * 8;
                 live.rate_24k = Number(fast.rate_24k) || Number(live.rate_24k) || Math.round(rate * 24 / 22);
+                if (isValidGoldRate(live.previous_close_22k)) {
+                  live.change = rate - Number(live.previous_close_22k);
+                } else if (Number.isFinite(Number(fast.change)) && isValidGoldRate(fast.previous_close_22k)) {
+                  live.change = Number(fast.change);
+                }
                 feedFetched = true;
               }
             } else {
@@ -843,18 +848,26 @@
 
   // 6. TAB 2: ANALYTICS & INTERACTIVE CHART
   // ==========================================================================
+  function compareDayRows(a, b) {
+    const tA = String((a && a.time) || "");
+    const tB = String((b && b.time) || "");
+    if (tA && tB && tA !== tB) return tA.localeCompare(tB);
+    const sA = a && a.session === "PM" ? 1 : 0;
+    const sB = b && b.session === "PM" ? 1 : 0;
+    return sA - sB;
+  }
+
   function getDailyBenchmarks(hist) {
     if (!hist || !hist.length) return [];
     const dayMap = new Map();
     hist.forEach(h => {
+      if (!h || !h.date) return;
       const d = h.date;
-      if (!dayMap.has(d)) dayMap.set(d, h);
-      else {
-        const isPm = h.session === "PM" || (h.time && parseInt(String(h.time).split(":")[0], 10) >= 14);
-        if (isPm) dayMap.set(d, h);
+      if (!dayMap.has(d) || compareDayRows(h, dayMap.get(d)) >= 0) {
+        dayMap.set(d, h);
       }
     });
-    return Array.from(dayMap.values()).sort((a, b) => (a.date > b.date ? 1 : -1));
+    return Array.from(dayMap.values()).sort((a, b) => (a.date > b.date ? 1 : (a.date < b.date ? -1 : 0)));
   }
 
   function getFilteredHistory(range) {
@@ -1640,6 +1653,8 @@
     }
     const w = Math.max(0, numOr($("auditWeight"), 16));
     const quotedBill = Math.max(0, numOr($("auditShopPrice"), 0));
+    const rawQuotedVa = $("auditVaPct") ? parseFloat($("auditVaPct").value) : NaN;
+    const quotedVa = (Number.isFinite(rawQuotedVa) && rawQuotedVa >= 0) ? rawQuotedVa : null;
     const designType = $("auditType") ? $("auditType").value : "plain";
 
     const fairVaMap = { plain: 10.5, antique: 16.0, temple: 18.0, coin: 2.0 };
@@ -1658,27 +1673,35 @@
 
     const badge = $("meterBadge");
     const tip = $("auditBargainTip");
-    if (quotedBill > 0 && badge && tip) {
+    const vaNote = quotedVa !== null
+      ? (() => {
+          const vaDiff = quotedVa - benchmarkVa;
+          const sign = vaDiff > 0 ? "+" : "";
+          return ` (Quoted VA: <strong>${quotedVa.toFixed(1)}%</strong> vs ${benchmarkVa}% fair, ${sign}${vaDiff.toFixed(1)} pp)`;
+        })()
+      : "";
+
+    if (quotedBill > 0 && fairTotal > 0 && badge && tip) {
       const diff = quotedBill - fairTotal;
       const diffPct = (diff / fairTotal) * 100;
 
       if (diffPct <= 1.0) {
         badge.className = "meter-badge fair";
         badge.textContent = "Fair Deal";
-        tip.innerHTML = `✅ <strong>Excellent Deal:</strong> Quoted price matches the official Chennai benchmark. No excessive markup detected.`;
+        tip.innerHTML = `✅ <strong>Excellent Deal:</strong> Quoted price matches the official Chennai benchmark. No excessive markup detected.${vaNote}`;
       } else if (diffPct <= 4.5) {
         badge.className = "meter-badge moderate";
         badge.textContent = "Moderate Markup";
-        tip.innerHTML = `⚠️ <strong>Shop Markup:</strong> Quoted bill is <strong>+${formatMoney(diff)}</strong> above fair benchmark. Ask the salesperson to waive ₹${Math.round(diff * 0.7)} from making charges.`;
+        tip.innerHTML = `⚠️ <strong>Shop Markup:</strong> Quoted bill is <strong>+${formatMoney(diff)}</strong> above fair benchmark. Ask the salesperson to waive ₹${Math.round(diff * 0.7)} from making charges.${vaNote}`;
       } else {
         badge.className = "meter-badge overpriced";
         badge.textContent = "Overpriced — Bargain!";
-        tip.innerHTML = `🚨 <strong>Overcharge Alert:</strong> Quoted price has <strong>+${formatMoney(diff)} (+${diffPct.toFixed(1)}%)</strong> excess margin! Counter-offer with <strong>${formatMoney(fairTotal + 1000)}</strong> or walk to an alternative showroom in T. Nagar / Sowcarpet.`;
+        tip.innerHTML = `🚨 <strong>Overcharge Alert:</strong> Quoted price has <strong>+${formatMoney(diff)} (+${diffPct.toFixed(1)}%)</strong> excess margin! Counter-offer with <strong>${formatMoney(fairTotal + 1000)}</strong> or walk to an alternative showroom in T. Nagar / Sowcarpet.${vaNote}`;
       }
     } else if (badge && tip) {
       badge.className = "meter-badge moderate";
       badge.textContent = "Enter Shop Quote";
-      tip.textContent = "Enter the showroom's quoted bill total to check markup against the Chennai benchmark.";
+      tip.innerHTML = `Enter the showroom's quoted bill total to check markup against the Chennai benchmark.${vaNote}`;
     }
   }
 
@@ -1747,8 +1770,19 @@
     }
     const monthlyAmt = Math.max(0, numOr($("schemeMonthlyAmount"), 10000));
     const profile = $("schemeJewellerProfile") ? $("schemeJewellerProfile").value : "grt";
-    const vaPct = Math.max(0, numOr($("schemeVaPct"), 14));
-    const growthPct = numOr($("schemeGrowthPct"), 10);
+    const vaPct = Math.max(0, Math.min(100, numOr($("schemeVaPct"), 14)));
+    const growthPct = Math.max(-95, Math.min(200, numOr($("schemeGrowthPct"), 10)));
+
+    if (monthlyAmt <= 0) {
+      ["schemeGoldGrams", "schemeXirrVal", "schemeSipGrams", "schemeSipXirr", "schemeTotalPaid", "schemeVaSavings", "schemeBreakevenRate", "schemeAdvantageGrams"].forEach(id => {
+        if ($(id)) $(id).textContent = "—";
+      });
+      const badge = $("schemeVerdictBadge");
+      const tip = $("schemeVerdictTip");
+      if (badge) { badge.className = "meter-badge moderate"; badge.textContent = "Enter monthly amount"; }
+      if (tip) tip.textContent = "Enter a monthly installment greater than ₹0 to compare schemes.";
+      return;
+    }
 
     const monthlyFactor = Math.pow(1.0 + growthPct / 100.0, 1.0 / 12.0);
     const monthlyPrices = [];
@@ -1808,8 +1842,9 @@
         const x = SchemeOptimizer.solveXIRR(flows);
         if (Number.isFinite(x)) return (x * 100).toFixed(1);
       }
+      if (!Number.isFinite(totalPaid) || totalPaid <= 0) return null;
       const totalRet = (finalVal - totalPaid) / totalPaid;
-      return ((totalRet / 0.54) * 100).toFixed(1);
+      return Number.isFinite(totalRet) ? ((totalRet / 0.54) * 100).toFixed(1) : null;
     };
     const weightXIRR = computeSignedXirr(weightJewelleryVal);
     const cashXIRR = computeSignedXirr(cashVoucherVal);
@@ -1820,15 +1855,15 @@
     const activeSchemeXirr = isWeightModel ? weightXIRR : cashXIRR;
 
     if ($("schemeGoldGrams")) $("schemeGoldGrams").textContent = activeSchemeGrams.toFixed(3) + "g";
-    if ($("schemeXirrVal")) $("schemeXirrVal").textContent = activeSchemeXirr + "% p.a.";
+    if ($("schemeXirrVal")) $("schemeXirrVal").textContent = activeSchemeXirr !== null ? activeSchemeXirr + "% p.a." : "—";
     if ($("schemeSipGrams")) $("schemeSipGrams").textContent = coinGrams.toFixed(3) + "g";
-    if ($("schemeSipXirr")) $("schemeSipXirr").textContent = coinXIRR + "% p.a.";
+    if ($("schemeSipXirr")) $("schemeSipXirr").textContent = coinXIRR !== null ? coinXIRR + "% p.a." : "—";
     if ($("schemeTotalPaid")) $("schemeTotalPaid").textContent = `${formatMoney(totalPaid)} (11 mo)`;
     if ($("schemeVaSavings")) $("schemeVaSavings").textContent = isWeightModel ? formatMoney(weightVaSavings) : `${formatMoney(cashBonus)} (Bonus)`;
     if ($("schemeBreakevenRate")) $("schemeBreakevenRate").textContent = `${formatMoney(breakevenPrice)}/g (${breakevenPct >= 0 ? "+" : ""}${breakevenPct.toFixed(1)}%)`;
 
     const deltaGrams = activeSchemeGrams - coinGrams;
-    const deltaPct = (deltaGrams / coinGrams) * 100;
+    const deltaPct = coinGrams > 0 ? (deltaGrams / coinGrams) * 100 : 0;
     if ($("schemeAdvantageGrams")) {
       $("schemeAdvantageGrams").textContent = `${deltaGrams >= 0 ? "+" : ""}${deltaGrams.toFixed(3)}g (${deltaPct >= 0 ? "+" : ""}${deltaPct.toFixed(1)}%)`;
       $("schemeAdvantageGrams").style.color = deltaGrams >= 0 ? "var(--good)" : "var(--bad)";
@@ -1887,7 +1922,7 @@
     function autoFillRate(dStr) {
       if (!rateInput) return;
       if (state.history.length) {
-        const match = state.history.find(h => h.date === dStr);
+        const match = getDailyBenchmarks(state.history).find(h => h.date === dStr);
         if (match && match.rate_22k) {
           rateInput.value = match.rate_22k;
           return;
@@ -2250,6 +2285,7 @@
         return;
       }
       state._notifiedTarget = false;
+      state._alertedTargetKey = null;
       state.alerts = [{ target_rate: val, active: true, created_at: new Date().toISOString() }];
       try {
         localStorage.setItem("gold_target_alerts", JSON.stringify(state.alerts));
@@ -2331,11 +2367,15 @@
         statusEl.textContent = `🎉 Target achieved: ${formatMoney(target)} reached! (Live: ${formatMoney(r22)})`;
         statusEl.style.color = "var(--good)";
       }
-      if (typeof GoldAudio !== "undefined" && GoldAudio.playCoinChime) {
-        GoldAudio.playCoinChime(1.0);
-        GoldAudio.haptic(30);
+      const alertKey = `${target}:${live.date || ""}`;
+      if (state._alertedTargetKey !== alertKey) {
+        state._alertedTargetKey = alertKey;
+        if (typeof GoldAudio !== "undefined" && GoldAudio.playCoinChime) {
+          GoldAudio.playCoinChime(1.0);
+          GoldAudio.haptic(30);
+        }
+        showToast(`Target Reached: Au 22K is ${formatMoney(r22)}!`);
       }
-      showToast(`Target Reached: Au 22K is ${formatMoney(r22)}!`);
       if (typeof Notification !== "undefined" && Notification.permission === "granted" && !state._notifiedTarget) {
         state._notifiedTarget = true;
         const notifTitle = "Chennai 22K Target Reached";
@@ -2489,7 +2529,8 @@
     const shareBtn = $("shareSheetShareBtn");
     if (!sheet || !img) {
       if (navigator.share) {
-        navigator.share({ title, text: shareText, url: window.location.href }).catch(() => {});
+        const shareUrl = canonicalShareUrl();
+        navigator.share(shareUrl ? { title, text: shareText, url: shareUrl } : { title, text: shareText }).catch(() => {});
       } else {
         showToast("Sharing isn’t supported in this browser");
       }
@@ -2701,7 +2742,10 @@
       const d = String(row && row.date || "").slice(0, 10);
       const r = Number(row && row.rate_22k);
       if (!d || !isValidGoldRate(r)) continue;
-      byDate.set(d, { date: d, rate: r });
+      const prev = byDate.get(d);
+      if (!prev || compareDayRows(row, prev) >= 0) {
+        byDate.set(d, { date: d, rate: r, time: row.time || "", session: row.session || "" });
+      }
     }
     const all = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
     if (!all.length) return [];
