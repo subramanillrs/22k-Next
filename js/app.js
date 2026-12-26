@@ -1496,7 +1496,7 @@
     if ($("meltPureGrams")) $("meltPureGrams").textContent = pure22kEquiv.toFixed(2) + "g (22K equiv)";
     if ($("meltLossGrams")) $("meltLossGrams").textContent = "-" + meltLossGrams.toFixed(2) + "g (1.5%)";
     if ($("meltCashVal")) $("meltCashVal").textContent = formatMoney(cashVal);
-    if ($("meltExchangeVal")) $("meltExchangeVal").textContent = formatMoney(exchangeVal) + " (100%)";
+    if ($("meltExchangeVal")) $("meltExchangeVal").textContent = formatMoney(exchangeVal);
   }
 
   function initOldGoldMelt() {
@@ -1879,7 +1879,7 @@
       netProfitEl.className = "profit-val " + (netPnl === null ? "" : netPnl >= 0 ? "positive" : "negative");
     }
     if (cagrEl) {
-      cagrEl.textContent = netPnl === null ? "Rate unavailable" : avgDays >= 30 ? `${cagr >= 0 ? "+" : ""}${cagr.toFixed(1)}% p.a. CAGR (${Math.round(avgDays)}d avg)` : `${netPnlPct >= 0 ? "+" : ""}${netPnlPct.toFixed(1)}% net gain`;
+      cagrEl.textContent = netPnl === null ? "Rate unavailable" : avgDays >= 30 ? `${cagr >= 0 ? "+" : ""}${cagr.toFixed(1)}% p.a. CAGR (${Math.round(avgDays)}d avg)` : `${Math.round(avgDays)}d avg hold`;
     }
     if (headerSummaryEl) {
       headerSummaryEl.textContent = `${totWeight.toFixed(1)}g tracked · ${netPnl === null ? "value unavailable" : `${netPnl >= 0 ? "+" : ""}${formatMoney(netPnl)}`}`;

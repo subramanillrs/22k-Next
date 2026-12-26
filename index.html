@@ -21,11 +21,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
 
 <!-- Modular Style Architecture -->
-<link rel="stylesheet" href="css/design-system.css?v=46">
-<link rel="stylesheet" href="css/navigation.css?v=46">
-<link rel="stylesheet" href="css/bento-grid.css?v=46">
-<link rel="stylesheet" href="css/upgrade.css?v=46">
-<link rel="stylesheet" href="css/liquid-glass.css?v=46">
+<link rel="stylesheet" href="css/design-system.css?v=47">
+<link rel="stylesheet" href="css/navigation.css?v=47">
+<link rel="stylesheet" href="css/bento-grid.css?v=47">
+<link rel="stylesheet" href="css/upgrade.css?v=47">
+<link rel="stylesheet" href="css/liquid-glass.css?v=47">
 
 <title>Chennai 22K Gold Terminal Next | Institutional MJDMA Benchmark & ML Forecast</title>
 <script id="gold-bootstrap" type="application/json">
@@ -734,116 +734,102 @@
 
       <!-- PANE 2: BILL AUDITOR -->
       <div class="lg-subpane" id="calcPaneAudit" data-subpane-group="calc">
-        <div class="calc-card" id="billAuditorBlock">
-          <div class="card-label-row">
-            <span class="card-label">Jewellery Bill Verifier</span>
-            <span style="font-size: var(--fs-3xs); color: var(--gold-primary);">Bargain Auditor</span>
+        <div class="lg-pane-hero" id="billAuditorBlock">
+          <div class="lg-pane-hero-top">
+            <span class="lg-pane-hero-label">Fair Net Price</span>
+            <span class="meter-badge fair" id="meterBadge">Fair Deal</span>
           </div>
-          <div class="auditor-card" style="padding:0; border:none; background:transparent;">
-            <div class="auditor-grid">
-              <div class="auditor-input-box">
-                <label for="auditWeight">Ornament Weight (grams)</label>
-                <input type="number" id="auditWeight" class="calc-input" placeholder="e.g. 16.0" value="16.0" step="0.1">
+          <div class="lg-pane-hero-val num" id="auditFairTotal">₹ 2,57,631</div>
+        </div>
+
+        <div class="calc-card lg-unified-card">
+          <div class="lg-card-head">
+            <span class="card-label">Shop Quote Details</span>
+          </div>
+          <div class="lg-form-stack">
+            <div class="lg-field">
+              <label for="auditWeight">Ornament weight (g)</label>
+              <input type="number" id="auditWeight" class="calc-input" placeholder="e.g. 16.0" value="16.0" step="0.1" inputmode="decimal">
+            </div>
+            <div class="lg-field">
+              <label for="auditType">Design type</label>
+              <select id="auditType" class="calc-input">
+                <option value="plain">Plain Bangles / Chains (8%–12% VA)</option>
+                <option value="antique">Antique / Kundan (14%–18% VA)</option>
+                <option value="temple">Temple / Nakshi (16%–22% VA)</option>
+                <option value="coin">Coin / Bar (1%–3% VA)</option>
+              </select>
+            </div>
+            <div class="lg-field-row">
+              <div class="lg-field">
+                <label for="auditShopPrice">Shop bill (₹)</label>
+                <input type="number" id="auditShopPrice" class="calc-input" placeholder="e.g. 260000" value="256000" step="100" inputmode="numeric">
               </div>
-              <div class="auditor-input-box">
-                <label for="auditType">Jewellery Design Type</label>
-                <select id="auditType" class="calc-input">
-                  <option value="plain">Plain Gold Bangles / Chains (8% - 12% VA)</option>
-                  <option value="antique">Antique / Kundan Work (14% - 18% VA)</option>
-                  <option value="temple">Temple Artwork / Nakshi (16% - 22% VA)</option>
-                  <option value="coin">Bullion Coin / Bar (1% - 3% VA)</option>
-                </select>
-              </div>
-              <div class="auditor-input-box">
-                <label for="auditShopPrice">Shop Quoted Total Bill (₹)</label>
-                <input type="number" id="auditShopPrice" class="calc-input" placeholder="e.g. 260000" value="256000" step="100">
-              </div>
-              <div class="auditor-input-box">
-                <label for="auditVaPct">Shop Quoted Wastage / VA (%)</label>
-                <input type="number" id="auditVaPct" class="calc-input" placeholder="e.g. 14.0" value="14.0" step="0.5">
+              <div class="lg-field">
+                <label for="auditVaPct">Quoted VA (%)</label>
+                <input type="number" id="auditVaPct" class="calc-input" placeholder="e.g. 14.0" value="14.0" step="0.5" inputmode="decimal">
               </div>
             </div>
+          </div>
+        </div>
 
-            <div class="meter-container">
-              <div class="meter-head">
-                <span class="meter-title">Chennai Fair Price Audit</span>
-                <span class="meter-badge fair" id="meterBadge">Fair Deal</span>
-              </div>
-
-              <div class="meter-breakdown">
-                <div class="meter-metric-item">
-                  <span>Pure Gold Worth</span>
-                  <b id="auditGoldVal">₹ 2,26,320</b>
-                </div>
-                <div class="meter-metric-item">
-                  <span>Fair Making (VA)</span>
-                  <b id="auditFairMaking">₹ 23,764</b>
-                </div>
-                <div class="meter-metric-item">
-                  <span>GST (3%) + Hallmark</span>
-                  <b id="auditGstFee">₹ 7,547</b>
-                </div>
-                <div class="meter-metric-item">
-                  <span>Fair Net Price</span>
-                  <b id="auditFairTotal" style="color: var(--good);">₹ 2,57,631</b>
-                </div>
-              </div>
-
-              <div class="bargain-tip" id="auditBargainTip">
-                ✅ <strong>Excellent Deal:</strong> Quoted price matches the official Chennai benchmark. No excessive markup detected.
-              </div>
-            </div>
+        <div class="calc-card lg-unified-card">
+          <div class="lg-card-head">
+            <span class="card-label">Fair Price Breakdown</span>
+          </div>
+          <div class="lg-kv-list">
+            <div class="lg-kv-row"><span>Pure gold worth</span><b class="num" id="auditGoldVal">₹ 2,26,320</b></div>
+            <div class="lg-kv-row"><span>Fair making (VA)</span><b class="num" id="auditFairMaking">₹ 23,764</b></div>
+            <div class="lg-kv-row"><span>GST (3%) + hallmark</span><b class="num" id="auditGstFee">₹ 7,547</b></div>
+          </div>
+          <div class="lg-note" id="auditBargainTip">
+            Quoted price matches the official Chennai benchmark.
           </div>
         </div>
       </div>
 
       <!-- PANE 3: OLD GOLD MELT ESTIMATOR -->
       <div class="lg-subpane" id="calcPaneMelt" data-subpane-group="calc">
-        <div class="calc-card" id="oldGoldMeltBlock">
-          <div class="card-label-row">
-            <span class="card-label">Old Gold Melt &amp; Exchange</span>
-            <span style="font-size: var(--fs-3xs); color: var(--gold-primary);">22K Equiv.</span>
+        <div class="lg-pane-hero" id="oldGoldMeltBlock">
+          <div class="lg-pane-hero-top">
+            <span class="lg-pane-hero-label">New Exchange Value</span>
+            <span class="lg-hero-chip">100% Swap</span>
           </div>
-          <div class="auditor-card" style="padding:0; border:none; background:transparent;">
-            <div class="auditor-grid">
-              <div class="auditor-input-box">
-                <label for="meltWeight">Old Gold Gross Weight (g)</label>
-                <input type="number" id="meltWeight" class="calc-input" placeholder="e.g. 24.0" value="24.0" step="0.1">
-              </div>
-              <div class="auditor-input-box">
-                <label for="meltPurity">Hallmark Purity</label>
-                <select id="meltPurity" class="calc-input">
-                  <option value="916">22K 916 Hallmarked (91.6% Pure)</option>
-                  <option value="850">850 KDM / Traditional Melt (85.0% Pure)</option>
-                  <option value="750">18K 750 Hallmarked (75.0% Pure)</option>
-                  <option value="999">24K 999 Coin / Bar (99.9% Pure)</option>
-                </select>
-              </div>
-            </div>
+          <div class="lg-pane-hero-val num" id="meltExchangeVal">₹ 3,34,386</div>
+        </div>
 
-            <div class="meter-container">
-              <div class="meter-breakdown">
-                <div class="meter-metric-item">
-                  <span>Net Pure Gold</span>
-                  <b id="meltPureGrams">23.64g (22K equiv)</b>
-                </div>
-                <div class="meter-metric-item">
-                  <span>Melt Loss (1.5%)</span>
-                  <b id="meltLossGrams">-0.36g</b>
-                </div>
-                <div class="meter-metric-item">
-                  <span>Immediate Cash Out</span>
-                  <b id="meltCashVal">₹ 3,27,698</b>
-                </div>
-                <div class="meter-metric-item">
-                  <span>New Exchange Value</span>
-                  <b id="meltExchangeVal" style="color: var(--gold-primary);">₹ 3,34,386 (100%)</b>
-                </div>
-              </div>
-              <div class="bargain-tip">
-                💡 <strong>Chennai Trade Practice:</strong> Exchanging old 22K jewellery for new 22K items carries 0% melt deduction at reputable showrooms. Insist on 100% weight-to-weight exchange!
-              </div>
+        <div class="calc-card lg-unified-card">
+          <div class="lg-card-head">
+            <span class="card-label">Old Gold Details</span>
+          </div>
+          <div class="lg-form-stack">
+            <div class="lg-field">
+              <label for="meltWeight">Gross weight (g)</label>
+              <input type="number" id="meltWeight" class="calc-input" placeholder="e.g. 24.0" value="24.0" step="0.1" inputmode="decimal">
             </div>
+            <div class="lg-field">
+              <label for="meltPurity">Hallmark purity</label>
+              <select id="meltPurity" class="calc-input">
+                <option value="916">22K 916 Hallmarked (91.6%)</option>
+                <option value="850">850 KDM / Traditional (85.0%)</option>
+                <option value="750">18K 750 Hallmarked (75.0%)</option>
+                <option value="999">24K 999 Coin / Bar (99.9%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card lg-unified-card">
+          <div class="lg-card-head">
+            <span class="card-label">Valuation Breakdown</span>
+          </div>
+          <div class="lg-kv-list">
+            <div class="lg-kv-row"><span>Net pure gold</span><b class="num" id="meltPureGrams">23.64g (22K equiv)</b></div>
+            <div class="lg-kv-row"><span>Melt loss (1.5%)</span><b class="num" id="meltLossGrams">-0.36g</b></div>
+            <div class="lg-kv-row"><span>Immediate cash out</span><b class="num" id="meltCashVal">₹ 3,27,698</b></div>
+          </div>
+          <div class="lg-note">
+            <strong>Chennai trade practice:</strong> Exchanging old 22K for new 22K carries 0% melt deduction at reputable showrooms.
           </div>
         </div>
       </div>
@@ -863,19 +849,26 @@
 
       <!-- PANE 1: 11-MONTH JEWELLER SCHEME VS GOLD SIP -->
       <div class="lg-subpane active" id="schemesPaneCalc" data-subpane-group="schemes">
-        <div class="calc-card">
-          <div class="card-label-row">
-            <span class="card-label">11-Month Scheme vs Gold SIP</span>
-            <span style="font-size: var(--fs-3xs); color: var(--gold-primary);">XIRR</span>
+        <div class="lg-pane-hero">
+          <div class="lg-pane-hero-top">
+            <span class="lg-pane-hero-label">Effective XIRR</span>
+            <span class="meter-badge fair" id="schemeVerdictBadge">Weight Scheme Wins</span>
           </div>
+          <div class="lg-pane-hero-val num" id="schemeXirrVal" style="color: var(--gold-primary);">38.3% p.a.</div>
+          <div class="lg-pane-hero-sub">Scheme gold: <strong id="schemeGoldGrams">7.78g</strong></div>
+        </div>
 
-          <div class="calc-grid-form" style="margin-bottom: 12px;">
-            <div class="calc-field field-full">
-              <label for="schemeMonthlyAmount">Monthly Installment (₹)</label>
-              <input type="number" id="schemeMonthlyAmount" class="calc-input" placeholder="e.g. 10000" value="10000" step="1000">
+        <div class="calc-card lg-unified-card">
+          <div class="lg-card-head">
+            <span class="card-label">Scheme Inputs</span>
+          </div>
+          <div class="lg-form-stack">
+            <div class="lg-field">
+              <label for="schemeMonthlyAmount">Monthly installment (₹)</label>
+              <input type="number" id="schemeMonthlyAmount" class="calc-input" placeholder="e.g. 10000" value="10000" step="1000" inputmode="numeric">
             </div>
-            <div class="calc-field field-full">
-              <label for="schemeJewellerProfile">Jeweller Chit Scheme Model</label>
+            <div class="lg-field">
+              <label for="schemeJewellerProfile">Jeweller scheme model</label>
               <select id="schemeJewellerProfile" class="calc-input">
                 <option value="grt">GRT Golden Eleven · Weight</option>
                 <option value="lalitha">Lalitha 11-Month · Weight</option>
@@ -883,175 +876,142 @@
                 <option value="kalyan">Kalyan Dhanvarsha · Cash</option>
               </select>
             </div>
-            <div class="calc-field">
-              <label for="schemeVaPct">Expected Jewellery VA / Making (%)</label>
-              <input type="number" id="schemeVaPct" class="calc-input" placeholder="e.g. 14.0" value="14.0" step="0.5">
-            </div>
-            <div class="calc-field">
-              <label for="schemeGrowthPct">Projected Gold Appreciation (%)</label>
-              <input type="number" id="schemeGrowthPct" class="calc-input" placeholder="e.g. 10.0" value="10.0" step="1">
+            <div class="lg-field-row">
+              <div class="lg-field">
+                <label for="schemeVaPct">Jewellery VA (%)</label>
+                <input type="number" id="schemeVaPct" class="calc-input" placeholder="e.g. 14.0" value="14.0" step="0.5" inputmode="decimal">
+              </div>
+              <div class="lg-field">
+                <label for="schemeGrowthPct">Gold growth (%)</label>
+                <input type="number" id="schemeGrowthPct" class="calc-input" placeholder="e.g. 10.0" value="10.0" step="1" inputmode="decimal">
+              </div>
             </div>
           </div>
+        </div>
 
-          <!-- Comparative Matrix -->
-          <div class="meter-container">
-            <div class="meter-head">
-              <span class="meter-title">11-Month Yield Comparison</span>
-              <span class="meter-badge fair" id="schemeVerdictBadge">Weight Scheme Wins</span>
-            </div>
-
-            <div class="meter-breakdown">
-              <div class="meter-metric-item">
-                <span>Jeweller Scheme Gold</span>
-                <b id="schemeGoldGrams">7.78g</b>
-              </div>
-              <div class="meter-metric-item">
-                <span>Effective XIRR Yield</span>
-                <b id="schemeXirrVal" style="color: var(--gold-primary);">38.3% p.a.</b>
-              </div>
-              <div class="meter-metric-item">
-                <span>Direct Coin SIP</span>
-                <b id="schemeSipGrams">7.26g</b>
-              </div>
-              <div class="meter-metric-item">
-                <span>Coin SIP XIRR</span>
-                <b id="schemeSipXirr">14.2% p.a.</b>
-              </div>
-            </div>
-
-            <div class="meter-breakdown" style="margin-top: 8px; border-top: 1px dashed var(--border-subtle); padding-top: 8px;">
-              <div class="meter-metric-item">
-                <span>Total Capital Paid</span>
-                <b id="schemeTotalPaid">₹ 1,10,000 (11 mo)</b>
-              </div>
-              <div class="meter-metric-item">
-                <span>Making Charge Savings</span>
-                <b id="schemeVaSavings" style="color: var(--good);">₹ 15,400</b>
-              </div>
-              <div class="meter-metric-item">
-                <span>Parity Breakeven Rate</span>
-                <b id="schemeBreakevenRate">₹ 14,754/g</b>
-              </div>
-              <div class="meter-metric-item">
-                <span>Accumulation Advantage</span>
-                <b id="schemeAdvantageGrams" style="color: var(--gold-primary);">+0.52g (+7.1%)</b>
-              </div>
-            </div>
-
-            <div class="bargain-tip" id="schemeVerdictTip">
-              ⚖️ <strong>Quantitative Verdict:</strong> For jewellery buyers, the <strong>Weight-based Scheme (GRT/Lalitha)</strong> outperforms Cash Bonus chits because you accumulate gold at each month's fix while securing a 100% making charge waiver at maturity.
-            </div>
+        <div class="calc-card lg-unified-card">
+          <div class="lg-card-head">
+            <span class="card-label">11-Month Breakdown</span>
+          </div>
+          <div class="lg-kv-list">
+            <div class="lg-kv-row"><span>Direct coin SIP</span><b class="num" id="schemeSipGrams">7.26g</b></div>
+            <div class="lg-kv-row"><span>Coin SIP XIRR</span><b class="num" id="schemeSipXirr">14.2% p.a.</b></div>
+            <div class="lg-kv-divider"></div>
+            <div class="lg-kv-row"><span>Total capital paid</span><b class="num" id="schemeTotalPaid">₹ 1,10,000 (11 mo)</b></div>
+            <div class="lg-kv-row"><span>Making charge savings</span><b class="num" id="schemeVaSavings" style="color: var(--good);">₹ 15,400</b></div>
+            <div class="lg-kv-row"><span>Parity breakeven rate</span><b class="num" id="schemeBreakevenRate">₹ 14,754/g</b></div>
+            <div class="lg-kv-row"><span>Advantage vs coin SIP</span><b class="num" id="schemeAdvantageGrams" style="color: var(--gold-primary);">+0.52g (+7.1%)</b></div>
+          </div>
+          <div class="lg-note" id="schemeVerdictTip">
+            <strong>Verdict:</strong> Weight-based schemes lock in gold each month while waiving making charges at maturity.
           </div>
         </div>
       </div>
 
       <!-- PANE 2: PERSONAL GOLD VAULT / PORTFOLIO LEDGER -->
       <div class="lg-subpane" id="schemesPaneVault" data-subpane-group="schemes">
-        <div class="calc-card" id="portfolioBlock">
-          <div class="card-label-row">
-            <span class="card-label" data-i18n="portfolio.title">Gold Portfolio &amp; ROI Ledger</span>
-            <span id="portfolioHeaderSummary" style="font-size: var(--fs-3xs); color: var(--gold-primary);">0.0g tracked</span>
+        <div class="lg-pane-hero" id="portfolioBlock">
+          <div class="lg-pane-hero-top">
+            <span class="lg-pane-hero-label">Current Value</span>
+            <span class="lg-hero-chip" id="portfolioHeaderSummary">0.0g tracked</span>
           </div>
+          <div class="lg-pane-hero-val num" id="portTotalCurrent">₹ 0</div>
+          <div class="lg-pane-hero-sub">Net return: <strong id="portNetProfit" class="profit-val">₹ 0 (0.0%)</strong> · <span id="portCagrText">—</span></div>
+        </div>
 
-          <div class="port-summary-card">
-            <div class="port-summary-grid">
-              <div class="port-metric">
-                <span>Total Gold</span>
+        <div class="calc-card lg-unified-card">
+          <div class="lg-card-head">
+            <span class="card-label" data-i18n="portfolio.title">Holdings Summary</span>
+          </div>
+          <div class="lg-kv-list">
+            <div class="lg-kv-row">
+              <span>Total gold</span>
+              <div class="lg-kv-stack">
                 <strong id="portTotalGrams">0.00g</strong>
                 <small id="portTotalSov">0.00 Sovereigns</small>
               </div>
-              <div class="port-metric">
-                <span>Invested Cost</span>
+            </div>
+            <div class="lg-kv-row">
+              <span>Invested cost</span>
+              <div class="lg-kv-stack">
                 <strong id="portTotalInvested">₹ 0</strong>
                 <small id="portAvgBuyRate">₹ 0/g avg</small>
               </div>
-              <div class="port-metric">
-                <span>Current Value</span>
-                <strong id="portTotalCurrent">₹ 0</strong>
-                <small>At latest benchmark</small>
-              </div>
-              <div class="port-metric">
-                <span>Net Return</span>
-                <strong id="portNetProfit" class="profit-val">₹ 0 (0.0%)</strong>
-                <small id="portCagrText">—</small>
-              </div>
             </div>
           </div>
+        </div>
 
-          <!-- Collapsed Add Lot Drawer (keeps holdings visible immediately) -->
-          <details class="lg-drawer lg-drawer-compact" id="portAddDrawer">
-            <summary>
-              <span>+ Add Gold Purchase Lot</span>
-              <span class="lg-drawer-chevron">▸</span>
-            </summary>
-            <div class="lg-drawer-body">
-              <div class="port-form-box" style="margin:0; padding:0; border:none; background:transparent;">
-                <div class="calc-grid-form">
-                  <div class="calc-field">
-                    <label for="portDate">Purchase Date</label>
-                    <input class="calc-input" type="date" id="portDate">
-                  </div>
-                  <div class="calc-field">
-                    <label for="portWeight">Weight (g)</label>
-                    <input class="calc-input" type="number" id="portWeight" value="8" step="0.01">
-                  </div>
-                  <div class="calc-field">
-                    <label for="portRate">Buy Rate / g (₹)</label>
-                    <input class="calc-input" type="number" id="portRate" placeholder="e.g. 14145" step="10">
-                  </div>
-                  <div class="calc-field">
-                    <label for="portNote">Label / Occasion</label>
-                    <input class="calc-input" type="text" id="portNote" placeholder="e.g. Akshaya Tritiya">
-                  </div>
+        <!-- Collapsed Add Lot Drawer (keeps holdings visible immediately) -->
+        <details class="lg-drawer lg-drawer-compact" id="portAddDrawer" style="margin-bottom: 10px;">
+          <summary>
+            <span>+ Add Gold Purchase Lot</span>
+            <span class="lg-drawer-chevron">▸</span>
+          </summary>
+          <div class="lg-drawer-body">
+            <div class="lg-form-stack">
+              <div class="lg-field">
+                <label for="portDate">Purchase date</label>
+                <input class="calc-input" type="date" id="portDate">
+              </div>
+              <div class="lg-field-row">
+                <div class="lg-field">
+                  <label for="portWeight">Weight (g)</label>
+                  <input class="calc-input" type="number" id="portWeight" value="8" step="0.01" inputmode="decimal">
                 </div>
-                <div class="port-form-actions">
-                  <div class="chip-container" id="portWeightChips" style="margin-bottom: 0;">
-                    <button class="chip" data-val="1" type="button">1g</button>
-                    <button class="chip" data-val="4" type="button">4g</button>
-                    <button class="chip active" data-val="8" type="button">8g · 1 Sov</button>
-                    <button class="chip" data-val="16" type="button">16g · 2 Sov</button>
-                    <button class="chip" data-val="32" type="button">32g · 4 Sov</button>
-                  </div>
-                  <button class="btn-gold" id="portAddBtn" type="button">+ Save to Portfolio</button>
+                <div class="lg-field">
+                  <label for="portRate">Buy rate / g (₹)</label>
+                  <input class="calc-input" type="number" id="portRate" placeholder="e.g. 14145" step="10" inputmode="numeric">
                 </div>
               </div>
-            </div>
-          </details>
-
-          <!-- Collapsed Backup Drawer -->
-          <details class="lg-drawer lg-drawer-compact">
-            <summary>
-              <span>Backup &amp; Restore</span>
-              <span class="lg-drawer-chevron">▸</span>
-            </summary>
-            <div class="lg-drawer-body">
-              <div class="portfolio-backup-tools" aria-label="Portfolio backup tools" style="margin:0;">
-                <span data-i18n="portfolio.local">Holdings stay on this device. Import adds new lots; it never replaces existing ones.</span>
-                <button type="button" class="chip" id="exportPortfolio" data-i18n="portfolio.export">Export backup</button>
-                <label class="chip" for="importPortfolioFile" data-i18n="portfolio.import">Import backup</label>
-                <input id="importPortfolioFile" type="file" accept="application/json,.json" hidden>
+              <div class="lg-field">
+                <label for="portNote">Label / occasion</label>
+                <input class="calc-input" type="text" id="portNote" placeholder="e.g. Akshaya Tritiya">
               </div>
+              <div class="chip-container" id="portWeightChips" style="margin: 0;">
+                <button class="chip" data-val="1" type="button">1g</button>
+                <button class="chip" data-val="4" type="button">4g</button>
+                <button class="chip active" data-val="8" type="button">8g · 1 Sov</button>
+                <button class="chip" data-val="16" type="button">16g · 2 Sov</button>
+                <button class="chip" data-val="32" type="button">32g · 4 Sov</button>
+              </div>
+              <button class="btn-gold" id="portAddBtn" type="button" style="width:100%; min-height:46px;">+ Save to Portfolio</button>
             </div>
-          </details>
-
-          <!-- Portfolio Table (Desktop) / Card Stack (Mobile <=640px) -->
-          <div class="port-table-wrap">
-            <table class="port-table">
-              <thead>
-                <tr>
-                  <th>Date & Label</th>
-                  <th>Weight</th>
-                  <th>Buy Rate</th>
-                  <th>Current Val</th>
-                  <th>P&L</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="portBody">
-                <tr class="port-empty-row"><td colspan="6" style="text-align:center; padding:16px 0; color:var(--ink-muted);">No purchases saved yet. Tap "+ Add Gold Purchase Lot" above!</td></tr>
-              </tbody>
-            </table>
           </div>
+        </details>
+
+        <!-- Collapsed Backup Drawer -->
+        <details class="lg-drawer lg-drawer-compact" style="margin-bottom: 12px;">
+          <summary>
+            <span>Backup &amp; Restore</span>
+            <span class="lg-drawer-chevron">▸</span>
+          </summary>
+          <div class="lg-drawer-body">
+            <div class="portfolio-backup-tools" aria-label="Portfolio backup tools" style="margin:0;">
+              <span data-i18n="portfolio.local">Holdings stay on this device. Import adds new lots; it never replaces existing ones.</span>
+              <button type="button" class="chip" id="exportPortfolio" data-i18n="portfolio.export">Export backup</button>
+              <label class="chip" for="importPortfolioFile" data-i18n="portfolio.import">Import backup</label>
+              <input id="importPortfolioFile" type="file" accept="application/json,.json" hidden>
+            </div>
+          </div>
+        </details>
+
+        <!-- Portfolio Table (Desktop) / Uniform Mobile Lot Cards (<=640px) -->
+        <div class="port-table-wrap">
+          <table class="port-table">
+            <thead>
+              <tr>
+                <th>Date &amp; Label</th>
+                <th>Weight</th>
+                <th>Buy Rate</th>
+                <th>Current Val</th>
+                <th>P&amp;L</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="portBody">
+              <tr class="port-empty-row"><td colspan="6" style="text-align:center; padding:16px 0; color:var(--ink-muted);">No purchases saved yet. Tap "+ Add Gold Purchase Lot" above!</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -1165,17 +1125,17 @@
     }, true);
   </script>
 
-  <div class="lg-build-meta" aria-label="App version">Chennai 22K Next · v46</div>
+  <div class="lg-build-meta" aria-label="App version">Chennai 22K Next · v47</div>
 
   <!-- Modular Scripts -->
-  <script src="js/audio-chimes.js?v=46"></script>
-  <script src="js/ml-engine.js?v=46"></script>
-  <script src="js/quant-risk.js?v=46"></script>
-  <script src="js/scheme-optimizer.js?v=46"></script>
-  <script src="js/share-cards.js?v=46"></script>
-  <script src="js/local-tools.js?v=46"></script>
-  <script src="js/live-price-config.js?v=46"></script>
-  <script src="js/app.js?v=46"></script>
+  <script src="js/audio-chimes.js?v=47"></script>
+  <script src="js/ml-engine.js?v=47"></script>
+  <script src="js/quant-risk.js?v=47"></script>
+  <script src="js/scheme-optimizer.js?v=47"></script>
+  <script src="js/share-cards.js?v=47"></script>
+  <script src="js/local-tools.js?v=47"></script>
+  <script src="js/live-price-config.js?v=47"></script>
+  <script src="js/app.js?v=47"></script>
 
   <!-- Service Worker Registration (instant updates, no stale PWA cache) -->
   <script>

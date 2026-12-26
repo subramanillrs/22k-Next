@@ -1418,32 +1418,249 @@ html[data-theme="oled"] .lg-calc-livebar {
   letter-spacing: 0.03em;
 }
 
-/* Transform 6-column portfolio HTML table into clean mobile lot cards */
+/* ============================================================================
+   UNIFIED MOBILE-FIRST SYSTEM: BILL AUDIT, MELT, SCHEMES & VAULT (v47)
+   One hero metric, one input height (46px), one hairline row format (44px).
+   Zero nested bordered boxes inside boxes.
+   ============================================================================ */
+.lg-pane-hero {
+  background: var(--lg-surface-strong, var(--lg-surface));
+  border: 1px solid var(--lg-border);
+  border-radius: 22px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+html[data-theme="oled"] .lg-pane-hero {
+  background: rgba(14, 18, 28, 0.86);
+  border-color: rgba(240, 198, 106, 0.24);
+}
+
+.lg-pane-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.lg-pane-hero-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.lg-pane-hero-val {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-pane-hero-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(180, 134, 24, 0.14);
+  color: var(--gold-primary);
+  border: 1px solid rgba(180, 134, 24, 0.28);
+}
+
+.lg-unified-card {
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 22px;
+}
+
+.lg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lg-card-head .card-label {
+  margin: 0;
+}
+
+/* Uniform input stack — identical 46px control height, zero bloated label gaps */
+.lg-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lg-field label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-secondary);
+  margin: 0;
+  min-height: 0;
+}
+
+.lg-field .calc-input {
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.lg-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Uniform hairline key/value list — identical 44px row rhythm across all 4 panes */
+.lg-kv-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lg-kv-row:first-child {
+  padding-top: 2px;
+}
+
+.lg-kv-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.lg-kv-row > span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  min-width: 0;
+}
+
+.lg-kv-row > b,
+.lg-kv-row > strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-kv-divider {
+  height: 1px;
+  margin: 6px 0;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.lg-kv-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.lg-kv-stack b,
+.lg-kv-stack strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-kv-stack small {
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Uniform calm callout strip (replaces thick curved left-border .bargain-tip) */
+.lg-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.lg-note strong {
+  color: var(--ink-primary);
+}
+
+/* Unified Vault lot cards (replaces mismatched 6-column table cells) */
 @media (max-width: 640px) {
   .port-table-wrap {
     border: none;
     overflow-x: visible;
+    margin-top: 4px;
   }
   .port-table thead {
     display: none;
   }
   .port-table,
   .port-table tbody {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     width: 100%;
   }
   .port-table tr {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
     grid-template-areas:
       "date date del"
       "weight cur cur"
       "buy pnl pnl";
-    gap: 4px 10px;
-    align-items: center;
-    padding: 12px;
-    margin-bottom: 8px;
-    border-radius: 16px;
+    gap: 10px 12px;
+    align-items: start;
+    padding: 14px;
+    margin: 0;
+    border-radius: 18px;
     background: var(--lg-surface-tile);
     border: 1px solid var(--border-subtle);
   }
@@ -1451,7 +1668,7 @@ html[data-theme="oled"] .lg-calc-livebar {
   .port-table tr:has(td[colspan]) {
     display: block;
     text-align: center;
-    padding: 18px 12px;
+    padding: 20px 14px;
   }
   .port-table td {
     display: block;
@@ -1460,10 +1677,17 @@ html[data-theme="oled"] .lg-calc-livebar {
     min-width: 0;
   }
   .port-table td:nth-child(1) { grid-area: date; }
-  .port-table td:nth-child(2) { grid-area: weight; font-size: 12px; }
-  .port-table td:nth-child(3) { grid-area: buy; font-size: 12px; color: var(--ink-secondary); }
+  .port-table td:nth-child(1) strong { font-size: 13px; color: var(--ink-primary); display: block; line-height: 1.25; }
+  .port-table td:nth-child(1) small { font-size: 12px; color: var(--ink-muted); }
+  .port-table td:nth-child(2) { grid-area: weight; font-size: 13px; }
+  .port-table td:nth-child(2)::before { content: "Weight"; display: block; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+  .port-table td:nth-child(3) { grid-area: buy; font-size: 13px; color: var(--ink-primary); }
+  .port-table td:nth-child(3)::before { content: "Buy rate"; display: block; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
   .port-table td:nth-child(4) { grid-area: cur; text-align: right; font-size: 14px; }
-  .port-table td:nth-child(5) { grid-area: pnl; text-align: right; font-size: 12px; }
+  .port-table td:nth-child(4)::before { content: "Current value"; display: block; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+  .port-table td:nth-child(5) { grid-area: pnl; text-align: right; font-size: 13px; }
+  .port-table td:nth-child(5)::before { content: "P&L"; display: block; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+  .port-table td small { font-size: 11px; font-weight: 500; }
   .port-table td:nth-child(6) { grid-area: del; justify-self: end; align-self: start; }
   .port-table .port-del-btn {
     min-width: 32px;
