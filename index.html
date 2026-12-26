@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f2f5fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#04060a" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Chennai 22K Gold Terminal Next — Institutional MJDMA benchmark, ML multi-horizon price forecasting, real-time jewellery cost estimator & quant risk analytics.">
+<meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1f27" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Chennai 22K Gold Terminal Next — Daily MJDMA benchmark, price trends, jewellery bill calculator, scheme comparison & personal gold vault.">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,1097 +15,869 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 
-<!-- Google Fonts: Material's Roboto text scale with Fraunces retained for the quote -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Modular Style Architecture -->
-<link rel="stylesheet" href="css/design-system.css?v=47">
-<link rel="stylesheet" href="css/navigation.css?v=47">
-<link rel="stylesheet" href="css/bento-grid.css?v=47">
-<link rel="stylesheet" href="css/upgrade.css?v=47">
-<link rel="stylesheet" href="css/liquid-glass.css?v=47">
+<link rel="stylesheet" href="css/app.css?v=48">
 
-<title>Chennai 22K Gold Terminal Next | Institutional MJDMA Benchmark & ML Forecast</title>
+<title>Chennai 22K Gold Next</title>
 <script id="gold-bootstrap" type="application/json">
 {"baked_at": "2026-12-26T07:24:43.658374+05:30", "live": {"rate_22k": 11665, "rate_8g": 93320, "currency": "INR", "city": "Chennai", "purity": "22K", "date": "2026-12-26", "time": "07:24:43", "timestamp": "2026-12-26T07:24:43.558317+05:30", "changed": false, "previous_rate_22k": 11665, "change": 0, "sources": {"livechennai": {"source": "LiveChennai", "rate_22k": 11665, "rate_24k": 12725, "rate_8g": 93320, "url": "https://www.livechennai.com/gold_silverrate.asp", "fetched_at": "2026-12-26T07:24:42.420268+05:30"}, "goodreturns": {"source": "GoodReturns", "rate_22k": 11666, "url": "https://www.goodreturns.in/gold-rates/chennai.html", "fetched_at": "2026-12-26T07:24:42.162521+05:30"}, "ibja": {"date": "2026-12-26", "rate_22k": 11549, "rate_24k": 12600, "rate_22k_10g": 115493, "rate_24k_10g": 125997, "am_22k": 11549, "pm_22k": 11549, "am_24k": 12600, "pm_24k": 12600, "unit": "1g", "purity_22k": "916", "purity_24k": "999", "source": "IBJA Benchmark Mirror (GoodReturns National)", "url": "https://www.goodreturns.in/gold-rates/", "fetched_at": "2026-12-26T07:24:42.008309+05:30", "status": "degraded_mirror", "is_fallback": true}}, "source_update_times": ["2026-12-26T07:24:42.420268+05:30", "2026-12-26T07:24:42.162521+05:30", "2026-12-26T07:24:42.008309+05:30"], "source_rates": [11665, 11666, 11549], "sources_agree": true, "last_checked_at": "2026-12-26T07:24:43.558317+05:30", "source": "LiveChennai (MJDMA verified)", "last_checked": "2026-12-26T07:24:43.558317+05:30", "agreement": true, "session": "AM", "rate_24k": 12725, "weight_1g": 11665, "weight_8g": 93320, "livechennai_rate": 11665, "goodreturns_rate": 11666, "livechennai_fetched_at": "2026-12-26T07:24:42.420268+05:30", "goodreturns_fetched_at": "2026-12-26T07:24:42.162521+05:30", "livechennai_url": "https://www.livechennai.com/gold_silverrate.asp", "goodreturns_url": "https://www.goodreturns.in/gold-rates/chennai.html", "updated_at": "2026-12-26T07:24:43.558317+05:30", "verified_at": "2026-12-26T07:24:43.558317+05:30", "ibja": {"date": "2026-12-26", "rate_22k": 11549, "rate_24k": 12600, "rate_22k_10g": 115493, "rate_24k_10g": 125997, "am_22k": 11549, "pm_22k": 11549, "am_24k": 12600, "pm_24k": 12600, "unit": "1g", "purity_22k": "916", "purity_24k": "999", "source": "IBJA Benchmark Mirror (GoodReturns National)", "url": "https://www.goodreturns.in/gold-rates/", "fetched_at": "2026-12-26T07:24:42.008309+05:30", "status": "degraded_mirror", "is_fallback": true}, "ibja_rate_22k": 11549, "ibja_rate_24k": 12600, "chennai_premium_amount": 116, "chennai_premium_pct": 1.0, "consensus": {"consensus_rate": 11665, "confidence": 100, "sources_count": 3, "breakdown": {"livechennai": {"rate": 11665, "modified_z": 0.0, "is_outlier": false, "base_weight": 0.4, "reliability_weight": 0.4, "deviation": 0, "deviation_pct": 0.0, "effective_weight": 0.5}, "goodreturns": {"rate": 11666, "modified_z": 0.03, "is_outlier": false, "base_weight": 0.25, "reliability_weight": 0.25, "deviation": 1, "deviation_pct": 0.01, "effective_weight": 0.312}, "ibja": {"rate": 11665, "modified_z": 0.0, "is_outlier": false, "base_weight": 0.15, "reliability_weight": 0.15, "deviation": 0, "deviation_pct": 0.0, "effective_weight": 0.187}}, "valid": true}, "sowcarpet_wholesale_22k": 11620, "sowcarpet_discount_pct": -0.39, "retail_showroom_spread": 180, "retail_showroom_rate_22k": 11845, "retail_showroom_markup_pct": 1.54, "submarket_spreads": {"calculated_at": "2026-12-26T07:24:43.558293+05:30", "reference_mjdma_22k": 11665, "reference_mjdma_24k": 12725, "sowcarpet": {"hub_name": "Sowcarpet Wholesale Bullion", "locality": "Mint Street / NSC Bose Road", "market_type": "wholesale_bullion", "rate_22k": 11620, "rate_24k": 12676, "rate_8g": 92960, "discount_per_g": -45, "discount_pct": -0.39, "discount_range": {"min_discount": -65, "max_discount": -35, "benchmark_discount": -45}, "rate_range": {"min_rate_22k": 11600, "max_rate_22k": 11630}, "notes": "Raw bullion cast bars traded wholesale ex-GST, ex-making charges"}, "t_nagar": {"hub_name": "T. Nagar Showroom Retail", "locality": "Usman Road / Panagal Park", "market_type": "retail_showroom", "rate_22k": 11845, "rate_24k": 12922, "rate_8g": 94760, "retail_showroom_spread": 180, "markup_pct": 1.54, "markup_range": {"min_spread": 150, "max_spread": 220, "benchmark_spread": 180}, "notes": "MJDMA fix + retail showroom margin (+₹180/g average markup)"}, "regional_parity": {"coimbatore": {"city": "Coimbatore", "region": "Western Tamil Nadu", "cluster_role": "Industrial Jewelry Manufacturing & Casting Cluster", "rate_22k": 11650, "rate_8g": 93200, "basis_spread": -15, "basis_pct": -0.13, "basis_range": [-15, 15], "parity_status": "Discount"}, "madurai": {"city": "Madurai", "region": "Southern Tamil Nadu", "cluster_role": "Temple Jewelry & Southern Cultural Retail Hub", "rate_22k": 11680, "rate_8g": 93440, "basis_spread": 15, "basis_pct": 0.13, "basis_range": [-15, 15], "parity_status": "Premium"}, "trichy": {"city": "Tiruchirappalli", "region": "Central Tamil Nadu", "cluster_role": "Central Transit & Regional Distribution Corridor", "rate_22k": 11660, "rate_8g": 93280, "basis_spread": -5, "basis_pct": -0.04, "basis_range": [-15, 15], "parity_status": "Discount"}, "salem": {"city": "Salem", "region": "North-Western Tamil Nadu", "cluster_role": "Bullion Refining & Goldsmithing Cluster", "rate_22k": 11655, "rate_8g": 93240, "basis_spread": -10, "basis_pct": -0.09, "basis_range": [-15, 15], "parity_status": "Discount"}}, "value_chain_arbitrage": {"gross_spread_amount": 225, "gross_spread_pct": 1.94, "description": "Gross margin between Sowcarpet wholesale raw bar cash rate and T. Nagar showroom retail price"}}, "previous_close_22k": 11665, "previous_close_date": "2026-12-25", "change_8g": 0, "change_pct": 0.0, "intraday_change": 0, "intraday_changed": false}, "history": [{"date": "2026-12-05", "time": "21:29:17", "timestamp": "2026-12-05T21:29:17.762175+05:30", "session": "PM", "rate_22k": 12100, "rate_24k": 13200, "weight_1g": 12100, "weight_8g": 96800, "rate_8g": 96800, "previous_close_22k": 11800, "change": 300, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12100, "goodreturns_rate": 12100, "ibja_rate_22k": 11979, "chennai_premium_amount": 121, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 12055, "retail_showroom_spread": 180}, {"date": "2026-12-06", "time": "23:59:09", "timestamp": "2026-12-06T23:59:09.796251+05:30", "session": "PM", "rate_22k": 12100, "rate_24k": 13200, "weight_1g": 12100, "weight_8g": 96800, "rate_8g": 96800, "previous_close_22k": 12100, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12100, "goodreturns_rate": 12100, "ibja_rate_22k": 11979, "chennai_premium_amount": 121, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 12055, "retail_showroom_spread": 180}, {"date": "2026-12-07", "time": "04:29:52", "timestamp": "2026-12-07T04:29:52.709138+05:30", "session": "PM", "rate_22k": 12100, "rate_24k": 13200, "weight_1g": 12100, "weight_8g": 96800, "rate_8g": 96800, "previous_close_22k": 12100, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12100, "goodreturns_rate": 12100, "ibja_rate_22k": 11979, "chennai_premium_amount": 121, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 12055, "retail_showroom_spread": 180}, {"date": "2026-12-07", "time": "09:34:06", "timestamp": "2026-12-07T09:34:06.421421+05:30", "session": "AM", "rate_22k": 12100, "rate_24k": 13200, "weight_1g": 12100, "weight_8g": 96800, "rate_8g": 96800, "previous_close_22k": 12100, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12100, "goodreturns_rate": 11995, "ibja_rate_22k": 11875, "chennai_premium_amount": 225, "chennai_premium_pct": 1.89, "sowcarpet_wholesale_22k": 12055, "retail_showroom_spread": 180}, {"date": "2026-12-07", "time": "16:06:53", "timestamp": "2026-12-07T16:06:53.550758+05:30", "session": "PM", "rate_22k": 11995, "rate_24k": 13085, "weight_1g": 11995, "weight_8g": 95960, "rate_8g": 95960, "previous_close_22k": 12100, "change": -105, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11995, "goodreturns_rate": 11995, "ibja_rate_22k": 11778, "chennai_premium_amount": 217, "chennai_premium_pct": 1.84, "sowcarpet_wholesale_22k": 11950, "retail_showroom_spread": 180}, {"date": "2026-12-08", "time": "05:02:01", "timestamp": "2026-12-08T05:02:01.474653+05:30", "session": "PM", "rate_22k": 11995, "rate_24k": 13085, "weight_1g": 11995, "weight_8g": 95960, "rate_8g": 95960, "previous_close_22k": 11995, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11995, "goodreturns_rate": 11994, "ibja_rate_22k": 11874, "chennai_premium_amount": 121, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11950, "retail_showroom_spread": 180}, {"date": "2026-12-08", "time": "12:26:16", "timestamp": "2026-12-08T12:26:16.181810+05:30", "session": "AM", "rate_22k": 12010, "rate_24k": 13102, "weight_1g": 12010, "weight_8g": 96080, "rate_8g": 96080, "previous_close_22k": 11995, "change": 15, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12010, "goodreturns_rate": 12010, "ibja_rate_22k": 11821, "chennai_premium_amount": 189, "chennai_premium_pct": 1.6, "sowcarpet_wholesale_22k": 11965, "retail_showroom_spread": 180}, {"date": "2026-12-09", "time": "03:12:26", "timestamp": "2026-12-09T03:12:26.920506+05:30", "session": "PM", "rate_22k": 12010, "rate_24k": 13102, "weight_1g": 12010, "weight_8g": 96080, "rate_8g": 96080, "previous_close_22k": 12010, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12010, "goodreturns_rate": 12010, "ibja_rate_22k": 11821, "chennai_premium_amount": 189, "chennai_premium_pct": 1.6, "sowcarpet_wholesale_22k": 11965, "retail_showroom_spread": 180}, {"date": "2026-12-09", "time": "09:55:24", "timestamp": "2026-12-09T09:55:24.383215+05:30", "session": "AM", "rate_22k": 12010, "rate_24k": 13102, "weight_1g": 12010, "weight_8g": 96080, "rate_8g": 96080, "previous_close_22k": 12010, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12010, "goodreturns_rate": 12010, "ibja_rate_22k": 11890, "chennai_premium_amount": 120, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11965, "retail_showroom_spread": 180}, {"date": "2026-12-09", "time": "19:18:40", "timestamp": "2026-12-09T19:18:40.789702+05:30", "session": "PM", "rate_22k": 12010, "rate_24k": 13102, "weight_1g": 12010, "weight_8g": 96080, "rate_8g": 96080, "previous_close_22k": 12010, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12010, "goodreturns_rate": 12010, "ibja_rate_22k": 11789, "chennai_premium_amount": 221, "chennai_premium_pct": 1.87, "sowcarpet_wholesale_22k": 11965, "retail_showroom_spread": 180}, {"date": "2026-12-10", "time": "03:23:54", "timestamp": "2026-12-10T03:23:54.637212+05:30", "session": "PM", "rate_22k": 12010, "rate_24k": 13102, "weight_1g": 12010, "weight_8g": 96080, "rate_8g": 96080, "previous_close_22k": 12010, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12010, "goodreturns_rate": 12010, "ibja_rate_22k": 11732, "chennai_premium_amount": 278, "chennai_premium_pct": 2.37, "sowcarpet_wholesale_22k": 11965, "retail_showroom_spread": 180}, {"date": "2026-12-10", "time": "06:03:04", "timestamp": "2026-12-10T06:03:04.677066+05:30", "session": "AM", "rate_22k": 12010, "rate_24k": 13102, "weight_1g": 12010, "weight_8g": 96080, "rate_8g": 96080, "previous_close_22k": 12010, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12010, "goodreturns_rate": 12009, "ibja_rate_22k": 11889, "chennai_premium_amount": 121, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11965, "retail_showroom_spread": 180}, {"date": "2026-12-10", "time": "15:34:11", "timestamp": "2026-12-10T15:34:11.389921+05:30", "session": "PM", "rate_22k": 12025, "rate_24k": 13118, "weight_1g": 12025, "weight_8g": 96200, "rate_8g": 96200, "previous_close_22k": 12010, "change": 15, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12025, "goodreturns_rate": 12025, "ibja_rate_22k": 11837, "chennai_premium_amount": 188, "chennai_premium_pct": 1.59, "sowcarpet_wholesale_22k": 11980, "retail_showroom_spread": 180}, {"date": "2026-12-11", "time": "08:30:16", "timestamp": "2026-12-11T08:30:16.439827+05:30", "session": "AM", "rate_22k": 12025, "rate_24k": 13118, "weight_1g": 12025, "weight_8g": 96200, "rate_8g": 96200, "previous_close_22k": 12025, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 12025, "goodreturns_rate": 12026, "ibja_rate_22k": 11906, "chennai_premium_amount": 119, "chennai_premium_pct": 1.0, "sowcarpet_wholesale_22k": 11980, "retail_showroom_spread": 180}, {"date": "2026-12-11", "time": "13:46:42", "timestamp": "2026-12-11T13:46:42.697361+05:30", "session": "AM", "rate_22k": 11660, "rate_24k": 12720, "weight_1g": 11660, "weight_8g": 93280, "rate_8g": 93280, "previous_close_22k": 12025, "change": -365, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11660, "goodreturns_rate": 11660, "ibja_rate_22k": 11463, "chennai_premium_amount": 197, "chennai_premium_pct": 1.72, "sowcarpet_wholesale_22k": 11615, "retail_showroom_spread": 180}, {"date": "2026-12-11", "time": "22:44:24", "timestamp": "2026-12-11T22:44:24.637572+05:30", "session": "PM", "rate_22k": 11780, "rate_24k": 12851, "weight_1g": 11780, "weight_8g": 94240, "rate_8g": 94240, "previous_close_22k": 12025, "change": -245, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11780, "goodreturns_rate": 11780, "ibja_rate_22k": 11655, "chennai_premium_amount": 125, "chennai_premium_pct": 1.07, "sowcarpet_wholesale_22k": 11735, "retail_showroom_spread": 180}, {"date": "2026-12-12", "time": "07:29:05", "timestamp": "2026-12-12T07:29:05.671247+05:30", "session": "AM", "rate_22k": 11780, "rate_24k": 12851, "weight_1g": 11780, "weight_8g": 94240, "rate_8g": 94240, "previous_close_22k": 11780, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11780, "goodreturns_rate": 11779, "ibja_rate_22k": 11661, "chennai_premium_amount": 119, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11735, "retail_showroom_spread": 180}, {"date": "2026-12-12", "time": "21:38:51", "timestamp": "2026-12-12T21:38:51.140828+05:30", "session": "PM", "rate_22k": 11865, "rate_24k": 12944, "weight_1g": 11865, "weight_8g": 94920, "rate_8g": 94920, "previous_close_22k": 11780, "change": 85, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11865, "goodreturns_rate": 11860, "ibja_rate_22k": 11741, "chennai_premium_amount": 124, "chennai_premium_pct": 1.06, "sowcarpet_wholesale_22k": 11820, "retail_showroom_spread": 180}, {"date": "2026-12-13", "time": "04:19:52", "timestamp": "2026-12-13T04:19:52.241648+05:30", "session": "PM", "rate_22k": 11865, "rate_24k": 12944, "weight_1g": 11865, "weight_8g": 94920, "rate_8g": 94920, "previous_close_22k": 11865, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11865, "goodreturns_rate": 11860, "ibja_rate_22k": 11741, "chennai_premium_amount": 124, "chennai_premium_pct": 1.06, "sowcarpet_wholesale_22k": 11820, "retail_showroom_spread": 180}, {"date": "2026-12-13", "time": "07:16:04", "timestamp": "2026-12-13T07:16:04.075300+05:30", "session": "AM", "rate_22k": 11865, "rate_24k": 12944, "weight_1g": 11865, "weight_8g": 94920, "rate_8g": 94920, "previous_close_22k": 11865, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11865, "goodreturns_rate": 11860, "ibja_rate_22k": 11741, "chennai_premium_amount": 124, "chennai_premium_pct": 1.06, "sowcarpet_wholesale_22k": 11820, "retail_showroom_spread": 180}, {"date": "2026-12-13", "time": "15:21:03", "timestamp": "2026-12-13T15:21:03.312692+05:30", "session": "PM", "rate_22k": 11865, "rate_24k": 12944, "weight_1g": 11865, "weight_8g": 94920, "rate_8g": 94920, "previous_close_22k": 11865, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11865, "goodreturns_rate": 11860, "ibja_rate_22k": 11741, "chennai_premium_amount": 124, "chennai_premium_pct": 1.06, "sowcarpet_wholesale_22k": 11820, "retail_showroom_spread": 180}, {"date": "2026-12-14", "time": "07:02:16", "timestamp": "2026-12-14T07:02:16.416182+05:30", "session": "AM", "rate_22k": 11865, "rate_24k": 12944, "weight_1g": 11865, "weight_8g": 94920, "rate_8g": 94920, "previous_close_22k": 11865, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11865, "goodreturns_rate": 11859, "ibja_rate_22k": 11740, "chennai_premium_amount": 125, "chennai_premium_pct": 1.06, "sowcarpet_wholesale_22k": 11820, "retail_showroom_spread": 180}, {"date": "2026-12-14", "time": "21:57:14", "timestamp": "2026-12-14T21:57:14.970272+05:30", "session": "PM", "rate_22k": 11775, "rate_24k": 12845, "weight_1g": 11775, "weight_8g": 94200, "rate_8g": 94200, "previous_close_22k": 11865, "change": -90, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11775, "goodreturns_rate": 11775, "ibja_rate_22k": 11521, "chennai_premium_amount": 254, "chennai_premium_pct": 2.2, "sowcarpet_wholesale_22k": 11730, "retail_showroom_spread": 180}, {"date": "2026-12-15", "time": "08:28:35", "timestamp": "2026-12-15T08:28:35.552171+05:30", "session": "AM", "rate_22k": 11775, "rate_24k": 12845, "weight_1g": 11775, "weight_8g": 94200, "rate_8g": 94200, "previous_close_22k": 11775, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11775, "goodreturns_rate": 11774, "ibja_rate_22k": 11656, "chennai_premium_amount": 119, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11730, "retail_showroom_spread": 180}, {"date": "2026-12-15", "time": "12:47:11", "timestamp": "2026-12-15T12:47:11.583240+05:30", "session": "AM", "rate_22k": 11725, "rate_24k": 12791, "weight_1g": 11725, "weight_8g": 93800, "rate_8g": 93800, "previous_close_22k": 11775, "change": -50, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11725, "goodreturns_rate": 11725, "ibja_rate_22k": 11538, "chennai_premium_amount": 187, "chennai_premium_pct": 1.62, "sowcarpet_wholesale_22k": 11680, "retail_showroom_spread": 180}, {"date": "2026-12-16", "time": "02:25:37", "timestamp": "2026-12-16T02:25:37.178997+05:30", "session": "PM", "rate_22k": 11725, "rate_24k": 12791, "weight_1g": 11725, "weight_8g": 93800, "rate_8g": 93800, "previous_close_22k": 11725, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11725, "goodreturns_rate": 11725, "ibja_rate_22k": 11538, "chennai_premium_amount": 187, "chennai_premium_pct": 1.62, "sowcarpet_wholesale_22k": 11680, "retail_showroom_spread": 180}, {"date": "2026-12-16", "time": "10:08:15", "timestamp": "2026-12-16T10:08:15.417039+05:30", "session": "AM", "rate_22k": 11710, "rate_24k": 12775, "weight_1g": 11710, "weight_8g": 93680, "rate_8g": 93680, "previous_close_22k": 11725, "change": -15, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11710, "goodreturns_rate": 11710, "ibja_rate_22k": 11593, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11665, "retail_showroom_spread": 180}, {"date": "2026-12-16", "time": "23:10:04", "timestamp": "2026-12-16T23:10:04.097174+05:30", "session": "PM", "rate_22k": 11710, "rate_24k": 12775, "weight_1g": 11710, "weight_8g": 93680, "rate_8g": 93680, "previous_close_22k": 11725, "change": -15, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11710, "goodreturns_rate": 11710, "ibja_rate_22k": 11440, "chennai_premium_amount": 270, "chennai_premium_pct": 2.36, "sowcarpet_wholesale_22k": 11665, "retail_showroom_spread": 180}, {"date": "2026-12-17", "time": "05:08:00", "timestamp": "2026-12-17T05:08:00.828105+05:30", "session": "PM", "rate_22k": 11710, "rate_24k": 12775, "weight_1g": 11710, "weight_8g": 93680, "rate_8g": 93680, "previous_close_22k": 11710, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11710, "goodreturns_rate": 11709, "ibja_rate_22k": 11592, "chennai_premium_amount": 118, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11665, "retail_showroom_spread": 180}, {"date": "2026-12-17", "time": "09:21:47", "timestamp": "2026-12-17T09:21:47.321613+05:30", "session": "AM", "rate_22k": 11710, "rate_24k": 12775, "weight_1g": 11710, "weight_8g": 93680, "rate_8g": 93680, "previous_close_22k": 11710, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11710, "goodreturns_rate": 11709, "ibja_rate_22k": 11592, "chennai_premium_amount": 118, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11665, "retail_showroom_spread": 180}, {"date": "2026-12-17", "time": "13:20:55", "timestamp": "2026-12-17T13:20:55.661905+05:30", "session": "AM", "rate_22k": 11700, "rate_24k": 12764, "weight_1g": 11700, "weight_8g": 93600, "rate_8g": 93600, "previous_close_22k": 11710, "change": -10, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11700, "goodreturns_rate": 11700, "ibja_rate_22k": 11495, "chennai_premium_amount": 205, "chennai_premium_pct": 1.78, "sowcarpet_wholesale_22k": 11655, "retail_showroom_spread": 180}, {"date": "2026-12-17", "time": "19:23:06", "timestamp": "2026-12-17T19:23:06.743692+05:30", "session": "PM", "rate_22k": 11700, "rate_24k": 12764, "weight_1g": 11700, "weight_8g": 93600, "rate_8g": 93600, "previous_close_22k": 11710, "change": -10, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11700, "goodreturns_rate": 11700, "ibja_rate_22k": 11500, "chennai_premium_amount": 200, "chennai_premium_pct": 1.74, "sowcarpet_wholesale_22k": 11655, "retail_showroom_spread": 180}, {"date": "2026-12-18", "time": "05:29:42", "timestamp": "2026-12-18T05:29:42.559109+05:30", "session": "PM", "rate_22k": 11700, "rate_24k": 12764, "weight_1g": 11700, "weight_8g": 93600, "rate_8g": 93600, "previous_close_22k": 11700, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11700, "goodreturns_rate": 11699, "ibja_rate_22k": 11582, "chennai_premium_amount": 118, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11655, "retail_showroom_spread": 180}, {"date": "2026-12-18", "time": "12:55:20", "timestamp": "2026-12-18T12:55:20.413449+05:30", "session": "AM", "rate_22k": 11675, "rate_24k": 12736, "weight_1g": 11675, "weight_8g": 93400, "rate_8g": 93400, "previous_close_22k": 11700, "change": -25, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11675, "goodreturns_rate": 11675, "ibja_rate_22k": 11506, "chennai_premium_amount": 169, "chennai_premium_pct": 1.47, "sowcarpet_wholesale_22k": 11630, "retail_showroom_spread": 180}, {"date": "2026-12-18", "time": "18:59:50", "timestamp": "2026-12-18T18:59:50.732761+05:30", "session": "PM", "rate_22k": 11675, "rate_24k": 12736, "weight_1g": 11675, "weight_8g": 93400, "rate_8g": 93400, "previous_close_22k": 11700, "change": -25, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11675, "goodreturns_rate": 11675, "ibja_rate_22k": 11448, "chennai_premium_amount": 227, "chennai_premium_pct": 1.98, "sowcarpet_wholesale_22k": 11630, "retail_showroom_spread": 180}, {"date": "2026-12-19", "time": "05:29:22", "timestamp": "2026-12-19T05:29:22.504160+05:30", "session": "PM", "rate_22k": 11675, "rate_24k": 12736, "weight_1g": 11675, "weight_8g": 93400, "rate_8g": 93400, "previous_close_22k": 11675, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11675, "goodreturns_rate": 11674, "ibja_rate_22k": 11557, "chennai_premium_amount": 118, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11630, "retail_showroom_spread": 180}, {"date": "2026-12-19", "time": "12:36:24", "timestamp": "2026-12-19T12:36:24.000978+05:30", "session": "AM", "rate_22k": 11685, "rate_24k": 12747, "weight_1g": 11685, "weight_8g": 93480, "rate_8g": 93480, "previous_close_22k": 11675, "change": 10, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11685, "goodreturns_rate": 11685, "ibja_rate_22k": 11568, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11640, "retail_showroom_spread": 180}, {"date": "2026-12-19", "time": "20:50:23", "timestamp": "2026-12-19T20:50:23.400760+05:30", "session": "PM", "rate_22k": 11685, "rate_24k": 12747, "weight_1g": 11685, "weight_8g": 93480, "rate_8g": 93480, "previous_close_22k": 11675, "change": 10, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11685, "goodreturns_rate": 11685, "ibja_rate_22k": 11568, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11640, "retail_showroom_spread": 180}, {"date": "2026-12-20", "time": "04:20:05", "timestamp": "2026-12-20T04:20:05.669219+05:30", "session": "PM", "rate_22k": 11685, "rate_24k": 12747, "weight_1g": 11685, "weight_8g": 93480, "rate_8g": 93480, "previous_close_22k": 11685, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11685, "goodreturns_rate": 11685, "ibja_rate_22k": 11568, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11640, "retail_showroom_spread": 180}, {"date": "2026-12-20", "time": "12:43:51", "timestamp": "2026-12-20T12:43:51.850349+05:30", "session": "AM", "rate_22k": 11685, "rate_24k": 12747, "weight_1g": 11685, "weight_8g": 93480, "rate_8g": 93480, "previous_close_22k": 11685, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11685, "goodreturns_rate": 11685, "ibja_rate_22k": 11568, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11640, "retail_showroom_spread": 180}, {"date": "2026-12-20", "time": "21:01:11", "timestamp": "2026-12-20T21:01:11.384345+05:30", "session": "PM", "rate_22k": 11685, "rate_24k": 12747, "weight_1g": 11685, "weight_8g": 93480, "rate_8g": 93480, "previous_close_22k": 11685, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11685, "goodreturns_rate": 11685, "ibja_rate_22k": 11568, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11640, "retail_showroom_spread": 180}, {"date": "2026-12-21", "time": "05:31:22", "timestamp": "2026-12-21T05:31:22.104297+05:30", "session": "PM", "rate_22k": 11685, "rate_24k": 12747, "weight_1g": 11685, "weight_8g": 93480, "rate_8g": 93480, "previous_close_22k": 11685, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11685, "goodreturns_rate": 11684, "ibja_rate_22k": 11567, "chennai_premium_amount": 118, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11640, "retail_showroom_spread": 180}, {"date": "2026-12-21", "time": "13:28:58", "timestamp": "2026-12-21T13:28:58.938049+05:30", "session": "AM", "rate_22k": 11645, "rate_24k": 12704, "weight_1g": 11645, "weight_8g": 93160, "rate_8g": 93160, "previous_close_22k": 11685, "change": -40, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11645, "goodreturns_rate": 11645, "ibja_rate_22k": 11458, "chennai_premium_amount": 187, "chennai_premium_pct": 1.63, "sowcarpet_wholesale_22k": 11600, "retail_showroom_spread": 180}, {"date": "2026-12-21", "time": "21:56:30", "timestamp": "2026-12-21T21:56:30.786504+05:30", "session": "PM", "rate_22k": 11645, "rate_24k": 12704, "weight_1g": 11645, "weight_8g": 93160, "rate_8g": 93160, "previous_close_22k": 11685, "change": -40, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11645, "goodreturns_rate": 11645, "ibja_rate_22k": 11440, "chennai_premium_amount": 205, "chennai_premium_pct": 1.79, "sowcarpet_wholesale_22k": 11600, "retail_showroom_spread": 180}, {"date": "2026-12-22", "time": "04:51:23", "timestamp": "2026-12-22T04:51:23.772085+05:30", "session": "PM", "rate_22k": 11645, "rate_24k": 12704, "weight_1g": 11645, "weight_8g": 93160, "rate_8g": 93160, "previous_close_22k": 11645, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11645, "goodreturns_rate": 11645, "ibja_rate_22k": 11529, "chennai_premium_amount": 116, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11600, "retail_showroom_spread": 180}, {"date": "2026-12-22", "time": "13:35:10", "timestamp": "2026-12-22T13:35:10.768980+05:30", "session": "AM", "rate_22k": 11540, "rate_24k": 12589, "weight_1g": 11540, "weight_8g": 92320, "rate_8g": 92320, "previous_close_22k": 11645, "change": -105, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11540, "goodreturns_rate": 11540, "ibja_rate_22k": 11316, "chennai_premium_amount": 224, "chennai_premium_pct": 1.98, "sowcarpet_wholesale_22k": 11495, "retail_showroom_spread": 180}, {"date": "2026-12-22", "time": "22:51:57", "timestamp": "2026-12-22T22:51:57.898862+05:30", "session": "PM", "rate_22k": 11540, "rate_24k": 12589, "weight_1g": 11540, "weight_8g": 92320, "rate_8g": 92320, "previous_close_22k": 11645, "change": -105, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11540, "goodreturns_rate": 11540, "ibja_rate_22k": 11326, "chennai_premium_amount": 214, "chennai_premium_pct": 1.89, "sowcarpet_wholesale_22k": 11495, "retail_showroom_spread": 180}, {"date": "2026-12-23", "time": "03:13:33", "timestamp": "2026-12-23T03:13:33.607144+05:30", "session": "PM", "rate_22k": 11540, "rate_24k": 12589, "weight_1g": 11540, "weight_8g": 92320, "rate_8g": 92320, "previous_close_22k": 11540, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11540, "goodreturns_rate": 11540, "ibja_rate_22k": 11316, "chennai_premium_amount": 224, "chennai_premium_pct": 1.98, "sowcarpet_wholesale_22k": 11495, "retail_showroom_spread": 180}, {"date": "2026-12-23", "time": "07:21:28", "timestamp": "2026-12-23T07:21:28.518114+05:30", "session": "AM", "rate_22k": 11540, "rate_24k": 12589, "weight_1g": 11540, "weight_8g": 92320, "rate_8g": 92320, "previous_close_22k": 11540, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11540, "goodreturns_rate": 11539, "ibja_rate_22k": 11424, "chennai_premium_amount": 116, "chennai_premium_pct": 1.02, "sowcarpet_wholesale_22k": 11495, "retail_showroom_spread": 180}, {"date": "2026-12-23", "time": "13:27:30", "timestamp": "2026-12-23T13:27:30.501831+05:30", "session": "AM", "rate_22k": 11560, "rate_24k": 12611, "weight_1g": 11560, "weight_8g": 92480, "rate_8g": 92480, "previous_close_22k": 11540, "change": 20, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11560, "goodreturns_rate": 11560, "ibja_rate_22k": 11330, "chennai_premium_amount": 230, "chennai_premium_pct": 2.03, "sowcarpet_wholesale_22k": 11515, "retail_showroom_spread": 180}, {"date": "2026-12-23", "time": "20:00:19", "timestamp": "2026-12-23T20:00:19.076374+05:30", "session": "PM", "rate_22k": 11560, "rate_24k": 12611, "weight_1g": 11560, "weight_8g": 92480, "rate_8g": 92480, "previous_close_22k": 11540, "change": 20, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11560, "goodreturns_rate": 11560, "ibja_rate_22k": 11365, "chennai_premium_amount": 195, "chennai_premium_pct": 1.72, "sowcarpet_wholesale_22k": 11515, "retail_showroom_spread": 180}, {"date": "2026-12-24", "time": "03:12:11", "timestamp": "2026-12-24T03:12:11.186486+05:30", "session": "PM", "rate_22k": 11560, "rate_24k": 12611, "weight_1g": 11560, "weight_8g": 92480, "rate_8g": 92480, "previous_close_22k": 11560, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11560, "goodreturns_rate": 11560, "ibja_rate_22k": 11330, "chennai_premium_amount": 230, "chennai_premium_pct": 2.03, "sowcarpet_wholesale_22k": 11515, "retail_showroom_spread": 180}, {"date": "2026-12-24", "time": "13:27:36", "timestamp": "2026-12-24T13:27:36.628248+05:30", "session": "AM", "rate_22k": 11640, "rate_24k": 12698, "weight_1g": 11640, "weight_8g": 93120, "rate_8g": 93120, "previous_close_22k": 11560, "change": 80, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11640, "goodreturns_rate": 11640, "ibja_rate_22k": 11516, "chennai_premium_amount": 124, "chennai_premium_pct": 1.08, "sowcarpet_wholesale_22k": 11595, "retail_showroom_spread": 180}, {"date": "2026-12-24", "time": "20:00:22", "timestamp": "2026-12-24T20:00:22.102082+05:30", "session": "PM", "rate_22k": 11640, "rate_24k": 12698, "weight_1g": 11640, "weight_8g": 93120, "rate_8g": 93120, "previous_close_22k": 11560, "change": 80, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11640, "goodreturns_rate": 11640, "ibja_rate_22k": 11491, "chennai_premium_amount": 149, "chennai_premium_pct": 1.3, "sowcarpet_wholesale_22k": 11595, "retail_showroom_spread": 180}, {"date": "2026-12-25", "time": "03:13:57", "timestamp": "2026-12-25T03:13:57.024420+05:30", "session": "PM", "rate_22k": 11640, "rate_24k": 12698, "weight_1g": 11640, "weight_8g": 93120, "rate_8g": 93120, "previous_close_22k": 11640, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11640, "goodreturns_rate": 11640, "ibja_rate_22k": 11516, "chennai_premium_amount": 124, "chennai_premium_pct": 1.08, "sowcarpet_wholesale_22k": 11595, "retail_showroom_spread": 180}, {"date": "2026-12-25", "time": "07:28:12", "timestamp": "2026-12-25T07:28:12.858135+05:30", "session": "AM", "rate_22k": 11640, "rate_24k": 12698, "weight_1g": 11640, "weight_8g": 93120, "rate_8g": 93120, "previous_close_22k": 11640, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11640, "goodreturns_rate": 11641, "ibja_rate_22k": 11525, "chennai_premium_amount": 115, "chennai_premium_pct": 1.0, "sowcarpet_wholesale_22k": 11595, "retail_showroom_spread": 180}, {"date": "2026-12-25", "time": "13:44:35", "timestamp": "2026-12-25T13:44:35.578217+05:30", "session": "AM", "rate_22k": 11665, "rate_24k": 12725, "weight_1g": 11665, "weight_8g": 93320, "rate_8g": 93320, "previous_close_22k": 11640, "change": 25, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11665, "goodreturns_rate": 11665, "ibja_rate_22k": 11548, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11620, "retail_showroom_spread": 180}, {"date": "2026-12-25", "time": "22:30:28", "timestamp": "2026-12-25T22:30:28.947157+05:30", "session": "PM", "rate_22k": 11665, "rate_24k": 12725, "weight_1g": 11665, "weight_8g": 93320, "rate_8g": 93320, "previous_close_22k": 11640, "change": 25, "changed": true, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11665, "goodreturns_rate": 11665, "ibja_rate_22k": 11548, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11620, "retail_showroom_spread": 180}, {"date": "2026-12-26", "time": "03:14:32", "timestamp": "2026-12-26T03:14:32.462299+05:30", "session": "PM", "rate_22k": 11665, "rate_24k": 12725, "weight_1g": 11665, "weight_8g": 93320, "rate_8g": 93320, "previous_close_22k": 11665, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11665, "goodreturns_rate": 11665, "ibja_rate_22k": 11548, "chennai_premium_amount": 117, "chennai_premium_pct": 1.01, "sowcarpet_wholesale_22k": 11620, "retail_showroom_spread": 180}, {"date": "2026-12-26", "time": "07:24:43", "timestamp": "2026-12-26T07:24:43.565412+05:30", "session": "AM", "rate_22k": 11665, "rate_24k": 12725, "weight_1g": 11665, "weight_8g": 93320, "rate_8g": 93320, "previous_close_22k": 11665, "change": 0, "changed": false, "source": "LiveChennai (MJDMA verified)", "source_url": "https://www.livechennai.com/gold_silverrate.asp", "type": "intraday", "agreement": true, "livechennai_rate": 11665, "goodreturns_rate": 11666, "ibja_rate_22k": 11549, "chennai_premium_amount": 116, "chennai_premium_pct": 1.0, "sowcarpet_wholesale_22k": 11620, "retail_showroom_spread": 180}], "quant": {"calculated_at": "2026-12-26T07:24:43.633194+05:30", "rate_22k": 11665, "rate_8g": 93320, "volatility_30d_annualized": 0.1488, "volatility_30d_pct": 14.88, "volatility_daily_pct": 0.937, "var_95_1d_amount": 179.87, "var_95_1d_pct": 1.54, "var_95_1d_8g_amount": 1438.93, "var_95_1d_lower_bound": 11485, "var_95_1d_upper_bound": 11845, "max_drawdown_30d_pct": 4.63, "chennai_premium_amount": 116, "chennai_premium_pct": 1.0, "sowcarpet_wholesale_22k": 11620, "sowcarpet_discount_pct": -0.39, "retail_showroom_spread": 180, "retail_showroom_rate_22k": 11845, "retail_showroom_markup_pct": 1.54, "submarket_spreads": {"calculated_at": "2026-12-26T07:24:43.633749+05:30", "reference_mjdma_22k": 11665, "reference_mjdma_24k": 12725, "sowcarpet": {"hub_name": "Sowcarpet Wholesale Bullion", "locality": "Mint Street / NSC Bose Road", "market_type": "wholesale_bullion", "rate_22k": 11620, "rate_24k": 12676, "rate_8g": 92960, "discount_per_g": -45, "discount_pct": -0.39, "discount_range": {"min_discount": -65, "max_discount": -35, "benchmark_discount": -45}, "rate_range": {"min_rate_22k": 11600, "max_rate_22k": 11630}, "notes": "Raw bullion cast bars traded wholesale ex-GST, ex-making charges"}, "t_nagar": {"hub_name": "T. Nagar Showroom Retail", "locality": "Usman Road / Panagal Park", "market_type": "retail_showroom", "rate_22k": 11845, "rate_24k": 12922, "rate_8g": 94760, "retail_showroom_spread": 180, "markup_pct": 1.54, "markup_range": {"min_spread": 150, "max_spread": 220, "benchmark_spread": 180}, "notes": "MJDMA fix + retail showroom margin (+₹180/g average markup)"}, "regional_parity": {"coimbatore": {"city": "Coimbatore", "region": "Western Tamil Nadu", "cluster_role": "Industrial Jewelry Manufacturing & Casting Cluster", "rate_22k": 11650, "rate_8g": 93200, "basis_spread": -15, "basis_pct": -0.13, "basis_range": [-15, 15], "parity_status": "Discount"}, "madurai": {"city": "Madurai", "region": "Southern Tamil Nadu", "cluster_role": "Temple Jewelry & Southern Cultural Retail Hub", "rate_22k": 11680, "rate_8g": 93440, "basis_spread": 15, "basis_pct": 0.13, "basis_range": [-15, 15], "parity_status": "Premium"}, "trichy": {"city": "Tiruchirappalli", "region": "Central Tamil Nadu", "cluster_role": "Central Transit & Regional Distribution Corridor", "rate_22k": 11660, "rate_8g": 93280, "basis_spread": -5, "basis_pct": -0.04, "basis_range": [-15, 15], "parity_status": "Discount"}, "salem": {"city": "Salem", "region": "North-Western Tamil Nadu", "cluster_role": "Bullion Refining & Goldsmithing Cluster", "rate_22k": 11655, "rate_8g": 93240, "basis_spread": -10, "basis_pct": -0.09, "basis_range": [-15, 15], "parity_status": "Discount"}}, "value_chain_arbitrage": {"gross_spread_amount": 225, "gross_spread_pct": 1.94, "description": "Gross margin between Sowcarpet wholesale raw bar cash rate and T. Nagar showroom retail price"}}, "ibja_benchmark_rate": 11549, "macro_parity": {"implied_comex_usd_oz": 3925.3, "usd_inr_benchmark": 87.8, "customs_duty_pct": 11.5, "gst_pct": 3.0, "import_parity_22k": 11665, "physical_premium_amount": 0, "physical_premium_pct": 0.0, "parity_status": "Parity Aligned"}, "volatility_cone": {"horizon_7d": {"lower": 11199, "upper": 12151}, "horizon_30d": {"lower": 10720, "upper": 12693}, "prob_test_upper_pct": 0.0, "prob_test_lower_pct": 5.0}, "trade_standards": {"plain_gold": {"min_va_pct": 8.0, "avg_va_pct": 10.5, "max_va_pct": 14.0}, "antique_kundan": {"min_va_pct": 14.0, "avg_va_pct": 17.5, "max_va_pct": 22.0}, "temple_design": {"min_va_pct": 16.0, "avg_va_pct": 19.0, "max_va_pct": 25.0}, "coins_bars": {"min_va_pct": 1.0, "avg_va_pct": 2.0, "max_va_pct": 3.5}}, "sample_points": 30}, "ibja": {"date": "2026-12-26", "rate_22k": 11549, "rate_24k": 12600, "rate_22k_10g": 115493, "rate_24k_10g": 125997, "am_22k": 11549, "pm_22k": 11549, "am_24k": 12600, "pm_24k": 12600, "unit": "1g", "purity_22k": "916", "purity_24k": "999", "source": "IBJA Benchmark Mirror (GoodReturns National)", "url": "https://www.goodreturns.in/gold-rates/", "fetched_at": "2026-12-26T07:24:42.008309+05:30", "status": "degraded_mirror", "is_fallback": true}, "signals": {"calculated_at": "2026-12-26T07:24:43.655766+05:30", "price_points_used": 30, "rsi": {"rsi_14": 28.72, "rsi_zone": "oversold", "rsi_signal": "BUY"}, "ema_crossover": {"ema_9": 11659.21, "ema_21": 11716.55, "momentum": -57.34, "momentum_pct": -0.4894, "signal": "bearish"}, "forecast": {"forecast_1d": 11593, "forecast_3d": 11567, "forecast_7d": 11515, "trend_direction": "down", "confidence": 0.82}, "support_resistance": {"support": 11540, "resistance": 11865, "pivot": 11690, "near_support": false, "near_resistance": false}, "sentiment": {"sentiment_score": 47, "sentiment_label": "Neutral", "action_hint": "High consolidation; maintain disciplined stop levels.", "components": {"rsi_score": 28.72, "momentum_score": 42.66, "var_risk_score": 68.0, "spread_score": 80.0}}}}
 </script>
 </head>
-
 <body>
+  <div class="mood-orb" aria-hidden="true"></div>
 
-  <!-- Top Masthead -->
-  <header class="masthead">
+  <!-- Minimal Atmospheric Header (brand dot + Chennai 22K left, frosted Bell + More right) -->
+  <header class="masthead" id="masthead">
     <div class="masthead-inner">
-      <div class="brand-group">
-        <div class="brand-badge" id="brandBadge" title="Tap for physical 22K gold coin harmonic acoustic chime">Au</div>
-        <div class="brand-info">
-          <span class="brand-title">Gold 22K</span>
-          <span class="brand-sub">Chennai · 916</span>
-        </div>
-      </div>
+      <button type="button" class="brand-group" id="brandBadge" title="Tap for 22K gold coin chime">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Chennai 22K</span>
+        <span class="brand-tag">916</span>
+        <span id="mastheadStatusText" class="sr-only" aria-live="polite" aria-atomic="true">Connecting</span>
+      </button>
 
       <div class="masthead-actions">
-        <div class="status-indicator">
-          <span class="pulse-dot"></span>
-          <span id="mastheadStatusText" aria-live="polite" aria-atomic="true">Connecting</span>
-        </div>
-
         <button class="icon-btn" id="openAlarmBtn" type="button" aria-label="Target Price Alarm">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
-
-        <button class="icon-btn" id="refreshPriceBtn" type="button" aria-label="Refresh price now" title="Refresh price now">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.55-2.6L20 12M4 12l2.85 5.6A7 7 0 0 0 18.4 15"/></svg>
-        </button>
-
-        <button class="icon-btn lang-toggle" id="languageToggle" type="button" aria-label="Change interface language" title="Change interface language">தமிழ்</button>
-
-        <button class="icon-btn theme-toggle" id="themeToggleBtn" type="button" aria-label="Toggle Day and Night mode">
-          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="More options" aria-controls="settingsSheet" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Views Viewport -->
   <main class="views-viewport">
 
     <!-- ====================================================================
-         TAB 1: 🏛️ MARKET TERMINAL
+         TAB 1: HOME (MARKET)
          ==================================================================== -->
     <section class="view-page active" id="view-market">
-      
-      <!-- Hero Price Card -->
-      <div class="hero-card" id="heroCard" role="region" aria-label="Chennai 22K Gold benchmark quote">
-        <div class="hero-eyebrow">
-          <span id="heroWeightLabel">One sovereign, eight grams</span>
-          <div class="hero-eyebrow-controls">
-            <div class="hero-weight-switch" role="group" aria-label="Hero quote weight">
-              <button type="button" class="hero-weight-btn" data-hero-weight="1" aria-pressed="false">1g</button>
-              <button type="button" class="hero-weight-btn active" data-hero-weight="8" aria-pressed="true">8g</button>
-              <button type="button" class="hero-weight-btn" data-hero-weight="10" aria-pressed="false">10g</button>
-            </div>
-            <button class="icon-btn" id="shareSnapshotBtn" type="button" aria-label="Share Market Snapshot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </button>
+      <div class="hero-band" id="heroCard" role="region" aria-label="Chennai 22K Gold benchmark quote">
+        <div class="hero-eyebrow" id="heroWeightLabel">1 Sovereign · 8g Hallmark</div>
+        <div class="hero-price" id="hero8Price">—</div>
+
+        <div class="hero-pill-row">
+          <div class="delta-pill same" id="heroDeltaPill">
+            <span id="heroChangeBadge">Waiting</span>
+            <span class="delta-sep" aria-hidden="true">·</span>
+            <span class="delta-date" id="marketDateVal"><time id="marketDate">Loading…</time></span>
+            <span class="sr-only" id="marketQuoteTime"></span>
           </div>
         </div>
 
-        <div class="hero-price-wrap">
-          <div class="hero-price" id="hero8Price">—</div>
-          <div class="change-badge same" id="heroChangeBadge">Waiting for verified quote</div>
+        <div class="hero-controls">
+          <div class="weight-pills" role="group" aria-label="Hero quote weight">
+            <button type="button" class="hero-weight-btn" data-hero-weight="1" aria-pressed="false">1g</button>
+            <button type="button" class="hero-weight-btn active" data-hero-weight="8" aria-pressed="true">8g</button>
+            <button type="button" class="hero-weight-btn" data-hero-weight="10" aria-pressed="false">10g</button>
+          </div>
         </div>
 
-        <div class="hero-sub-stats">
-          <div class="stat-col">
-            <span class="stat-label" id="heroSubRateLabel">Rate per gram</span>
-            <span class="stat-val" id="hero1Rate">—/g</span>
-          </div>
-          <div class="stat-col text-right">
-            <span class="stat-label">Official Market Date</span>
-            <span class="stat-val market-date-value" id="marketDateVal">
-              <time id="marketDate">Waiting for verified market data…</time>
-              <span class="market-quote-time" id="marketQuoteTime"></span>
-            </span>
-          </div>
-        </div>
-        <p class="price-freshness-note is-waiting" id="priceFreshnessNote" role="status" aria-live="polite" aria-atomic="true">
+        <span class="sr-only"><span id="heroSubRateLabel">Per gram</span> <strong id="hero1Rate">—/g</strong></span>
+        <p class="hero-sub-status is-waiting" id="priceFreshnessNote" role="status" aria-live="polite" aria-atomic="true">
           Waiting for a verified market price.
         </p>
       </div>
 
-      <!-- Inline Interactive Home Chart Stage -->
-      <section class="lg-home-chart" id="homeChartStage" aria-label="22K Gold price trend">
-        <div class="lg-chart-head">
-          <div class="lg-chart-stat">
-            <span class="lg-chart-label" id="homeChartLabel">30D Trend · Drag to inspect</span>
-            <strong class="lg-chart-delta" id="homeChartDelta">—</strong>
+      <!-- Edge-to-Edge Draggable Trend Curve (floats directly on live mood backdrop) -->
+      <section class="home-chart-stage" id="homeChartStage" aria-label="22K Gold price trend">
+        <div class="chart-head">
+          <div class="chart-stat">
+            <span class="chart-kicker" id="homeChartLabel">30D Trend · Drag to inspect</span>
+            <strong class="chart-delta" id="homeChartDelta">—</strong>
           </div>
-          <div class="lg-range-pills" role="group" aria-label="Home chart range">
+          <div class="range-pills" role="group" aria-label="Home chart range">
             <button type="button" class="lg-range-btn" data-home-range="7">7D</button>
             <button type="button" class="lg-range-btn active" data-home-range="30">30D</button>
             <button type="button" class="lg-range-btn" data-home-range="365">1Y</button>
             <button type="button" class="lg-range-btn" data-home-range="all">ALL</button>
           </div>
         </div>
-        <div id="homeChartSvgWrap" class="lg-chart-svg-wrap"></div>
-        <div class="lg-chart-bounds">
+        <div id="homeChartSvgWrap" class="chart-svg-wrap"></div>
+        <div class="chart-bounds">
           <span id="homeChartLow">Low —</span>
           <span id="homeChartHigh">High —</span>
         </div>
       </section>
 
-      <!-- Single Horizontal Snap-Scroll Glass Ribbon (Fixes, Purity, Local Spreads & TN Hubs) -->
-      <div class="lg-ribbon-wrap">
-        <div class="lg-ribbon-head">
-          <span>Fixes, Purity &amp; TN Hubs</span>
-          <span>Swipe →</span>
-        </div>
-        <div class="lg-snap-ribbon" role="region" aria-label="Fixes, purity rates, and Tamil Nadu city hubs">
-          <div class="lg-snap-tile fix-chip" id="amFixChip">
-            <span class="lg-tile-k">AM Fix</span>
-            <strong class="lg-tile-v" id="amFixRate">—</strong>
-            <span class="lg-tile-s" id="amFixTime">Morning</span>
-          </div>
-          <div class="lg-snap-tile fix-chip confirmed" id="pmFixChip">
-            <span class="lg-tile-k">PM Fix</span>
-            <strong class="lg-tile-v" id="pmFixRate">—</strong>
-            <span class="lg-tile-s" id="pmFixTime">Latest</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">24K Pure</span>
-            <strong class="lg-tile-v" id="purity24k">—</strong>
-            <span class="lg-tile-s">99.9% Fine</span>
-          </div>
-          <div class="lg-snap-tile lg-tile-highlight">
-            <span class="lg-tile-k">22K Hallmark</span>
-            <strong class="lg-tile-v" id="purity22k">—</strong>
-            <span class="lg-tile-s">91.6% MJDMA</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">18K Gold</span>
-            <strong class="lg-tile-v" id="purity18k">—</strong>
-            <span class="lg-tile-s">75.0% Stud</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">Sowcarpet</span>
-            <strong class="lg-tile-v" id="sowcarpetWholesaleVal">—</strong>
-            <span class="lg-tile-s" id="sowcarpetDiscountPct" style="color: var(--good);">Wholesale</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">T. Nagar</span>
-            <strong class="lg-tile-v" id="retailShowroomVal">—</strong>
-            <span class="lg-tile-s" id="retailShowroomSpreadVal" style="color: var(--gold-primary);">Showroom</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">Salem</span>
-            <strong class="lg-tile-v" id="salemRate">—</strong>
-            <span class="lg-tile-s" id="salemBasis">-₹10/g disc</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">Coimbatore</span>
-            <strong class="lg-tile-v" id="cbeRate">—</strong>
-            <span class="lg-tile-s" id="cbeBasis">-₹15/g disc</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">Madurai</span>
-            <strong class="lg-tile-v" id="maduraiRate">—</strong>
-            <span class="lg-tile-s" id="maduraiBasis" style="color: var(--bad);">+₹15/g prem</span>
-          </div>
-          <div class="lg-snap-tile">
-            <span class="lg-tile-k">Trichy</span>
-            <strong class="lg-tile-v" id="trichyRate">—</strong>
-            <span class="lg-tile-s" id="trichyBasis">-₹5/g disc</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Compact 2-Column Smart Glance Row -->
-      <div class="lg-glance-grid">
-        <button type="button" class="lg-glance-tile" data-jump-tab="analytics">
-          <span class="lg-tile-k">Buy Signal</span>
-          <strong class="lg-glance-val" id="homeBuySignal">Checking…</strong>
-          <span class="lg-tile-s" id="homeBuySub">Full analytics →</span>
-        </button>
-        <button type="button" class="lg-glance-tile" data-jump-tab="calc">
-          <span class="lg-tile-k">8g Plain Bill</span>
-          <strong class="lg-glance-val lg-accent" id="homeQuickBill">—</strong>
-          <span class="lg-tile-s">8% VA + 3% GST →</span>
-        </button>
-      </div>
-
-      <!-- Collapsible Drawer 1: Today's Range & Fix Timing -->
-      <details class="lg-drawer">
-        <summary>
-          <span>Today’s range &amp; fix timing</span>
-          <span class="lg-drawer-chevron">▸</span>
-        </summary>
-        <div class="lg-drawer-body">
-          <section class="daily-snapshot lg-snapshot-inner" aria-label="Today's recorded price range">
-            <div><span data-i18n="daily.low">Today’s low</span><strong id="dailyLow">—</strong></div>
-            <div><span data-i18n="daily.high">Today’s high</span><strong id="dailyHigh">—</strong></div>
-            <div><span data-i18n="daily.close">vs previous close</span><strong id="dailyChange">—</strong></div>
-            <small id="dailyRangeNote" aria-live="polite">Updates when today’s fixes are published</small>
-          </section>
-          <div class="lg-meta-row">
-            <span class="status-indicator" id="timingStatusBadgeText" style="padding: 2px 8px; font-size: 11px;">Checking feed…</span>
-          </div>
-          <div class="next-fix-line" id="nextFixLine">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span id="nextFixText">Next Fix Prediction: Tomorrow ~09:53 AM</span>
-          </div>
-        </div>
-      </details>
-
-      <!-- Collapsible Drawer 2: National Spot, Spreads & Risk -->
-      <details class="lg-drawer">
-        <summary>
-          <span>National spot, spreads &amp; risk</span>
-          <span class="lg-drawer-chevron">▸</span>
-        </summary>
-        <div class="lg-drawer-body">
-          <div class="lg-meta-row">
-            <span class="confidence-badge" id="consensusBadge" style="font-size: 11px; color: var(--gold-primary);">
-              <span id="consensusBadgeText">Multi-Source Verified</span>
+      <!-- Frosted Slide-Up Sheet Deck -->
+      <div class="content-stack">
+        <!-- 4 Minimal Outline Quick Actions -->
+        <div class="quick-row" aria-label="Quick actions">
+          <button type="button" class="qa-btn" data-jump-tab="calc" data-jump-subtab="calcPaneEstimate">
+            <span class="qa-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6.5" x2="16" y2="6.5"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>
             </span>
-          </div>
-          <div class="national-spread-grid">
-            <div class="national-col">
-              <div class="national-label">IBJA 24K Spot</div>
-              <div class="national-val" id="ibja24k">—</div>
-              <div class="national-sub">22K: <strong id="ibja22k">—</strong></div>
-            </div>
-            <div class="national-col">
-              <div class="national-label">Chennai Spread</div>
-              <div class="national-val" style="color: var(--gold-primary);" id="retailSpreadVal">—</div>
-              <div class="national-sub" id="retailSpreadPct">—</div>
-            </div>
-            <div class="national-col">
-              <div class="national-label">30D Risk</div>
-              <div class="national-val" id="realizedVol">—</div>
-              <div class="national-sub">VaR: <strong id="varExposure">—</strong></div>
-            </div>
-          </div>
-          <div class="arbitrage-spread-line" id="arbitrageSpreadVal">
-            Wholesale-to-Retail Value Chain Spread: <strong>—</strong>
-          </div>
-        </div>
-      </details>
-
-    </section>
-
-    <!-- ====================================================================
-         TAB 2: 📈 ANALYTICS & MACHINE LEARNING
-         ==================================================================== -->
-    <section class="view-page" id="view-analytics">
-      
-      <!-- Interactive Spline & Candlestick Chart Panel -->
-      <div class="chart-panel">
-        <div class="segment-ctrl" id="ranges">
-          <button data-range="7">7D</button>
-          <button class="active" data-range="30">30D</button>
-          <button data-range="90">3M</button>
-          <button data-range="180">6M</button>
-          <button data-range="365">1Y</button>
-          <button data-range="1095">3Y</button>
-          <button data-range="all">ALL</button>
-        </div>
-
-        <div class="chart-mode-bar">
-          <div class="chart-mode-switch" id="chartModeSwitch">
-            <button type="button" class="chart-mode-btn active" id="modeSplineBtn" data-mode="spline">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 4 8-8"/></svg>
-              22K Line Spline
-            </button>
-            <button type="button" class="chart-mode-btn" id="modeSpreadBtn" data-mode="spread">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="4" height="12" rx="1"/><line x1="7" y1="2" x2="7" y2="6"/><line x1="7" y1="18" x2="7" y2="22"/><rect x="15" y="9" width="4" height="9" rx="1"/><line x1="17" y1="5" x2="17" y2="9"/><line x1="17" y1="18" x2="17" y2="21"/></svg>
-              Session Candles
-            </button>
-          </div>
-        </div>
-
-        <div class="chart-header-metrics">
-          <div class="primary-metric">
-            <span id="chartMetricLabel">Period Performance</span>
-            <strong id="periodChange">—</strong>
-          </div>
-          <div class="secondary-metrics">
-            <div class="sec-metric">
-              <span>High</span>
-              <b id="periodHigh">—</b>
-            </div>
-            <div class="sec-metric">
-              <span>Low</span>
-              <b id="periodLow">—</b>
-            </div>
-          </div>
-        </div>
-
-        <div class="chartwrap" id="chartWrap">
-          <canvas id="chart" aria-label="Interactive 22K gold price history"></canvas>
-        </div>
-        <div class="chartmeta">
-          <span id="chartStart">—</span>
-          <span class="chart-legend">22K Benchmark</span>
-          <span id="chartEnd">—</span>
-        </div>
-      </div>
-
-      <!-- Returns by Period Multi-Horizon Collapsible -->
-      <details class="collapsible" id="returnsBlock" open>
-        <summary>
-          <div class="summary-title">
-            <h3>Returns by period</h3>
-            <span>Multi-horizon percentage performance</span>
-          </div>
-          <span class="chevron">▼</span>
-        </summary>
-        <div class="collapsible-content">
-          <div class="horizon-grid">
-            <div class="horizon-box"><small>1W</small><b id="ret1W">—</b></div>
-            <div class="horizon-box"><small>1M</small><b id="ret1M">—</b></div>
-            <div class="horizon-box"><small>3M</small><b id="ret3M">—</b></div>
-            <div class="horizon-box"><small>6M</small><b id="ret6M">—</b></div>
-            <div class="horizon-box"><small>1Y</small><b id="ret1Y">—</b></div>
-            <div class="horizon-box"><small>3Y</small><b id="ret3Y">—</b></div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 30-Day Moving Average & Last Movement -->
-      <details class="collapsible">
-        <summary>
-          <div class="summary-title">
-            <h3>Moving average & Last movement</h3>
-            <span>30-day benchmark trend</span>
-          </div>
-          <span class="chevron">▼</span>
-        </summary>
-        <div class="collapsible-content">
-          <div class="sma-row">
-            <div><span class="sma-label">30-day average</span><br><b id="smaValue" class="sma-value">₹ —</b></div>
-            <div class="change-badge same" id="smaPill">Calculating…</div>
-          </div>
-          <div class="last-box">
-            <div>
-              <h4>Last movement</h4>
-              <p id="lastDate">Analyzing…</p>
-              <p id="lastTime" class="last-box-sub">—</p>
-            </div>
-            <div class="amount" id="lastAmount">—</div>
-          </div>
-        </div>
-      </details>
-
-      <!-- Compare Dates Tool -->
-      <details class="collapsible">
-        <summary>
-          <div class="summary-title">
-            <h3>Compare dates</h3>
-            <span>Analyze historical price movement</span>
-          </div>
-          <span class="chevron">▼</span>
-        </summary>
-        <div class="collapsible-content">
-          <div class="compare-grid">
-            <div class="compare-field">
-              <label for="dateA">Earlier Date</label>
-              <input class="calc-input" type="date" id="dateA">
-            </div>
-            <div class="compare-field">
-              <label for="dateB">Later Date</label>
-              <input class="calc-input" type="date" id="dateB">
-            </div>
-          </div>
-          <div class="compare-result-panel">
-            <span class="compare-result-label">Net comparison</span>
-            <div class="compare-result-card" id="compareResult">
-              <span class="compare-result-top">Select two dates</span>
-              <span class="compare-result-sub">—</span>
-            </div>
-          </div>
-          <div class="compare-visual" id="compareVisual" hidden>
-            <div class="compare-visual-head"><span>Price movement</span><span id="compareVisualPct">—</span></div>
-            <div class="compare-track"><span id="compareTrackFill"></span></div>
-            <div class="compare-visual-labels"><span id="compareVisualA">—</span><span id="compareVisualB">—</span></div>
-          </div>
-        </div>
-      </details>
-
-      <!-- ML Multi-Horizon Forecast Card -->
-      <div class="ml-forecast-card">
-        <div class="card-label-row">
-          <span class="card-label">7–30 Day Outlook</span>
-          <span class="status-indicator" style="font-size: 11px; color: var(--gold-primary);">Estimate</span>
-        </div>
-        <div class="forecast-grid">
-          <div class="forecast-col">
-            <span class="fc-horizon">1-Day</span>
-            <div class="fc-rate" id="fc1dVal">₹ 14,145</div>
-            <span class="fc-delta" id="fc1dDelta">0.0%</span>
-          </div>
-          <div class="forecast-col">
-            <span class="fc-horizon">3-Day</span>
-            <div class="fc-rate" id="fc3dVal">₹ 14,093</div>
-            <span class="fc-delta down" id="fc3dDelta">-0.37%</span>
-          </div>
-          <div class="forecast-col">
-            <span class="fc-horizon">7-Day</span>
-            <div class="fc-rate" id="fc7dVal">₹ 13,989</div>
-            <span class="fc-delta down" id="fc7dDelta">-1.10%</span>
-          </div>
-          <div class="forecast-col">
-            <span class="fc-horizon">30-Day</span>
-            <div class="fc-rate" id="fc30dVal">₹ 13,850</div>
-            <span class="fc-delta down" id="fc30dDelta">-2.08%</span>
-          </div>
-        </div>
-        <details class="method-disclosure">
-          <summary>How this outlook is calculated</summary>
-          <p>Client-side ARIMA-GARCH projections smoothed with a 1D state-space Kalman filter on verified Chennai MJDMA closes. Estimates only — not financial advice.</p>
-        </details>
-      </div>
-
-      <!-- Quantitative Risk & Monte Carlo -->
-      <div class="bento-card full-width" style="margin-bottom: 14px;">
-        <div class="card-label-row">
-          <span class="card-label">Risk & Downside Estimate</span>
-          <span style="font-size: var(--fs-3xs); color: var(--ink-muted);">95% 1-Day VaR</span>
-        </div>
-        <div class="quant-risk-grid">
-          <div class="quant-risk-box">
-            <div class="quant-risk-label">1-Day 95% Value at Risk</div>
-            <div class="quant-risk-val" id="var95Val">₹ 238/g (₹ 1,907 / 8g)</div>
-          </div>
-          <div class="quant-risk-box">
-            <div class="quant-risk-label">1-Day 99% Tail VaR</div>
-            <div class="quant-risk-val" id="var99Val">₹ 356/g</div>
-          </div>
-          <div class="quant-risk-box">
-            <div class="quant-risk-label">Expected Shortfall (CVaR)</div>
-            <div class="quant-risk-val" id="cvar95Val">₹ 292/g</div>
-          </div>
-          <div class="quant-risk-box">
-            <div class="quant-risk-label">Annualized Volatility</div>
-            <div class="quant-risk-val" id="volAnnualVal">16.26% (GARCH 1,1)</div>
-          </div>
-        </div>
-        <details class="method-disclosure">
-          <summary>Methodology</summary>
-          <p>Computed from a 10,000-path Merton Jump Diffusion Monte Carlo simulation combined with GARCH(1,1) conditional volatility.</p>
-        </details>
-      </div>
-
-      <!-- Market Signals & Indicators -->
-      <div class="bento-card full-width" style="margin-bottom: 14px;">
-        <div class="card-label-row">
-          <span class="card-label">Market Signals</span>
-          <span class="change-badge up" id="actionDecisionBadge">ACCUMULATE ON DIP</span>
-        </div>
-        
-        <!-- Sentiment Dial & RSI Bar -->
-        <div class="technical-meter-grid">
-          <div class="tech-meter-box text-center">
-            <span class="tech-meter-title">Market Sentiment</span>
-            <div class="sentiment-dial-wrap" style="margin: 6px auto;">
-              <svg class="sentiment-dial" width="70" height="70" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" class="dial-bg"></circle>
-                <circle cx="50" cy="50" r="40" class="dial-fill" id="sentimentRing" stroke-dasharray="251.2" stroke-dashoffset="138.16"></circle>
-              </svg>
-              <div class="dial-center">
-                <span class="dial-num" id="sentimentScore">45</span>
-                <small>/100</small>
-              </div>
-            </div>
-            <span class="sentiment-label-text" id="sentimentLabel">Neutral</span>
-          </div>
-
-          <div class="tech-meter-box">
-            <div>
-              <span class="tech-meter-title">14-Period RSI</span>
-              <div class="rsi-scale-bar" style="margin: 12px 0 6px;">
-                <div class="rsi-zone zone-oversold"></div>
-                <div class="rsi-zone zone-neutral"></div>
-                <div class="rsi-zone zone-overbought"></div>
-                <div class="rsi-needle" id="rsiNeedle" style="left: 29.7%;"></div>
-              </div>
-              <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-muted);">
-                <span>0 (Dip)</span><span>50</span><span>100</span>
-              </div>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: var(--fs-xs);">
-              <span>RSI: <b id="rsiVal">29.7</b></span>
-              <span style="color: var(--good); font-weight: 700;" id="rsiZone">Oversold</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="ema-status-strip" id="emaStrip" style="margin-top: 4px;">
-          <div class="ema-left">
-            <span class="ema-chip">EMA 9/21</span>
-            <span class="ema-signal-txt" id="emaSignalText">EMA 9: ₹ 14,263 · EMA 21: ₹ 14,349 (Bearish Drift)</span>
-          </div>
-          <div class="ema-action" id="emaAction">DEFENSIVE</div>
-        </div>
-
-        <p style="font-size: var(--fs-xs); color: var(--ink-muted); margin-top: 8px;" id="actionDecisionHint">
-          Technical indicators show oversold conditions. High-probability entry window.
-        </p>
-      </div>
-
-      <!-- Historical Rate Log Table Section -->
-      <div class="bento-card full-width">
-        <div class="card-label-row">
-          <span class="card-label">Historical Rate Log</span>
-          <div class="history-actions">
-            <span id="historyCount" style="font-size: var(--fs-2xs); color: var(--ink-muted);">—</span>
-            <button class="export-csv-btn" id="exportCsvBtn" type="button" aria-label="Export history to CSV">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Export CSV
-            </button>
-          </div>
-        </div>
-        <div class="table-wrap" style="max-height: 280px; overflow-y: auto;">
-          <table class="history-table" id="historyTable">
-            <thead>
-              <tr><th>Date</th><th>Per Gram (22K)</th><th>1 Sov (8g)</th></tr>
-            </thead>
-            <tbody id="historyBody">
-              <tr><td colspan="3" style="text-align:center; padding: 16px 0;">Loading records…</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ====================================================================
-         TAB 3: 🧾 CALCULATOR & SHOP AUDITOR
-         ==================================================================== -->
-    <section class="view-page" id="view-calc">
-      <!-- Segmented Sub-Tab Switcher (Mobile-First: 1 focused tool per screen) -->
-      <div class="lg-subtabs" role="tablist" aria-label="Calculator tools" data-subtab-group="calc">
-        <button class="lg-subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="calcPaneEstimate">Estimate</button>
-        <button class="lg-subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="calcPaneAudit">Bill Audit</button>
-        <button class="lg-subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="calcPaneMelt">Melt</button>
-      </div>
-
-      <!-- PANE 1: BUY COST ESTIMATE -->
-      <div class="lg-subpane active" id="calcPaneEstimate" data-subpane-group="calc">
-        <!-- Pinned Live Answer Bar (always visible while sliding/tapping) -->
-        <div class="lg-calc-livebar" id="calcLiveBar" role="status" aria-live="polite">
-          <div class="lg-calc-live-main">
-            <span class="lg-calc-live-label" id="liveCalcLabel">Net Payable</span>
-            <strong class="lg-calc-live-val num" id="liveCalcTotal">—</strong>
-          </div>
-          <button class="lg-calc-live-pill" id="jumpToReceiptBtn" type="button">
-            <span id="liveCalcMeta">8g · 8% VA</span>
-            <span aria-hidden="true">↓</span>
+            <span>Estimate</span>
+          </button>
+          <button type="button" class="qa-btn" data-jump-tab="calc" data-jump-subtab="calcPaneAudit">
+            <span class="qa-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span>Audit bill</span>
+          </button>
+          <button type="button" class="qa-btn" data-open-action="alarm">
+            <span class="qa-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <span>Price alert</span>
+          </button>
+          <button type="button" class="qa-btn" id="shareSnapshotBtn">
+            <span class="qa-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+            </span>
+            <span>Share rate</span>
           </button>
         </div>
 
-        <div class="calc-card">
-          <div class="card-label-row">
-            <span class="card-label" data-i18n="calc.title">Jewellery Purchase Calculator</span>
-            <span style="font-size: var(--fs-3xs); color: var(--gold-primary);">3% GST Incl.</span>
+        <!-- Uniform Today's Rates & Fixes -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Today’s Rates &amp; Fixes</h2>
+            <button type="button" class="card-link" data-jump-tab="calc">8g Bill <span id="homeQuickBill">—</span> →</button>
           </div>
-
-          <!-- Segmented Mode (By Weight vs By Budget) -->
-          <div class="calc-segmented-mode">
-            <button class="calc-mode-btn active" type="button" data-mode="value" data-i18n="calc.weightMode">By Weight</button>
-            <button class="calc-mode-btn" type="button" data-mode="grams" data-i18n="calc.budgetMode">By Budget</button>
-            <select id="calcMode" hidden>
-              <option value="value" selected>Calculate Price for Weight</option>
-              <option value="grams">Calculate Weight for Budget</option>
-            </select>
-          </div>
-
-          <!-- Tactile Liquid Glass Weight Slider (OnePlus 13R thumb control) -->
-          <div class="lg-slider-box" id="weightSliderWrap">
-            <div class="lg-slider-head">
-              <span class="calc-group-label" style="margin:0;">Slide ornament weight</span>
-              <strong id="weightSliderVal" class="num">8 g</strong>
+          <div class="row-list">
+            <div class="list-row">
+              <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l2-6h10l2 6H5z"/><path d="M9 11l1-4h4l1 4"/></svg></span><div class="row-text"><strong>24K Pure Gold</strong><small>99.9% bullion benchmark</small></div></div>
+              <div class="row-end"><strong class="row-val" id="purity24k">—</strong></div>
             </div>
-            <input type="range" id="weightSlider" class="lg-glass-slider" min="1" max="40" step="0.5" value="8" aria-label="Ornament weight slider in grams">
-          </div>
-
-          <!-- Primary Inputs (Weight/Budget + Making) -->
-          <div class="calc-grid-form lg-calc-primary-form">
-            <div class="calc-field" id="weightField">
-              <label for="weight" data-i18n="calc.weight">Weight (g)</label>
-              <input class="calc-input" id="weight" type="number" inputmode="decimal" value="8" step="0.01">
+            <div class="list-row">
+              <div class="row-leading"><span class="row-ico is-good" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l2-6h10l2 6H5z"/><path d="M9 11l1-4h4l1 4"/></svg></span><div class="row-text"><strong>22K Hallmark 916</strong><small>Chennai jewellery standard</small></div></div>
+              <div class="row-end"><strong class="row-val" id="purity22k">—</strong></div>
             </div>
-            <div class="calc-field" id="budgetField" style="display: none;">
-              <label for="budget" data-i18n="calc.budget">Budget (₹)</label>
-              <input class="calc-input" id="budget" type="number" inputmode="decimal" value="100000" step="100">
+            <div class="list-row">
+              <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 9 12 22 5 9 12 2"/></svg></span><div class="row-text"><strong>18K Studded 750</strong><small>Diamond &amp; stone jewellery</small></div></div>
+              <div class="row-end"><strong class="row-val" id="purity18k">—</strong></div>
             </div>
-            <div class="calc-field">
-              <label for="making" data-i18n="calc.making">Making charge (%)</label>
-              <input class="calc-input" id="making" type="number" inputmode="decimal" value="8.0" step="0.1">
+            <div class="list-row">
+              <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div class="row-text"><strong>Morning Fix</strong><small id="amFixTime">Previous close</small></div></div>
+              <div class="row-end"><strong class="row-val" id="amFixRate">—</strong></div>
+            </div>
+            <div class="list-row">
+              <div class="row-leading"><span class="row-ico is-good" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><div class="row-text"><strong>Evening Fix</strong><small id="pmFixTime">Latest session</small></div></div>
+              <div class="row-end"><strong class="row-val" id="pmFixRate">—</strong></div>
             </div>
           </div>
+        </div>
 
-          <!-- Weight Presets -->
-          <div class="calc-input-group" id="weightChipsGroup">
-            <span class="calc-group-label" data-i18n="calc.weightPresets">Gold weight presets</span>
-            <div class="chip-container" id="weightChips">
-              <button class="chip" data-val="1" type="button">1g</button>
-              <button class="chip" data-val="4" type="button">4g</button>
-              <button class="chip active" data-val="8" type="button">8g · 1 Sov</button>
-              <button class="chip" data-val="16" type="button">16g · 2 Sov</button>
+        <!-- Tools & Insights -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Tools &amp; Insights</h2>
+          </div>
+          <div class="row-list">
+            <button type="button" class="list-row" data-jump-tab="analytics" data-jump-subtab="analyticsPaneOutlook">
+              <div class="row-leading"><span class="row-ico is-good" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><div class="row-text"><strong>Buy Signal</strong><small id="homeBuySub">Full outlook &amp; RSI</small></div></div>
+              <div class="row-end"><strong class="row-val" id="homeBuySignal">Checking…</strong></div>
+            </button>
+            <button type="button" class="list-row" data-jump-tab="calc" data-jump-subtab="calcPaneMelt">
+              <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><div class="row-text"><strong>Old Gold Exchange</strong><small>Melt value &amp; 100% swap check</small></div></div>
+              <span class="chev">›</span>
+            </button>
+            <button type="button" class="list-row" data-jump-tab="schemes" data-jump-subtab="schemesPaneCalc">
+              <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div class="row-text"><strong>11-Month Chit Schemes</strong><small>GRT / Lalitha vs Gold SIP</small></div></div>
+              <span class="chev">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Drawer 1: Chennai Markets & TN Hubs -->
+        <details class="drawer">
+          <summary>
+            <span>Tamil Nadu cities &amp; markets</span>
+            <span class="drawer-chev">▸</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="row-list">
+              <div class="list-row">
+                <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="row-text"><strong>Sowcarpet</strong><small id="sowcarpetDiscountPct">Wholesale bullion</small></div></div>
+                <div class="row-end"><strong class="row-val" id="sowcarpetWholesaleVal">—</strong></div>
+              </div>
+              <div class="list-row">
+                <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div class="row-text"><strong>T. Nagar Showroom</strong><small id="retailShowroomSpreadVal">Retail estimate</small></div></div>
+                <div class="row-end"><strong class="row-val" id="retailShowroomVal">—</strong></div>
+              </div>
+              <div class="list-row">
+                <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div class="row-text"><strong>Salem</strong><small id="salemBasis">-₹10/g disc</small></div></div>
+                <div class="row-end"><strong class="row-val" id="salemRate">—</strong></div>
+              </div>
+              <div class="list-row">
+                <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div class="row-text"><strong>Coimbatore</strong><small id="cbeBasis">-₹15/g disc</small></div></div>
+                <div class="row-end"><strong class="row-val" id="cbeRate">—</strong></div>
+              </div>
+              <div class="list-row">
+                <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div class="row-text"><strong>Madurai</strong><small id="maduraiBasis">+₹15/g prem</small></div></div>
+                <div class="row-end"><strong class="row-val" id="maduraiRate">—</strong></div>
+              </div>
+              <div class="list-row">
+                <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div class="row-text"><strong>Trichy</strong><small id="trichyBasis">-₹5/g disc</small></div></div>
+                <div class="row-end"><strong class="row-val" id="trichyRate">—</strong></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Expandable Drawer 2: Today's Range, Timing & National Spot -->
+        <details class="drawer">
+          <summary>
+            <span>Range, timing &amp; IBJA spot</span>
+            <span class="drawer-chev">▸</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="row-list">
+              <div class="list-row"><span class="row-plain-label" data-i18n="daily.low">Today’s low</span><strong class="row-val" id="dailyLow">—</strong></div>
+              <div class="list-row"><span class="row-plain-label" data-i18n="daily.high">Today’s high</span><strong class="row-val" id="dailyHigh">—</strong></div>
+              <div class="list-row"><span class="row-plain-label" data-i18n="daily.close">vs previous close</span><strong class="row-val" id="dailyChange">—</strong></div>
+              <div class="row-divider"></div>
+              <div class="list-row"><span class="row-plain-label">IBJA 24K Spot</span><div class="row-end"><strong class="row-val" id="ibja24k">—</strong><small>22K: <span id="ibja22k">—</span></small></div></div>
+              <div class="list-row"><span class="row-plain-label">Chennai Spread</span><div class="row-end"><strong class="row-val" style="color:var(--accent);" id="retailSpreadVal">—</strong><small id="retailSpreadPct">—</small></div></div>
+              <div class="list-row"><span class="row-plain-label">30D Volatility</span><div class="row-end"><strong class="row-val" id="realizedVol">—</strong><small>VaR: <span id="varExposure">—</span></small></div></div>
+            </div>
+            <div class="note">
+              <div id="dailyRangeNote" aria-live="polite">Updates when today’s fixes are published</div>
+              <div id="nextFixText" style="margin-top:4px;">Next Fix Prediction: Tomorrow ~09:53 AM</div>
+              <div id="timingStatusBadgeText" style="margin-top:4px;font-weight:600;">Checking feed…</div>
+              <div id="consensusBadge" style="margin-top:4px;"><span id="consensusBadgeText">Multi-Source Verified</span></div>
+              <div id="arbitrageSpreadVal" style="margin-top:4px;">Wholesale-to-Retail Spread: <strong>—</strong></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: TRENDS (ANALYTICS)
+         ==================================================================== -->
+    <section class="view-page" id="view-analytics">
+      <div class="hero-band">
+        <div class="pane-kicker">
+          <span id="chartMetricLabel">Period Performance</span>
+          <span class="change-badge up" id="actionDecisionBadge">HOLD</span>
+        </div>
+        <div class="pane-hero-val num" id="periodChange">—</div>
+        <div class="pane-hero-sub">High <strong id="periodHigh">—</strong> · Low <strong id="periodLow">—</strong></div>
+
+        <div class="subtabs" role="tablist" aria-label="Analytics views" data-subtab-group="analytics">
+          <button class="subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="analyticsPaneChart">Chart</button>
+          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="analyticsPaneOutlook">Outlook</button>
+          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="analyticsPaneHistory">History</button>
+        </div>
+      </div>
+
+      <div class="content-stack">
+        <!-- PANE 1: CHART -->
+        <div class="subpane active" id="analyticsPaneChart" data-subpane-group="analytics">
+          <div class="card">
+            <div class="range-scroll" id="ranges">
+              <button type="button" data-range="7">7D</button>
+              <button type="button" class="active" data-range="30">30D</button>
+              <button type="button" data-range="90">3M</button>
+              <button type="button" data-range="180">6M</button>
+              <button type="button" data-range="365">1Y</button>
+              <button type="button" data-range="1095">3Y</button>
+              <button type="button" data-range="all">ALL</button>
+            </div>
+            <div class="chart-mode-bar">
+              <div class="chart-mode-switch" id="chartModeSwitch">
+                <button type="button" class="chart-mode-btn active" id="modeSplineBtn" data-mode="spline">Line Chart</button>
+                <button type="button" class="chart-mode-btn" id="modeSpreadBtn" data-mode="spread">Candles</button>
+              </div>
+            </div>
+            <div class="chartwrap" id="chartWrap">
+              <canvas id="chart" aria-label="Interactive 22K gold price history"></canvas>
+            </div>
+            <div class="chartmeta">
+              <span id="chartStart">—</span>
+              <span class="chart-legend">22K Benchmark</span>
+              <span id="chartEnd">—</span>
             </div>
           </div>
 
-          <!-- Making Charge Presets -->
-          <div class="calc-input-group">
-            <span class="calc-group-label" data-i18n="calc.vaPresets">Making charge (VA presets)</span>
-            <div class="chip-container" id="makingChips">
-              <button class="chip" data-val="3.0" type="button">Coin · 3%</button>
-              <button class="chip active" data-val="8.0" type="button">Plain · 8%</button>
-              <button class="chip" data-val="12.0" type="button">Studded · 12%</button>
-              <button class="chip" data-val="16.0" type="button">Antique · 16%</button>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Returns by Period</h2></div>
+            <div class="horizon-grid">
+              <div class="horizon-box"><small>1W</small><b id="ret1W">—</b></div>
+              <div class="horizon-box"><small>1M</small><b id="ret1M">—</b></div>
+              <div class="horizon-box"><small>3M</small><b id="ret3M">—</b></div>
+              <div class="horizon-box"><small>6M</small><b id="ret6M">—</b></div>
+              <div class="horizon-box"><small>1Y</small><b id="ret1Y">—</b></div>
+              <div class="horizon-box"><small>3Y</small><b id="ret3Y">—</b></div>
             </div>
           </div>
 
-          <!-- Secondary Options Drawer: GST, Hallmarking & Old Gold -->
-          <details class="lg-drawer lg-drawer-compact" id="calcOptionsDrawer">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Trend &amp; Last Change</h2></div>
+            <div class="row-list">
+              <div class="list-row">
+                <span class="row-plain-label">30-day average</span>
+                <div class="row-end"><strong class="row-val" id="smaValue">₹ —</strong><span class="change-badge same" id="smaPill" style="margin-top:2px;">Calculating…</span></div>
+              </div>
+              <div class="list-row">
+                <div class="row-text"><strong>Last movement</strong><small><span id="lastDate">Analyzing…</span> · <span id="lastTime">—</span></small></div>
+                <strong class="row-val" id="lastAmount">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <details class="drawer">
             <summary>
-              <span id="calcOptionsSummary">Taxes &amp; old gold exchange <small class="lg-drawer-hint">3% GST · ₹45 fee</small></span>
-              <span class="lg-drawer-chevron">▸</span>
+              <span>Compare two dates</span>
+              <span class="drawer-chev">▸</span>
             </summary>
-            <div class="lg-drawer-body">
-              <div class="calc-grid-form" style="margin-bottom: 12px;">
-                <div class="calc-field">
-                  <label for="gstRate" data-i18n="calc.gst">GST (%)</label>
-                  <input class="calc-input" id="gstRate" type="number" inputmode="decimal" value="3.0" step="0.1">
+            <div class="drawer-body">
+              <div class="form-stack">
+                <div class="field">
+                  <label for="dateA">Earlier date</label>
+                  <input class="calc-input" type="date" id="dateA">
                 </div>
-                <div class="calc-field">
-                  <label for="flatFee" data-i18n="calc.fee">Hallmarking fee (₹)</label>
-                  <input class="calc-input" id="flatFee" type="number" inputmode="decimal" value="45" step="1">
+                <div class="field">
+                  <label for="dateB">Later date</label>
+                  <input class="calc-input" type="date" id="dateB">
                 </div>
               </div>
-              <div class="exchange-drawer" style="margin:0;">
-                <span class="exchange-header" data-i18n="calc.oldGold">Old gold exchange deduction (optional)</span>
-                <div class="calc-grid-form">
-                  <div class="calc-field">
-                    <label for="oldWeight" data-i18n="calc.scrapWeight">Scrap weight (g)</label>
-                    <input class="calc-input" id="oldWeight" type="number" inputmode="decimal" value="0" step="0.01">
-                  </div>
-                  <div class="calc-field">
-                    <label for="oldPurity" data-i18n="calc.purity">Scrap purity</label>
+              <div class="compare-result-strip" id="compareResult">
+                <span class="compare-result-top">Select two dates</span>
+                <span class="compare-result-sub">—</span>
+              </div>
+              <div class="compare-visual" id="compareVisual" hidden>
+                <div class="compare-visual-head"><span>Price movement</span><span id="compareVisualPct">—</span></div>
+                <div class="compare-track"><span id="compareTrackFill"></span></div>
+                <div class="compare-visual-labels"><span id="compareVisualA">—</span><span id="compareVisualB">—</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PANE 2: OUTLOOK -->
+        <div class="subpane" id="analyticsPaneOutlook" data-subpane-group="analytics">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Market Sentiment</h2>
+              <span class="hero-chip" id="emaAction">DEFENSIVE</span>
+            </div>
+            <div class="outlook-row">
+              <div class="sentiment-dial-wrap">
+                <svg class="sentiment-dial" width="64" height="64" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" class="dial-bg"></circle>
+                  <circle cx="50" cy="50" r="40" class="dial-fill" id="sentimentRing" stroke-dasharray="251.2" stroke-dashoffset="138.16"></circle>
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-num" id="sentimentScore">45</span>
+                  <small>/100</small>
+                </div>
+              </div>
+              <div class="row-text" style="white-space:normal;">
+                <strong id="sentimentLabel" style="white-space:normal;">Neutral</strong>
+                <p id="actionDecisionHint" style="font-size:12.5px;color:var(--ink-secondary);line-height:1.4;margin-top:2px;">Technical indicators show balanced conditions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">7–30 Day Outlook</h2></div>
+            <div class="row-list">
+              <div class="list-row"><span class="row-plain-label">1-Day estimate</span><div><strong class="row-val" id="fc1dVal">—</strong><span class="fc-delta" id="fc1dDelta">0.0%</span></div></div>
+              <div class="list-row"><span class="row-plain-label">3-Day estimate</span><div><strong class="row-val" id="fc3dVal">—</strong><span class="fc-delta" id="fc3dDelta">0.0%</span></div></div>
+              <div class="list-row"><span class="row-plain-label">7-Day estimate</span><div><strong class="row-val" id="fc7dVal">—</strong><span class="fc-delta" id="fc7dDelta">0.0%</span></div></div>
+              <div class="list-row"><span class="row-plain-label">30-Day estimate</span><div><strong class="row-val" id="fc30dVal">—</strong><span class="fc-delta" id="fc30dDelta">0.0%</span></div></div>
+            </div>
+            <details class="disclosure">
+              <summary>How this outlook is calculated</summary>
+              <p>Client-side ARIMA-GARCH projections smoothed with a 1D Kalman filter on verified Chennai MJDMA closes. Estimates only — not financial advice.</p>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">RSI &amp; Momentum</h2></div>
+            <div class="rsi-scale-bar">
+              <div class="rsi-zone zone-oversold"></div>
+              <div class="rsi-zone zone-neutral"></div>
+              <div class="rsi-zone zone-overbought"></div>
+              <div class="rsi-needle" id="rsiNeedle" style="left: 42%;"></div>
+            </div>
+            <div class="rsi-axis"><span>0 (Dip)</span><span>50</span><span>100</span></div>
+            <div class="row-list">
+              <div class="list-row"><span class="row-plain-label">14-Period RSI</span><strong class="row-val"><span id="rsiVal">—</span> · <span id="rsiZone" style="color:var(--gold);">—</span></strong></div>
+              <div class="list-row"><span class="row-plain-label">EMA 9 / 21</span><span id="emaSignalText" style="font-size:12px;color:var(--ink-secondary);text-align:right;">—</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Risk &amp; Downside (1D)</h2></div>
+            <div class="row-list">
+              <div class="list-row"><span class="row-plain-label">95% Value at Risk</span><strong class="row-val" id="var95Val">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">99% Tail VaR</span><strong class="row-val" id="var99Val">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Expected Shortfall</span><strong class="row-val" id="cvar95Val">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Annualized Volatility</span><strong class="row-val" id="volAnnualVal">—</strong></div>
+            </div>
+            <details class="disclosure">
+              <summary>Methodology</summary>
+              <p>Computed from a 10,000-path Merton Jump Diffusion Monte Carlo simulation combined with GARCH(1,1) conditional volatility.</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- PANE 3: HISTORY -->
+        <div class="subpane" id="analyticsPaneHistory" data-subpane-group="analytics">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Daily Rate History</h2>
+              <div class="history-actions">
+                <span id="historyCount">—</span>
+                <button class="export-csv-btn" id="exportCsvBtn" type="button" aria-label="Export history to CSV">CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="history-table" id="historyTable">
+                <thead><tr><th>Date</th><th>22K / g</th><th>1 Sov (8g)</th></tr></thead>
+                <tbody id="historyBody"><tr><td colspan="3" style="text-align:center;padding:18px 0;">Loading records…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: CALCULATOR (ESTIMATE / AUDIT / MELT)
+         ==================================================================== -->
+    <section class="view-page" id="view-calc">
+      <div class="hero-band">
+        <div class="pane-kicker">
+          <span id="liveCalcLabel">Net Payable</span>
+          <span class="hero-chip" id="liveCalcMeta">8g · 8% VA</span>
+        </div>
+        <div class="pane-hero-val num" id="liveCalcTotal">—</div>
+        <div class="pane-hero-sub" id="calcSub">Waiting for a verified Chennai 22K benchmark.</div>
+
+        <div class="subtabs" role="tablist" aria-label="Calculator tools" data-subtab-group="calc">
+          <button class="subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="calcPaneEstimate">Estimate</button>
+          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="calcPaneAudit">Audit</button>
+          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="calcPaneMelt">Melt</button>
+        </div>
+      </div>
+
+      <div class="content-stack">
+        <!-- PANE 1: ESTIMATE -->
+        <div class="subpane active" id="calcPaneEstimate" data-subpane-group="calc">
+          <div class="card form-stack">
+            <div class="calc-segmented-mode">
+              <button class="calc-mode-btn active" type="button" data-mode="value" data-i18n="calc.weightMode">By Weight</button>
+              <button class="calc-mode-btn" type="button" data-mode="grams" data-i18n="calc.budgetMode">By Budget</button>
+              <select id="calcMode" hidden>
+                <option value="value" selected>Calculate Price for Weight</option>
+                <option value="grams">Calculate Weight for Budget</option>
+              </select>
+            </div>
+
+            <div class="slider-box" id="weightSliderWrap">
+              <div class="slider-head">
+                <span>Slide ornament weight</span>
+                <strong id="weightSliderVal">8 g</strong>
+              </div>
+              <input type="range" id="weightSlider" class="glass-slider" min="1" max="40" step="0.5" value="8" aria-label="Ornament weight slider in grams">
+            </div>
+
+            <div class="field-row">
+              <div class="field" id="weightField">
+                <label for="weight" data-i18n="calc.weight">Weight (g)</label>
+                <input class="calc-input" id="weight" type="number" inputmode="decimal" value="8" step="0.01">
+              </div>
+              <div class="field" id="budgetField" style="display:none;">
+                <label for="budget" data-i18n="calc.budget">Budget (₹)</label>
+                <input class="calc-input" id="budget" type="number" inputmode="decimal" value="100000" step="100">
+              </div>
+              <div class="field">
+                <label for="making" data-i18n="calc.making">Making (%)</label>
+                <input class="calc-input" id="making" type="number" inputmode="decimal" value="8.0" step="0.1">
+              </div>
+            </div>
+
+            <div id="weightChipsGroup">
+              <span class="group-label" data-i18n="calc.weightPresets">Weight presets</span>
+              <div class="chip-grid-2" id="weightChips">
+                <button class="chip" data-val="1" type="button">1g</button>
+                <button class="chip" data-val="4" type="button">4g</button>
+                <button class="chip active" data-val="8" type="button">8g · 1 Sov</button>
+                <button class="chip" data-val="16" type="button">16g · 2 Sov</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="group-label" data-i18n="calc.vaPresets">Making charge (VA)</span>
+              <div class="chip-grid-2" id="makingChips">
+                <button class="chip" data-val="3.0" type="button">Coin · 3%</button>
+                <button class="chip active" data-val="8.0" type="button">Plain · 8%</button>
+                <button class="chip" data-val="12.0" type="button">Studded · 12%</button>
+                <button class="chip" data-val="16.0" type="button">Antique · 16%</button>
+              </div>
+            </div>
+
+            <details class="drawer" id="calcOptionsDrawer">
+              <summary>
+                <span id="calcOptionsSummary">Taxes &amp; old gold <small class="drawer-hint">3% GST · ₹45</small></span>
+                <span class="drawer-chev">▸</span>
+              </summary>
+              <div class="drawer-body form-stack">
+                <div class="field-row">
+                  <div class="field"><label for="gstRate" data-i18n="calc.gst">GST (%)</label><input class="calc-input" id="gstRate" type="number" inputmode="decimal" value="3.0" step="0.1"></div>
+                  <div class="field"><label for="flatFee" data-i18n="calc.fee">Hallmark (₹)</label><input class="calc-input" id="flatFee" type="number" inputmode="decimal" value="45" step="1"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="oldWeight" data-i18n="calc.scrapWeight">Old gold (g)</label><input class="calc-input" id="oldWeight" type="number" inputmode="decimal" value="0" step="0.01"></div>
+                  <div class="field">
+                    <label for="oldPurity" data-i18n="calc.purity">Purity</label>
                     <select class="calc-input" id="oldPurity">
                       <option value="22" selected>22K · 91.6%</option>
                       <option value="18">18K · 75.0%</option>
                       <option value="24">24K · 99.9%</option>
-                      <option value="20">Standard melt · 84%</option>
+                      <option value="20">Melt · 84%</option>
                     </select>
                   </div>
                 </div>
               </div>
-            </div>
-          </details>
+            </details>
 
-          <!-- Saved Setups Drawer -->
-          <details class="lg-drawer lg-drawer-compact">
-            <summary>
-              <span data-i18n="calc.saved">Saved setups</span>
-              <span class="lg-drawer-chevron">▸</span>
-            </summary>
-            <div class="lg-drawer-body">
-              <div class="preset-tools" aria-label="Saved calculator setups">
-                <label for="calcPreset" data-i18n="calc.saved">Saved setup</label>
-                <select id="calcPreset" class="calc-input" aria-label="Load a saved calculator setup">
-                  <option value="" data-i18n="calc.choose">Choose a setup…</option>
-                </select>
-                <input id="calcPresetName" class="calc-input" type="text" maxlength="32" placeholder="Name this setup" aria-label="Name this setup">
-                <button id="saveCalcPreset" type="button" class="chip" data-i18n="calc.save">Save setup</button>
+            <details class="drawer">
+              <summary>
+                <span data-i18n="calc.saved">Saved setups</span>
+                <span class="drawer-chev">▸</span>
+              </summary>
+              <div class="drawer-body">
+                <div class="preset-tools">
+                  <label for="calcPreset" data-i18n="calc.saved">Saved setup</label>
+                  <select id="calcPreset" class="calc-input" aria-label="Load a saved calculator setup"><option value="" data-i18n="calc.choose">Choose a setup…</option></select>
+                  <input id="calcPresetName" class="calc-input" type="text" maxlength="32" placeholder="Name this setup" aria-label="Name this setup">
+                  <button id="saveCalcPreset" type="button" class="chip" data-i18n="calc.save">Save setup</button>
+                </div>
               </div>
+            </details>
+          </div>
+
+          <div class="card receipt-card" id="receiptCard">
+            <div class="card-head"><h2 class="card-title">Bill Breakdown</h2></div>
+            <div class="row-list">
+              <div class="list-row"><span class="row-plain-label">Base 22K Gold</span><strong class="row-val" id="receiptBase">—</strong></div>
+              <div class="list-row"><span class="row-plain-label" id="receiptMakingLabel">Making Charges (8%):</span><strong class="row-val" id="receiptMaking">—</strong></div>
+              <div class="list-row"><span class="row-plain-label" id="receiptGstLabel">GST (3%):</span><strong class="row-val" id="receiptGst">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Hallmarking fee</span><strong class="row-val" id="receiptFee">—</strong></div>
+              <div class="list-row" id="receiptOldGoldLine" style="display:none;"><span class="row-plain-label">Old Gold Credit</span><strong class="row-val up" id="receiptOldGold">-₹ 0</strong></div>
             </div>
-          </details>
-
-          <!-- Itemized Purchase Quotation Receipt Card -->
-          <div class="receipt-card" id="receiptCard">
-            <div class="receipt-title">Itemized Purchase Quotation</div>
-            <div class="receipt-line"><span>Base 22K Gold Cost:</span><span id="receiptBase">—</span></div>
-            <div class="receipt-line"><span id="receiptMakingLabel">Making Charges (8%):</span><span id="receiptMaking">—</span></div>
-            <div class="receipt-line"><span id="receiptGstLabel">GST (3%):</span><span id="receiptGst">—</span></div>
-            <div class="receipt-line"><span>Hallmarking / Flat Fees:</span><span id="receiptFee">—</span></div>
-            <div class="receipt-line deduction" id="receiptOldGoldLine" style="display:none;"><span>Old Gold Exchange Credit:</span><span id="receiptOldGold">-₹ 0</span></div>
-
-            <div class="receipt-total">
+            <div class="receipt-total-row">
               <span class="label" id="receiptTotalLabel">Net Payable Amount</span>
-              <span class="final-val" id="calcResult">—</span>
+              <span class="final-val num" id="calcResult">—</span>
             </div>
-            <div class="calc-sub" id="calcSub">Waiting for a verified Chennai 22K benchmark.</div>
-
             <div class="receipt-actions-grid">
-              <button class="quote-btn" id="copyQuoteBtn" type="button" data-i18n="calc.copy">Copy Quotation</button>
-              <button class="share-link-inline" id="shareReceiptBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                <span data-i18n="calc.share">Share Receipt</span>
-              </button>
+              <button class="quote-btn" id="copyQuoteBtn" type="button" data-i18n="calc.copy">Copy Bill</button>
+              <button class="share-link-inline" id="shareReceiptBtn" type="button" data-i18n="calc.share">Share Receipt</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- PANE 2: BILL AUDITOR -->
-      <div class="lg-subpane" id="calcPaneAudit" data-subpane-group="calc">
-        <div class="lg-pane-hero" id="billAuditorBlock">
-          <div class="lg-pane-hero-top">
-            <span class="lg-pane-hero-label">Fair Net Price</span>
-            <span class="meter-badge fair" id="meterBadge">Fair Deal</span>
+        <!-- PANE 2: BILL AUDIT -->
+        <div class="subpane" id="calcPaneAudit" data-subpane-group="calc">
+          <div class="card" id="billAuditorBlock">
+            <div class="card-head">
+              <h2 class="card-title">Fair Price Verdict</h2>
+              <span class="meter-badge fair" id="meterBadge">Fair Deal</span>
+            </div>
+            <div class="pane-hero-val num" id="auditFairTotal">—</div>
+            <div class="row-list" style="margin-top:12px;">
+              <div class="list-row"><span class="row-plain-label">Pure gold worth</span><strong class="row-val" id="auditGoldVal">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Fair making (VA)</span><strong class="row-val" id="auditFairMaking">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">GST (3%) + hallmark</span><strong class="row-val" id="auditGstFee">—</strong></div>
+            </div>
+            <div class="note" id="auditBargainTip">Enter a shop quote below to audit against Chennai rates.</div>
           </div>
-          <div class="lg-pane-hero-val num" id="auditFairTotal">₹ 2,57,631</div>
-        </div>
 
-        <div class="calc-card lg-unified-card">
-          <div class="lg-card-head">
-            <span class="card-label">Shop Quote Details</span>
-          </div>
-          <div class="lg-form-stack">
-            <div class="lg-field">
-              <label for="auditWeight">Ornament weight (g)</label>
-              <input type="number" id="auditWeight" class="calc-input" placeholder="e.g. 16.0" value="16.0" step="0.1" inputmode="decimal">
-            </div>
-            <div class="lg-field">
-              <label for="auditType">Design type</label>
-              <select id="auditType" class="calc-input">
-                <option value="plain">Plain Bangles / Chains (8%–12% VA)</option>
-                <option value="antique">Antique / Kundan (14%–18% VA)</option>
-                <option value="temple">Temple / Nakshi (16%–22% VA)</option>
-                <option value="coin">Coin / Bar (1%–3% VA)</option>
-              </select>
-            </div>
-            <div class="lg-field-row">
-              <div class="lg-field">
-                <label for="auditShopPrice">Shop bill (₹)</label>
-                <input type="number" id="auditShopPrice" class="calc-input" placeholder="e.g. 260000" value="256000" step="100" inputmode="numeric">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Shop Quote Details</h2></div>
+            <div class="form-stack">
+              <div class="field"><label for="auditWeight">Ornament weight (g)</label><input type="number" id="auditWeight" class="calc-input" value="16.0" step="0.1" inputmode="decimal"></div>
+              <div class="field">
+                <label for="auditType">Design type</label>
+                <select id="auditType" class="calc-input">
+                  <option value="plain">Plain Bangles / Chains (8%–12% VA)</option>
+                  <option value="antique">Antique / Kundan (14%–18% VA)</option>
+                  <option value="temple">Temple / Nakshi (16%–22% VA)</option>
+                  <option value="coin">Coin / Bar (1%–3% VA)</option>
+                </select>
               </div>
-              <div class="lg-field">
-                <label for="auditVaPct">Quoted VA (%)</label>
-                <input type="number" id="auditVaPct" class="calc-input" placeholder="e.g. 14.0" value="14.0" step="0.5" inputmode="decimal">
+              <div class="field-row">
+                <div class="field"><label for="auditShopPrice">Shop bill (₹)</label><input type="number" id="auditShopPrice" class="calc-input" value="256000" step="100" inputmode="numeric"></div>
+                <div class="field"><label for="auditVaPct">Quoted VA (%)</label><input type="number" id="auditVaPct" class="calc-input" value="14.0" step="0.5" inputmode="decimal"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="calc-card lg-unified-card">
-          <div class="lg-card-head">
-            <span class="card-label">Fair Price Breakdown</span>
-          </div>
-          <div class="lg-kv-list">
-            <div class="lg-kv-row"><span>Pure gold worth</span><b class="num" id="auditGoldVal">₹ 2,26,320</b></div>
-            <div class="lg-kv-row"><span>Fair making (VA)</span><b class="num" id="auditFairMaking">₹ 23,764</b></div>
-            <div class="lg-kv-row"><span>GST (3%) + hallmark</span><b class="num" id="auditGstFee">₹ 7,547</b></div>
-          </div>
-          <div class="lg-note" id="auditBargainTip">
-            Quoted price matches the official Chennai benchmark.
-          </div>
-        </div>
-      </div>
-
-      <!-- PANE 3: OLD GOLD MELT ESTIMATOR -->
-      <div class="lg-subpane" id="calcPaneMelt" data-subpane-group="calc">
-        <div class="lg-pane-hero" id="oldGoldMeltBlock">
-          <div class="lg-pane-hero-top">
-            <span class="lg-pane-hero-label">New Exchange Value</span>
-            <span class="lg-hero-chip">100% Swap</span>
-          </div>
-          <div class="lg-pane-hero-val num" id="meltExchangeVal">₹ 3,34,386</div>
-        </div>
-
-        <div class="calc-card lg-unified-card">
-          <div class="lg-card-head">
-            <span class="card-label">Old Gold Details</span>
-          </div>
-          <div class="lg-form-stack">
-            <div class="lg-field">
-              <label for="meltWeight">Gross weight (g)</label>
-              <input type="number" id="meltWeight" class="calc-input" placeholder="e.g. 24.0" value="24.0" step="0.1" inputmode="decimal">
+        <!-- PANE 3: MELT -->
+        <div class="subpane" id="calcPaneMelt" data-subpane-group="calc">
+          <div class="card" id="oldGoldMeltBlock">
+            <div class="card-head">
+              <h2 class="card-title">New Exchange Value</h2>
+              <span class="hero-chip">100% Swap</span>
             </div>
-            <div class="lg-field">
-              <label for="meltPurity">Hallmark purity</label>
-              <select id="meltPurity" class="calc-input">
-                <option value="916">22K 916 Hallmarked (91.6%)</option>
-                <option value="850">850 KDM / Traditional (85.0%)</option>
-                <option value="750">18K 750 Hallmarked (75.0%)</option>
-                <option value="999">24K 999 Coin / Bar (99.9%)</option>
-              </select>
+            <div class="pane-hero-val num" id="meltExchangeVal">—</div>
+            <div class="row-list" style="margin-top:12px;">
+              <div class="list-row"><span class="row-plain-label">Net pure gold</span><strong class="row-val" id="meltPureGrams">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Melt loss (1.5%)</span><strong class="row-val" id="meltLossGrams">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Immediate cash out</span><strong class="row-val" id="meltCashVal">—</strong></div>
+            </div>
+            <div class="note"><strong>Showroom tip:</strong> Exchanging old 22K for new 22K carries 0% melt deduction at reputable Chennai jewellers.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Old Gold Details</h2></div>
+            <div class="form-stack">
+              <div class="field"><label for="meltWeight">Gross weight (g)</label><input type="number" id="meltWeight" class="calc-input" value="24.0" step="0.1" inputmode="decimal"></div>
+              <div class="field">
+                <label for="meltPurity">Hallmark purity</label>
+                <select id="meltPurity" class="calc-input">
+                  <option value="916">22K 916 Hallmarked (91.6%)</option>
+                  <option value="850">850 KDM / Traditional (85.0%)</option>
+                  <option value="750">18K 750 Hallmarked (75.0%)</option>
+                  <option value="999">24K 999 Coin / Bar (99.9%)</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="calc-card lg-unified-card">
-          <div class="lg-card-head">
-            <span class="card-label">Valuation Breakdown</span>
-          </div>
-          <div class="lg-kv-list">
-            <div class="lg-kv-row"><span>Net pure gold</span><b class="num" id="meltPureGrams">23.64g (22K equiv)</b></div>
-            <div class="lg-kv-row"><span>Melt loss (1.5%)</span><b class="num" id="meltLossGrams">-0.36g</b></div>
-            <div class="lg-kv-row"><span>Immediate cash out</span><b class="num" id="meltCashVal">₹ 3,27,698</b></div>
-          </div>
-          <div class="lg-note">
-            <strong>Chennai trade practice:</strong> Exchanging old 22K for new 22K carries 0% melt deduction at reputable showrooms.
-          </div>
-        </div>
       </div>
-
     </section>
 
     <!-- ====================================================================
-         TAB 4: 💰 SCHEMES & PORTFOLIO TRACKER
+         TAB 4: VAULT & SCHEMES
          ==================================================================== -->
     <section class="view-page" id="view-schemes">
-      <!-- Segmented Sub-Tab Switcher (Mobile-First: 1 focused tool per screen) -->
-      <div class="lg-subtabs" role="tablist" aria-label="Schemes and vault tools" data-subtab-group="schemes">
-        <button class="lg-subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="schemesPaneCalc">Schemes</button>
-        <button class="lg-subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="schemesPaneVault">Vault</button>
-        <button class="lg-subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="schemesPaneAlerts">Alerts</button>
-      </div>
-
-      <!-- PANE 1: 11-MONTH JEWELLER SCHEME VS GOLD SIP -->
-      <div class="lg-subpane active" id="schemesPaneCalc" data-subpane-group="schemes">
-        <div class="lg-pane-hero">
-          <div class="lg-pane-hero-top">
-            <span class="lg-pane-hero-label">Effective XIRR</span>
-            <span class="meter-badge fair" id="schemeVerdictBadge">Weight Scheme Wins</span>
-          </div>
-          <div class="lg-pane-hero-val num" id="schemeXirrVal" style="color: var(--gold-primary);">38.3% p.a.</div>
-          <div class="lg-pane-hero-sub">Scheme gold: <strong id="schemeGoldGrams">7.78g</strong></div>
+      <div class="hero-band">
+        <div class="pane-kicker">
+          <span>Your Gold Vault</span>
+          <span class="hero-chip" id="portfolioHeaderSummary">0.0g tracked</span>
         </div>
+        <div class="pane-hero-val num" id="portTotalCurrent">₹ 0</div>
+        <div class="pane-hero-sub">Net return: <strong id="portNetProfit" class="profit-val">₹ 0 (0.0%)</strong> · <span id="portCagrText">—</span></div>
 
-        <div class="calc-card lg-unified-card">
-          <div class="lg-card-head">
-            <span class="card-label">Scheme Inputs</span>
-          </div>
-          <div class="lg-form-stack">
-            <div class="lg-field">
-              <label for="schemeMonthlyAmount">Monthly installment (₹)</label>
-              <input type="number" id="schemeMonthlyAmount" class="calc-input" placeholder="e.g. 10000" value="10000" step="1000" inputmode="numeric">
-            </div>
-            <div class="lg-field">
-              <label for="schemeJewellerProfile">Jeweller scheme model</label>
-              <select id="schemeJewellerProfile" class="calc-input">
-                <option value="grt">GRT Golden Eleven · Weight</option>
-                <option value="lalitha">Lalitha 11-Month · Weight</option>
-                <option value="tanishq">Tanishq Golden Harvest · Cash</option>
-                <option value="kalyan">Kalyan Dhanvarsha · Cash</option>
-              </select>
-            </div>
-            <div class="lg-field-row">
-              <div class="lg-field">
-                <label for="schemeVaPct">Jewellery VA (%)</label>
-                <input type="number" id="schemeVaPct" class="calc-input" placeholder="e.g. 14.0" value="14.0" step="0.5" inputmode="decimal">
-              </div>
-              <div class="lg-field">
-                <label for="schemeGrowthPct">Gold growth (%)</label>
-                <input type="number" id="schemeGrowthPct" class="calc-input" placeholder="e.g. 10.0" value="10.0" step="1" inputmode="decimal">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="calc-card lg-unified-card">
-          <div class="lg-card-head">
-            <span class="card-label">11-Month Breakdown</span>
-          </div>
-          <div class="lg-kv-list">
-            <div class="lg-kv-row"><span>Direct coin SIP</span><b class="num" id="schemeSipGrams">7.26g</b></div>
-            <div class="lg-kv-row"><span>Coin SIP XIRR</span><b class="num" id="schemeSipXirr">14.2% p.a.</b></div>
-            <div class="lg-kv-divider"></div>
-            <div class="lg-kv-row"><span>Total capital paid</span><b class="num" id="schemeTotalPaid">₹ 1,10,000 (11 mo)</b></div>
-            <div class="lg-kv-row"><span>Making charge savings</span><b class="num" id="schemeVaSavings" style="color: var(--good);">₹ 15,400</b></div>
-            <div class="lg-kv-row"><span>Parity breakeven rate</span><b class="num" id="schemeBreakevenRate">₹ 14,754/g</b></div>
-            <div class="lg-kv-row"><span>Advantage vs coin SIP</span><b class="num" id="schemeAdvantageGrams" style="color: var(--gold-primary);">+0.52g (+7.1%)</b></div>
-          </div>
-          <div class="lg-note" id="schemeVerdictTip">
-            <strong>Verdict:</strong> Weight-based schemes lock in gold each month while waiving making charges at maturity.
-          </div>
+        <div class="subtabs" role="tablist" aria-label="Vault and scheme tools" data-subtab-group="schemes">
+          <button class="subtab-btn active" type="button" role="tab" aria-selected="true" data-subtab-target="schemesPaneVault">Vault</button>
+          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="schemesPaneCalc">Schemes</button>
+          <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-subtab-target="schemesPaneAlerts">Alerts</button>
         </div>
       </div>
 
-      <!-- PANE 2: PERSONAL GOLD VAULT / PORTFOLIO LEDGER -->
-      <div class="lg-subpane" id="schemesPaneVault" data-subpane-group="schemes">
-        <div class="lg-pane-hero" id="portfolioBlock">
-          <div class="lg-pane-hero-top">
-            <span class="lg-pane-hero-label">Current Value</span>
-            <span class="lg-hero-chip" id="portfolioHeaderSummary">0.0g tracked</span>
-          </div>
-          <div class="lg-pane-hero-val num" id="portTotalCurrent">₹ 0</div>
-          <div class="lg-pane-hero-sub">Net return: <strong id="portNetProfit" class="profit-val">₹ 0 (0.0%)</strong> · <span id="portCagrText">—</span></div>
-        </div>
-
-        <div class="calc-card lg-unified-card">
-          <div class="lg-card-head">
-            <span class="card-label" data-i18n="portfolio.title">Holdings Summary</span>
-          </div>
-          <div class="lg-kv-list">
-            <div class="lg-kv-row">
-              <span>Total gold</span>
-              <div class="lg-kv-stack">
-                <strong id="portTotalGrams">0.00g</strong>
-                <small id="portTotalSov">0.00 Sovereigns</small>
+      <div class="content-stack">
+        <!-- PANE 1: VAULT (GPay-style transaction list!) -->
+        <div class="subpane active" id="schemesPaneVault" data-subpane-group="schemes">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title" data-i18n="portfolio.title">Holdings Summary</h2></div>
+            <div class="row-list">
+              <div class="list-row">
+                <span class="row-plain-label">Total gold</span>
+                <div class="row-end"><strong class="row-val" id="portTotalGrams">0.00g</strong><small id="portTotalSov">0.00 Sovereigns</small></div>
               </div>
-            </div>
-            <div class="lg-kv-row">
-              <span>Invested cost</span>
-              <div class="lg-kv-stack">
-                <strong id="portTotalInvested">₹ 0</strong>
-                <small id="portAvgBuyRate">₹ 0/g avg</small>
+              <div class="list-row">
+                <span class="row-plain-label">Invested cost</span>
+                <div class="row-end"><strong class="row-val" id="portTotalInvested">₹ 0</strong><small id="portAvgBuyRate">₹ 0/g avg</small></div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Collapsed Add Lot Drawer (keeps holdings visible immediately) -->
-        <details class="lg-drawer lg-drawer-compact" id="portAddDrawer" style="margin-bottom: 10px;">
-          <summary>
-            <span>+ Add Gold Purchase Lot</span>
-            <span class="lg-drawer-chevron">▸</span>
-          </summary>
-          <div class="lg-drawer-body">
-            <div class="lg-form-stack">
-              <div class="lg-field">
-                <label for="portDate">Purchase date</label>
-                <input class="calc-input" type="date" id="portDate">
+          <details class="drawer" id="portAddDrawer">
+            <summary>
+              <span>+ Add gold purchase lot</span>
+              <span class="drawer-chev">▸</span>
+            </summary>
+            <div class="drawer-body form-stack">
+              <div class="field"><label for="portDate">Purchase date</label><input class="calc-input" type="date" id="portDate"></div>
+              <div class="field-row">
+                <div class="field"><label for="portWeight">Weight (g)</label><input class="calc-input" type="number" id="portWeight" value="8" step="0.01" inputmode="decimal"></div>
+                <div class="field"><label for="portRate">Buy rate / g (₹)</label><input class="calc-input" type="number" id="portRate" placeholder="e.g. 11665" step="10" inputmode="numeric"></div>
               </div>
-              <div class="lg-field-row">
-                <div class="lg-field">
-                  <label for="portWeight">Weight (g)</label>
-                  <input class="calc-input" type="number" id="portWeight" value="8" step="0.01" inputmode="decimal">
-                </div>
-                <div class="lg-field">
-                  <label for="portRate">Buy rate / g (₹)</label>
-                  <input class="calc-input" type="number" id="portRate" placeholder="e.g. 14145" step="10" inputmode="numeric">
-                </div>
-              </div>
-              <div class="lg-field">
-                <label for="portNote">Label / occasion</label>
-                <input class="calc-input" type="text" id="portNote" placeholder="e.g. Akshaya Tritiya">
-              </div>
-              <div class="chip-container" id="portWeightChips" style="margin: 0;">
+              <div class="field"><label for="portNote">Label / occasion</label><input class="calc-input" type="text" id="portNote" placeholder="e.g. Akshaya Tritiya"></div>
+              <div class="chip-strip" id="portWeightChips">
                 <button class="chip" data-val="1" type="button">1g</button>
                 <button class="chip" data-val="4" type="button">4g</button>
                 <button class="chip active" data-val="8" type="button">8g · 1 Sov</button>
                 <button class="chip" data-val="16" type="button">16g · 2 Sov</button>
                 <button class="chip" data-val="32" type="button">32g · 4 Sov</button>
               </div>
-              <button class="btn-gold" id="portAddBtn" type="button" style="width:100%; min-height:46px;">+ Save to Portfolio</button>
+              <button class="btn-gold" id="portAddBtn" type="button">Save to Vault</button>
+            </div>
+          </details>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Purchase Lots</h2></div>
+            <div class="port-table-wrap">
+              <table class="port-table">
+                <thead><tr><th>Date &amp; Label</th><th>Weight</th><th>Buy Rate</th><th>Current Val</th><th>P&amp;L</th><th></th></tr></thead>
+                <tbody id="portBody">
+                  <tr class="port-empty-row"><td colspan="6">No purchases saved yet. Tap "+ Add gold purchase lot" above!</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
-        </details>
 
-        <!-- Collapsed Backup Drawer -->
-        <details class="lg-drawer lg-drawer-compact" style="margin-bottom: 12px;">
-          <summary>
-            <span>Backup &amp; Restore</span>
-            <span class="lg-drawer-chevron">▸</span>
-          </summary>
-          <div class="lg-drawer-body">
-            <div class="portfolio-backup-tools" aria-label="Portfolio backup tools" style="margin:0;">
-              <span data-i18n="portfolio.local">Holdings stay on this device. Import adds new lots; it never replaces existing ones.</span>
-              <button type="button" class="chip" id="exportPortfolio" data-i18n="portfolio.export">Export backup</button>
-              <label class="chip" for="importPortfolioFile" data-i18n="portfolio.import">Import backup</label>
-              <input id="importPortfolioFile" type="file" accept="application/json,.json" hidden>
+          <details class="drawer">
+            <summary>
+              <span>Backup &amp; restore</span>
+              <span class="drawer-chev">▸</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="portfolio-backup-tools" aria-label="Portfolio backup tools">
+                <span data-i18n="portfolio.local">Holdings stay on this device. Import adds new lots; it never replaces existing ones.</span>
+                <button type="button" class="chip" id="exportPortfolio" data-i18n="portfolio.export">Export backup</button>
+                <label class="chip" for="importPortfolioFile" data-i18n="portfolio.import">Import backup</label>
+                <input id="importPortfolioFile" type="file" accept="application/json,.json" hidden>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PANE 2: SCHEMES -->
+        <div class="subpane" id="schemesPaneCalc" data-subpane-group="schemes">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">11-Month Effective XIRR</h2>
+              <span class="meter-badge fair" id="schemeVerdictBadge">Weight Scheme Wins</span>
+            </div>
+            <div class="pane-hero-val num" id="schemeXirrVal" style="color:var(--gold);">—</div>
+            <div class="pane-hero-sub">Scheme gold: <strong id="schemeGoldGrams">—</strong></div>
+            <div class="row-list" style="margin-top:12px;">
+              <div class="list-row"><span class="row-plain-label">Direct coin SIP</span><strong class="row-val" id="schemeSipGrams">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Coin SIP XIRR</span><strong class="row-val" id="schemeSipXirr">—</strong></div>
+              <div class="row-divider"></div>
+              <div class="list-row"><span class="row-plain-label">Total capital paid</span><strong class="row-val" id="schemeTotalPaid">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Making charge savings</span><strong class="row-val up" id="schemeVaSavings">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Parity breakeven rate</span><strong class="row-val" id="schemeBreakevenRate">—</strong></div>
+              <div class="list-row"><span class="row-plain-label">Advantage vs coin SIP</span><strong class="row-val" id="schemeAdvantageGrams" style="color:var(--gold);">—</strong></div>
+            </div>
+            <div class="note" id="schemeVerdictTip">Weight-based schemes lock gold monthly while waiving making charges at maturity.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Scheme Inputs</h2></div>
+            <div class="form-stack">
+              <div class="field"><label for="schemeMonthlyAmount">Monthly installment (₹)</label><input type="number" id="schemeMonthlyAmount" class="calc-input" value="10000" step="1000" inputmode="numeric"></div>
+              <div class="field">
+                <label for="schemeJewellerProfile">Jeweller scheme model</label>
+                <select id="schemeJewellerProfile" class="calc-input">
+                  <option value="grt">GRT Golden Eleven · Weight</option>
+                  <option value="lalitha">Lalitha 11-Month · Weight</option>
+                  <option value="tanishq">Tanishq Golden Harvest · Cash</option>
+                  <option value="kalyan">Kalyan Dhanvarsha · Cash</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="schemeVaPct">Jewellery VA (%)</label><input type="number" id="schemeVaPct" class="calc-input" value="14.0" step="0.5" inputmode="decimal"></div>
+                <div class="field"><label for="schemeGrowthPct">Gold growth (%)</label><input type="number" id="schemeGrowthPct" class="calc-input" value="10.0" step="1" inputmode="decimal"></div>
+              </div>
             </div>
           </div>
-        </details>
+        </div>
 
-        <!-- Portfolio Table (Desktop) / Uniform Mobile Lot Cards (<=640px) -->
-        <div class="port-table-wrap">
-          <table class="port-table">
-            <thead>
-              <tr>
-                <th>Date &amp; Label</th>
-                <th>Weight</th>
-                <th>Buy Rate</th>
-                <th>Current Val</th>
-                <th>P&amp;L</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="portBody">
-              <tr class="port-empty-row"><td colspan="6" style="text-align:center; padding:16px 0; color:var(--ink-muted);">No purchases saved yet. Tap "+ Add Gold Purchase Lot" above!</td></tr>
-            </tbody>
-          </table>
+        <!-- PANE 3: ALERTS -->
+        <div class="subpane" id="schemesPaneAlerts" data-subpane-group="schemes">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Target Price Alarm</h2>
+              <span class="hero-chip">Coin Chime</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-secondary);margin-bottom:14px;">Set a target price per gram. We check the latest fix and ring an acoustic chime with vibration when reached.</p>
+            <div class="form-stack">
+              <div class="field"><label for="targetRateInput">Target rate per gram (₹)</label><input class="calc-input" type="number" id="targetRateInput" placeholder="e.g. 11500" step="50" inputmode="numeric"></div>
+              <button class="btn-gold" id="setAlarmBtn" type="button">Set Price Alarm</button>
+            </div>
+            <div id="activeAlarmStatus" class="alarm-status"></div>
+          </div>
         </div>
       </div>
-
-      <!-- PANE 3: TARGET PRICE ALERTS -->
-      <div class="lg-subpane" id="schemesPaneAlerts" data-subpane-group="schemes">
-        <div class="target-card">
-          <div class="target-header">
-            <span class="target-title">Target Price Alarm Watchdog</span>
-            <span class="status-indicator" style="font-size: 11px;">Acoustic Chime Alert</span>
-          </div>
-          <p style="font-size: var(--fs-xs); color: var(--ink-secondary); margin-bottom: 10px;">
-            Set a dip-buying or profit-booking target price. The terminal checks the latest available fix and fires physical acoustic coin chimes and haptic vibrations when triggered.
-          </p>
-          <div class="target-input-row">
-            <input class="calc-input" type="number" id="targetRateInput" placeholder="Target rate e.g. 14000" step="50" inputmode="numeric">
-            <button class="btn-gold" id="setAlarmBtn" type="button" style="white-space: nowrap;">Set Alarm</button>
-          </div>
-          <div id="activeAlarmStatus" style="font-size: var(--fs-2xs); color: var(--gold-primary); font-weight: 600; margin-top: 6px;"></div>
-        </div>
-      </div>
-
     </section>
 
+    <div class="build-meta" aria-label="App version">Chennai 22K Next · v48</div>
   </main>
 
-  <!-- Modal Bottom Sheet: Target Price Alarm Watchdog -->
+  <!-- Shared Modal Backdrop -->
   <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+  <!-- Target Price Alarm Bottom Sheet -->
   <div class="modal-sheet" id="alarmSheet" role="dialog" aria-modal="true" aria-labelledby="alarmSheetTitle" aria-describedby="alarmSheetDescription" aria-hidden="true" inert>
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3 class="sheet-title" id="alarmSheetTitle">Target Price Alarm Watchdog</h3>
+      <h3 class="sheet-title" id="alarmSheetTitle">Target Price Alarm</h3>
       <button class="sheet-close-btn" id="closeAlarmBtn" type="button" aria-label="Close">✕</button>
     </div>
-    <p id="alarmSheetDescription" style="font-size: var(--fs-xs); color: var(--ink-secondary); margin-bottom: 14px;">
-      Set an intraday price alert. The terminal will monitor the latest available MJDMA fixes and ring an acoustic chime when your target is achieved.
-    </p>
-
-    <div class="calc-input-group">
-      <label class="calc-label" for="modalTargetRateInput">Target Price (₹ per gram)</label>
-      <input class="calc-input" type="number" id="modalTargetRateInput" placeholder="e.g. 14000" step="50" inputmode="numeric">
+    <p id="alarmSheetDescription" class="sheet-desc">Set a dip-buying or target rate per gram. We ring an acoustic coin chime when the verified rate hits your target.</p>
+    <div class="form-stack">
+      <div class="field">
+        <label for="modalTargetRateInput">Target Price (₹ per gram)</label>
+        <input class="calc-input" type="number" id="modalTargetRateInput" placeholder="e.g. 11500" step="50" inputmode="numeric">
+      </div>
+      <button class="btn-primary" id="modalSetAlarmBtn" type="button">Activate Alarm</button>
     </div>
-
-    <button class="btn-primary" id="modalSetAlarmBtn" type="button">Activate Watchdog Alarm</button>
   </div>
 
-  <!-- Modal Bottom Sheet: Quick Actions (OnePlus 13R one-thumb reach) -->
-  <div class="modal-sheet" id="quickActionsSheet" role="dialog" aria-modal="true" aria-labelledby="quickActionsTitle" aria-hidden="true" inert>
+  <!-- Settings & More Bottom Sheet (keeps top bar uncluttered!) -->
+  <div class="modal-sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsSheetTitle" aria-hidden="true" inert>
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3 class="sheet-title" id="quickActionsTitle">Quick Actions</h3>
-      <button class="sheet-close-btn" id="closeQuickActionsBtn" type="button" aria-label="Close">✕</button>
+      <h3 class="sheet-title" id="settingsSheetTitle">Options</h3>
+      <button class="sheet-close-btn" id="closeSettingsBtn" type="button" aria-label="Close">✕</button>
     </div>
-    <div class="quick-actions-grid">
-      <button class="quick-action-tile" type="button" data-quick-action="calc">
-        <strong>Showroom Bill</strong>
-        <small>Live VA &amp; 3% GST</small>
+    <div class="row-list">
+      <button class="list-row" id="refreshPriceBtn" type="button">
+        <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span><div class="row-text"><strong>Refresh rate</strong><small>Check latest Chennai MJDMA fix</small></div></div>
+        <span class="chev">›</span>
       </button>
-      <button class="quick-action-tile" type="button" data-quick-action="alert">
-        <strong>Price Alert</strong>
-        <small>Dip threshold watchdog</small>
+      <button class="list-row" id="themeToggleBtn" type="button">
+        <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div class="row-text"><strong>Appearance</strong><small>Switch Dark / Light mode</small></div></div>
+        <span class="chev">›</span>
       </button>
-      <button class="quick-action-tile" type="button" data-quick-action="share">
-        <strong>Share Quote</strong>
-        <small>High-DPI snapshot card</small>
+      <button class="list-row" id="languageToggle" type="button">
+        <div class="row-leading"><span class="row-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><div class="row-text"><strong>Language</strong><small>English / தமிழ்</small></div></div>
+        <span class="hero-chip" id="langToggleLabel">தமிழ்</span>
       </button>
-      <button class="quick-action-tile" type="button" data-quick-action="chime">
-        <strong>22K Coin Chime</strong>
-        <small>5420Hz Au resonance</small>
+      <button class="list-row" id="settingsChimeBtn" type="button">
+        <div class="row-leading"><span class="row-ico is-good" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><div class="row-text"><strong>22K Coin Chime</strong><small>Test 5420Hz resonance chime</small></div></div>
+        <span class="chev">›</span>
       </button>
     </div>
   </div>
 
-  <!-- Floating Liquid Glass Bottom Navigation Dock -->
+  <!-- Grounded Native Android Bottom Navigation (NO + orb!) -->
   <nav class="bottom-dock" aria-label="Main Navigation">
-    <button class="tab-btn active" data-tab="market" type="button" aria-controls="view-market" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span data-i18n="nav.market">Market</span>
-    </button>
-    <button class="tab-btn" data-tab="analytics" type="button" aria-controls="view-analytics">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      <span data-i18n="nav.analytics">Analytics</span>
-    </button>
-    <button class="tab-btn" data-tab="calc" type="button" aria-controls="view-calc">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
-      <span data-i18n="nav.calculator">Calculator</span>
-    </button>
-    <button class="tab-btn" data-tab="schemes" type="button" aria-controls="view-schemes">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>
-      <span data-i18n="nav.schemes">Schemes</span>
-    </button>
+    <div class="bottom-dock-inner">
+      <button class="tab-btn active" data-tab="market" type="button" aria-controls="view-market" aria-current="page">
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span data-i18n="nav.market">Home</span>
+      </button>
+      <button class="tab-btn" data-tab="analytics" type="button" aria-controls="view-analytics">
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </span>
+        <span data-i18n="nav.analytics">Trends</span>
+      </button>
+      <button class="tab-btn" data-tab="calc" type="button" aria-controls="view-calc">
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg>
+        </span>
+        <span data-i18n="nav.calculator">Calc</span>
+      </button>
+      <button class="tab-btn" data-tab="schemes" type="button" aria-controls="view-schemes">
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9h-4.5a2 2 0 1 0 0 4h3a2 2 0 1 1 0 4H9"/><line x1="12" y1="7" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="17"/></svg>
+        </span>
+        <span data-i18n="nav.schemes">Vault</span>
+      </button>
+    </div>
   </nav>
-  <button class="quick-orb" id="quickActionsOrb" type="button" aria-label="Open Quick Actions" aria-controls="quickActionsSheet" aria-expanded="false">+</button>
 
-  <!-- Keep tab navigation usable if an optional app bundle fails to load. -->
+  <!-- Fallback tab switch before app.js boots -->
   <script>
     document.querySelector(".bottom-dock")?.addEventListener("click", event => {
       if (document.documentElement.dataset.appReady === "true") return;
@@ -1125,19 +897,17 @@
     }, true);
   </script>
 
-  <div class="lg-build-meta" aria-label="App version">Chennai 22K Next · v47</div>
-
   <!-- Modular Scripts -->
-  <script src="js/audio-chimes.js?v=47"></script>
-  <script src="js/ml-engine.js?v=47"></script>
-  <script src="js/quant-risk.js?v=47"></script>
-  <script src="js/scheme-optimizer.js?v=47"></script>
-  <script src="js/share-cards.js?v=47"></script>
-  <script src="js/local-tools.js?v=47"></script>
-  <script src="js/live-price-config.js?v=47"></script>
-  <script src="js/app.js?v=47"></script>
+  <script src="js/audio-chimes.js?v=48"></script>
+  <script src="js/ml-engine.js?v=48"></script>
+  <script src="js/quant-risk.js?v=48"></script>
+  <script src="js/scheme-optimizer.js?v=48"></script>
+  <script src="js/share-cards.js?v=48"></script>
+  <script src="js/local-tools.js?v=48"></script>
+  <script src="js/live-price-config.js?v=48"></script>
+  <script src="js/app.js?v=48"></script>
 
-  <!-- Service Worker Registration (instant updates, no stale PWA cache) -->
+  <!-- Service Worker Registration (instant updates) -->
   <script>
     if ('serviceWorker' in navigator) {
       let swRefreshing = false;

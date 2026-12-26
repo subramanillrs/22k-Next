@@ -34,9 +34,9 @@ assert.match(appJs, /priceFreshnessNote/);
 assert.match(appJs, /Previous close · market rate dated/);
 assert.match(appJs, /Showing the last confirmed rate dated/);
 assert.match(indexHtml, /id="priceFreshnessNote" role="status" aria-live="polite"/);
-const upgradeCss = await readFile(new URL("../css/upgrade.css", import.meta.url), "utf8");
-assert.match(upgradeCss, /\.tab-btn\s*\{[^}]*min-width:\s*0;[^}]*flex:\s*1 1 0;/s, "mobile dock items must be allowed to shrink evenly");
-assert.match(upgradeCss, /\.tab-btn::before\s*\{\s*pointer-events:\s*none;/, "selection decoration must not intercept mobile taps");
+const appCss = await readFile(new URL("../css/app.css", import.meta.url), "utf8");
+assert.match(appCss, /\.tab-btn\s*\{[^}]*min-width:\s*0;[^}]*flex:\s*1 1 0;/s, "mobile dock items must be allowed to shrink evenly");
+assert.match(appCss, /\.tab-btn::before\s*\{\s*pointer-events:\s*none;/, "selection decoration must not intercept mobile taps");
 const navTargets = [...indexHtml.matchAll(/<button class="tab-btn[^\"]*" data-tab="([^"]+)"[^>]*aria-controls="([^"]+)"/g)];
 assert.equal(navTargets.length, 4, "all four primary tabs must remain available");
 for (const [, tab, panel] of navTargets) {

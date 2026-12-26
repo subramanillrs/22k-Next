@@ -42,7 +42,8 @@
   }
 
   function formatMoney(n) {
-    return "₹ " + Math.round(Number(n) || 0).toLocaleString("en-IN");
+    const val = Math.round(Number(n) || 0);
+    return (val < 0 ? "-₹ " : "₹ ") + Math.abs(val).toLocaleString("en-IN");
   }
 
   function dateText(dStr) {
@@ -101,56 +102,79 @@
     return String(value == null ? "" : value).replace(/[&<>\"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch]);
   }
 
+  let toastTimer = null;
   function showToast(msg) {
     let t = $("globalToast");
     if (!t) {
       t = document.createElement("div");
       t.id = "globalToast";
+      t.className = "app-toast";
       t.setAttribute("role", "status");
       t.setAttribute("aria-live", "polite");
       t.setAttribute("aria-atomic", "true");
-      t.style.cssText = "position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--surface-raised);color:var(--ink-primary);border:1px solid var(--border-strong);padding:8px 18px;border-radius:var(--r-full);box-shadow:var(--shadow-lg);font-size:var(--fs-xs);font-weight:700;z-index:9999;transition:all 0.3s;opacity:0;pointer-events:none;";
       document.body.appendChild(t);
     }
     t.textContent = msg;
-    t.style.opacity = "1";
-    t.style.transform = "translateX(-50%) translateY(0)";
-    setTimeout(() => {
-      t.style.opacity = "0";
-      t.style.transform = "translateX(-50%) translateY(-10px)";
-    }, 2500);
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.remove("show");
+    }, 2200);
   }
 
   // ==========================================================================
-  // 1. THEME TOGGLE (Daylight Grid 'light' <-> Night 'oled')
+  // 1. THEME TOGGLE & LIVE MARKET MOOD ('oled' Dark AMOLED <-> 'light')
   // ==========================================================================
-  function initTheme() {
-    const root = document.documentElement;
+  function syncMetaThemeColor() {
     const metaLight = document.querySelector('meta[name="theme-color"][media*="light"]');
     const metaDark = document.querySelector('meta[name="theme-color"][media*="dark"]');
+    const active = state.theme === "light" ? "light" : "oled";
+    const mood = state.mood || "mood-flat";
+    const palette = {
+      oled: { "mood-up": "#072922", "mood-flat": "#1b1f27", "mood-down": "#2d1419" },
+      light: { "mood-up": "#d1f2e6", "mood-flat": "#eef0f4", "mood-down": "#fce0e5" }
+    };
+    const color = (palette[active] && palette[active][mood]) || palette[active]["mood-flat"];
+    if (metaLight) metaLight.setAttribute("content", color);
+    if (metaDark) metaDark.setAttribute("content", color);
+  }
+
+  function applyMarketMood(chg) {
+    const root = document.documentElement;
+    const n = Number(chg) || 0;
+    const mood = n > 0 ? "mood-up" : (n < 0 ? "mood-down" : "mood-flat");
+    root.classList.remove("mood-up", "mood-flat", "mood-down");
+    root.classList.add(mood);
+    state.mood = mood;
+    syncMetaThemeColor();
+  }
+
+  function initTheme() {
+    const root = document.documentElement;
+    if (!root.classList.contains("mood-up") && !root.classList.contains("mood-down")) {
+      root.classList.add("mood-flat");
+      state.mood = "mood-flat";
+    }
 
     function applyTheme(theme) {
-      const active = (theme === "oled" || theme === "dark") ? "oled" : "light";
+      const active = (theme === "light") ? "light" : "oled";
       root.setAttribute("data-theme", active);
       state.theme = active;
       try { localStorage.setItem("gold_theme_next", active); } catch (_) {}
-
-      const color = active === "oled" ? "#04060a" : "#f2f5fb";
-      if (metaLight) metaLight.setAttribute("content", color);
-      if (metaDark) metaDark.setAttribute("content", color);
+      syncMetaThemeColor();
 
       renderInteractiveChart();
       renderHomeChart();
       return active;
     }
 
-    let saved = "light";
+    let saved = "oled";
     try {
       const visualVersion = localStorage.getItem("gold_theme_next_visual");
-      saved = visualVersion === "liquid-glass-13r-v1"
-        ? (localStorage.getItem("gold_theme_next") || "light")
-        : "light";
-      localStorage.setItem("gold_theme_next_visual", "liquid-glass-13r-v1");
+      saved = visualVersion === "live-mood-13r-v48"
+        ? (localStorage.getItem("gold_theme_next") || "oled")
+        : "oled";
+      localStorage.setItem("gold_theme_next_visual", "live-mood-13r-v48");
     } catch (_) {}
     applyTheme(saved);
 
@@ -158,10 +182,10 @@
     if (btn) {
       btn.onclick = () => {
         if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(10);
-        const current = root.getAttribute("data-theme") || "light";
-        const next = (current === "oled" || current === "dark") ? "light" : "oled";
+        const current = root.getAttribute("data-theme") || "oled";
+        const next = current === "light" ? "oled" : "light";
         applyTheme(next);
-        showToast(next === "light" ? "Day Liquid Glass" : "AMOLED Night Glass");
+        showToast(next === "light" ? "Light Mode" : "Dark AMOLED Mode");
       };
     }
   }
@@ -173,10 +197,13 @@
     if (!isValidGoldRate(r22)) return;
     const weight = [1, 8, 10].includes(Number(state.heroWeight)) ? Number(state.heroWeight) : 8;
     const chg = Number(src.change || 0);
+    applyMarketMood(chg);
+    renderHomeChart();
+
     const labelMap = {
-      1: "One gram, 22K benchmark",
-      8: "One sovereign, eight grams",
-      10: "Ten grams, 22K benchmark"
+      1: "1g · 22K Hallmark",
+      8: "1 Sovereign · 8g Hallmark",
+      10: "10g · 22K Hallmark"
     };
     const subLabelMap = {
       1: "One sovereign (8g)",
@@ -184,22 +211,24 @@
       10: "Rate per gram"
     };
     if ($("heroWeightLabel")) $("heroWeightLabel").textContent = labelMap[weight];
-    if ($("hero8Price")) $("hero8Price").textContent = formatMoney(Math.round(r22 * weight));
+    if ($("hero8Price")) $("hero8Price").textContent = "₹" + Math.round(r22 * weight).toLocaleString("en-IN");
     if ($("heroSubRateLabel")) $("heroSubRateLabel").textContent = subLabelMap[weight];
     if ($("hero1Rate")) {
       $("hero1Rate").textContent = weight === 1
-        ? formatMoney(Math.round(r22 * 8)) + "/8g"
-        : formatMoney(r22) + "/g";
+        ? "₹" + Math.round(r22 * 8).toLocaleString("en-IN") + "/8g"
+        : "₹" + r22.toLocaleString("en-IN") + "/g";
     }
     const badgeEl = $("heroChangeBadge");
+    const pillEl = $("heroDeltaPill");
+    const d = Math.round(chg * weight);
+    const todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+    const dateStr = String(src.date || "").slice(0, 10);
+    const suffix = dateStr && dateStr === todayKey ? "today" : "vs prev";
+    const dFmt = Math.abs(d).toLocaleString("en-IN");
+    const tone = chg > 0 ? "up" : (chg < 0 ? "down" : "same");
+    if (pillEl) pillEl.className = "delta-pill " + tone;
     if (badgeEl) {
-      const d = Math.round(chg * weight);
-      const todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-      const dateStr = String(src.date || "").slice(0, 10);
-      const suffix = dateStr && dateStr === todayKey ? "Today" : "vs prev fix";
-      const dFmt = Math.abs(d).toLocaleString("en-IN");
-      badgeEl.className = "change-badge " + (chg > 0 ? "up" : (chg < 0 ? "down" : "same"));
-      badgeEl.textContent = chg > 0 ? `▲ +₹ ${dFmt} ${suffix}` : (chg < 0 ? `▼ -₹ ${dFmt} ${suffix}` : "No change");
+      badgeEl.textContent = chg > 0 ? `▲ +₹${dFmt} ${suffix}` : (chg < 0 ? `▼ -₹${dFmt} ${suffix}` : "● Unchanged");
     }
   }
 
@@ -628,7 +657,7 @@
     if (!label) return;
     const setNote = (tone, message) => {
       if (!note) return;
-      note.className = `price-freshness-note ${tone}`;
+      note.className = `hero-sub-status price-freshness-note ${tone}`;
       note.textContent = message;
     };
     const live = state.live;
@@ -1114,7 +1143,7 @@
     if (!rate) {
       if ($("weightField")) $("weightField").style.display = mode === "value" ? "flex" : "none";
       if ($("budgetField")) $("budgetField").style.display = mode !== "value" ? "flex" : "none";
-      if ($("weightChipsGroup")) $("weightChipsGroup").style.display = mode === "value" ? "flex" : "none";
+      if ($("weightChipsGroup")) $("weightChipsGroup").style.display = mode === "value" ? "block" : "none";
       ["receiptBase", "receiptMaking", "receiptGst", "receiptFee", "receiptOldGold", "calcResult", "liveCalcTotal"].forEach(id => {
         if ($(id)) $(id).textContent = "—";
       });
@@ -1135,7 +1164,7 @@
     if (mode === "value") {
       if ($("weightField")) $("weightField").style.display = "flex";
       if ($("budgetField")) $("budgetField").style.display = "none";
-      if ($("weightChipsGroup")) $("weightChipsGroup").style.display = "flex";
+      if ($("weightChipsGroup")) $("weightChipsGroup").style.display = "block";
 
       const goldVal = Math.round(rate * weight);
       const makeAmt = Math.round(goldVal * (makingPct / 100));
@@ -1328,7 +1357,9 @@
         el.setAttribute("placeholder", translated(el.dataset.i18nPlaceholder, el.dataset.enPlaceholder));
       });
       if (button) {
-        button.textContent = state.language === "ta" ? "English" : "தமிழ்";
+        const labelEl = $("langToggleLabel");
+        if (labelEl) labelEl.textContent = state.language === "ta" ? "English" : "தமிழ்";
+        else button.textContent = state.language === "ta" ? "English" : "தமிழ்";
         button.setAttribute("aria-label", state.language === "ta" ? "Switch to English" : "தமிழுக்கு மாற்று");
         button.title = button.getAttribute("aria-label");
       }
@@ -1898,7 +1929,7 @@
 
     const background = [
       document.querySelector(".masthead"),
-      $("views-viewport"),
+      document.querySelector(".views-viewport"),
       document.querySelector(".bottom-dock")
     ].filter(Boolean);
     let isOpen = false;
@@ -2059,64 +2090,62 @@
     }
   }
 
-  function initQuickActions() {
-    const orb = $("quickActionsOrb");
-    const sheet = $("quickActionsSheet");
-    const closeBtn = $("closeQuickActionsBtn");
+  function initSettingsSheet() {
+    const openBtn = $("openSettingsBtn");
+    const sheet = $("settingsSheet");
+    const closeBtn = $("closeSettingsBtn");
     const backdrop = $("sheetBackdrop");
-    if (!orb || !sheet) return;
+    if (!openBtn || !sheet) return;
 
-    const closeQuick = () => {
+    const closeSettings = () => {
       sheet.classList.remove("active");
       sheet.inert = true;
       sheet.setAttribute("aria-hidden", "true");
-      orb.setAttribute("aria-expanded", "false");
+      openBtn.setAttribute("aria-expanded", "false");
       if (backdrop && !($("alarmSheet") && $("alarmSheet").classList.contains("active"))) {
         backdrop.classList.remove("active");
       }
     };
 
-    const openQuick = () => {
+    const openSettings = () => {
       if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(8);
       if (backdrop) backdrop.classList.add("active");
       sheet.inert = false;
       sheet.setAttribute("aria-hidden", "false");
       sheet.classList.add("active");
-      orb.setAttribute("aria-expanded", "true");
+      openBtn.setAttribute("aria-expanded", "true");
       if (closeBtn) closeBtn.focus();
     };
 
-    orb.addEventListener("click", () => {
-      if (sheet.classList.contains("active")) closeQuick();
-      else openQuick();
+    openBtn.addEventListener("click", () => {
+      if (sheet.classList.contains("active")) closeSettings();
+      else openSettings();
     });
-    if (closeBtn) closeBtn.addEventListener("click", closeQuick);
+    if (closeBtn) closeBtn.addEventListener("click", closeSettings);
     if (backdrop) backdrop.addEventListener("click", () => {
-      if (sheet.classList.contains("active")) closeQuick();
+      if (sheet.classList.contains("active")) closeSettings();
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && sheet.classList.contains("active")) closeQuick();
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && sheet.classList.contains("active")) closeSettings();
     });
-
-    sheet.querySelectorAll("[data-quick-action]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const action = btn.getAttribute("data-quick-action");
-        closeQuick();
-        if (action === "calc") {
-          const calcTab = document.querySelector('.tab-btn[data-tab="calc"]');
-          if (calcTab) calcTab.click();
-        } else if (action === "alert") {
-          const alarmBtn = $("openAlarmBtn");
-          if (alarmBtn) alarmBtn.click();
-        } else if (action === "share") {
-          const shareBtn = $("shareSnapshotBtn");
-          if (shareBtn) shareBtn.click();
-        } else if (action === "chime") {
-          const badge = $("brandBadge");
-          if (badge) badge.click();
-        }
+    const chimeBtn = $("settingsChimeBtn");
+    if (chimeBtn) {
+      chimeBtn.addEventListener("click", () => {
+        closeSettings();
+        const badge = $("brandBadge");
+        if (badge) badge.click();
       });
-    });
+    }
+    const refreshBtn = $("refreshPriceBtn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", () => closeSettings());
+    }
+    const masthead = $("masthead");
+    if (masthead) {
+      const onScroll = () => masthead.classList.toggle("is-scrolled", window.scrollY > 18);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
   }
 
   // ==========================================================================
@@ -2198,7 +2227,7 @@
     boot("portfolio backup", initPortfolioBackup);
     boot("price watchdog", initTargetWatchdog);
     boot("sharing", initShareButtons);
-    boot("quick actions", initQuickActions);
+    boot("settings sheet", initSettingsSheet);
     boot("home mobile UI", initHomeMobileUI);
     boot("weight slider", initWeightSlider);
     boot("subtabs", initSubTabs);
@@ -2268,15 +2297,39 @@
     const min = Math.min(...rates);
     const max = Math.max(...rates);
     const span = Math.max(1, max - min);
-    const W = 340, H = 108, pad = 10;
+    const W = 400, H = 118, padX = 10, padY = 14;
     const coords = pts.map((p, i) => [
-      pad + (i / (pts.length - 1)) * (W - pad * 2),
-      pad + (1 - (p.rate - min) / span) * (H - pad * 2)
+      padX + (i / (pts.length - 1)) * (W - padX * 2),
+      padY + (1 - (p.rate - min) / span) * (H - padY * 2)
     ]);
-    const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+    const smoothLine = (arr) => {
+      if (arr.length < 2) return "";
+      let d = `M ${arr[0][0].toFixed(1)},${arr[0][1].toFixed(1)}`;
+      for (let i = 0; i < arr.length - 1; i++) {
+        const p0 = arr[Math.max(0, i - 1)];
+        const p1 = arr[i];
+        const p2 = arr[i + 1];
+        const p3 = arr[Math.min(arr.length - 1, i + 2)];
+        const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+        const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+        const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+        d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+      }
+      return d;
+    };
+    const linePath = smoothLine(coords);
     const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${H} L${coords[0][0].toFixed(1)},${H} Z`;
-    const isNight = document.documentElement.getAttribute("data-theme") === "oled";
-    const stroke = isNight ? "#f6c959" : "#8c5c00";
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const mood = state.mood || "mood-flat";
+    const strokeMap = isLight
+      ? { "mood-up": "#047857", "mood-flat": "#9a6700", "mood-down": "#be123c" }
+      : { "mood-up": "#34d399", "mood-flat": "#eab954", "mood-down": "#fb7185" };
+    const stroke = strokeMap[mood] || (isLight ? "#9a6700" : "#eab954");
+    const fmtCompact = (n) => {
+      const r = Math.round(Number(n) || 0);
+      return (r < 0 ? "-₹" : "₹") + Math.abs(r).toLocaleString("en-IN");
+    };
     const idx = (homeChartScrubIdx >= 0 && homeChartScrubIdx < pts.length) ? homeChartScrubIdx : pts.length - 1;
     const focus = coords[idx];
     const rLabel = homeChartRange === "all" ? "ALL" : (homeChartRange === "365" ? "1Y" : `${homeChartRange}D`);
@@ -2291,27 +2344,27 @@
         : `${rLabel} Trend · Drag to inspect`;
     }
     if (deltaEl) {
-      const sign = diff >= 0 ? "+" : "-";
+      const sign = diff >= 0 ? "+" : "";
       deltaEl.innerHTML = homeChartScrubIdx >= 0
-        ? `${formatMoney(curRate)} <span class="lg-pct">${diff >= 0 ? "+" : ""}${pct}%</span>`
-        : `${sign}${formatMoney(Math.abs(diff))} <span class="lg-pct">${diff >= 0 ? "+" : ""}${pct}%</span>`;
+        ? `${fmtCompact(curRate)} <span class="lg-pct">${diff >= 0 ? "+" : ""}${pct}%</span>`
+        : `${sign}${fmtCompact(diff)} <span class="lg-pct">${diff >= 0 ? "+" : ""}${pct}%</span>`;
     }
-    if (lowEl) lowEl.textContent = `Low ${formatMoney(min)}`;
-    if (highEl) highEl.textContent = `High ${formatMoney(max)}`;
+    if (lowEl) lowEl.textContent = `Low ${fmtCompact(min)}`;
+    if (highEl) highEl.textContent = `High ${fmtCompact(max)}`;
 
     wrap.innerHTML = `
-      <svg id="homeTrendSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="22K gold ${rLabel} trend">
+      <svg id="homeTrendSvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="22K gold ${rLabel} trend">
         <defs>
           <linearGradient id="homeChartGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${stroke}" stop-opacity="${isNight ? "0.34" : "0.24"}"/>
+            <stop offset="0%" stop-color="${stroke}" stop-opacity="${isLight ? "0.22" : "0.32"}"/>
             <stop offset="100%" stop-color="${stroke}" stop-opacity="0"/>
           </linearGradient>
         </defs>
         <path d="${areaPath}" fill="url(#homeChartGrad)"/>
-        <path d="${linePath}" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${linePath}" fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
         <line id="homeScrubLine" x1="${focus[0].toFixed(1)}" y1="6" x2="${focus[0].toFixed(1)}" y2="${H - 4}" stroke="${stroke}" stroke-dasharray="3 3" opacity="${homeChartScrubIdx >= 0 ? "0.55" : "0"}"/>
-        <circle id="homeScrubHalo" cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="6" fill="${stroke}" opacity="0.26"/>
-        <circle id="homeScrubDot" cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="3.2" fill="${stroke}"/>
+        <circle id="homeScrubHalo" cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="8" fill="${stroke}" opacity="0.26"/>
+        <circle id="homeScrubDot" cx="${focus[0].toFixed(1)}" cy="${focus[1].toFixed(1)}" r="4" fill="#ffffff" stroke="${stroke}" stroke-width="2.4"/>
       </svg>
     `;
 
@@ -2343,10 +2396,10 @@
           : `${rLabel} Trend · Drag to inspect`;
       }
       if (deltaEl) {
-        const s = d >= 0 ? "+" : "-";
+        const s = d >= 0 ? "+" : "";
         deltaEl.innerHTML = nextIdx >= 0
-          ? `${formatMoney(pts[i].rate)} <span class="lg-pct">${d >= 0 ? "+" : ""}${p}%</span>`
-          : `${s}${formatMoney(Math.abs(d))} <span class="lg-pct">${d >= 0 ? "+" : ""}${p}%</span>`;
+          ? `${fmtCompact(pts[i].rate)} <span class="lg-pct">${d >= 0 ? "+" : ""}${p}%</span>`
+          : `${s}${fmtCompact(d)} <span class="lg-pct">${d >= 0 ? "+" : ""}${p}%</span>`;
       }
     };
 
@@ -2384,8 +2437,8 @@
     const rate = currentMarketRate();
     const billEl = $("homeQuickBill");
     if (billEl && rate) {
-      const fair8 = Math.round(rate * 8 * 1.08 * 1.03);
-      billEl.textContent = formatMoney(fair8);
+      const fair8 = Math.round((rate * 8 * 1.08 + 45) * 1.03);
+      billEl.textContent = "₹" + fair8.toLocaleString("en-IN");
     }
     const sigEl = $("homeBuySignal");
     const subEl = $("homeBuySub");
@@ -2419,8 +2472,22 @@
     document.querySelectorAll("[data-jump-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
         const t = btn.getAttribute("data-jump-tab");
+        const sub = btn.getAttribute("data-jump-subtab");
         const navBtn = document.querySelector(`.tab-btn[data-tab="${t}"]`);
         if (navBtn) navBtn.click();
+        if (sub) {
+          setTimeout(() => {
+            const subBtn = document.querySelector(`[data-subtab-target="${sub}"]`);
+            if (subBtn) subBtn.click();
+          }, 50);
+        }
+      });
+    });
+    document.querySelectorAll("[data-open-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const act = btn.getAttribute("data-open-action");
+        if (act === "alarm" && $("openAlarmBtn")) $("openAlarmBtn").click();
+        if (act === "share" && $("shareSnapshotBtn")) $("shareSnapshotBtn").click();
       });
     });
   }
@@ -2464,10 +2531,10 @@
   }
 
   function initSubTabs() {
-    document.querySelectorAll(".lg-subtabs[data-subtab-group]").forEach(bar => {
+    document.querySelectorAll(".subtabs[data-subtab-group]").forEach(bar => {
       const group = bar.getAttribute("data-subtab-group");
-      const btns = bar.querySelectorAll(".lg-subtab-btn[data-subtab-target]");
-      const panes = document.querySelectorAll(`.lg-subpane[data-subpane-group="${group}"]`);
+      const btns = bar.querySelectorAll(".subtab-btn[data-subtab-target]");
+      const panes = document.querySelectorAll(`.subpane[data-subpane-group="${group}"]`);
       const activate = (targetId) => {
         btns.forEach(b => {
           const isMatch = b.getAttribute("data-subtab-target") === targetId;
@@ -2477,6 +2544,13 @@
         panes.forEach(p => {
           p.classList.toggle("active", p.id === targetId);
         });
+        if (targetId === "analyticsPaneChart") {
+          setTimeout(renderInteractiveChart, 30);
+        }
+        if (group === "calc") {
+          const band = document.querySelector("#view-calc .hero-band");
+          if (band) band.classList.toggle("calc-hero-compact", targetId !== "calcPaneEstimate");
+        }
       };
       btns.forEach(btn => {
         btn.addEventListener("click", () => {
