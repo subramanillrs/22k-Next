@@ -56,6 +56,18 @@
   --shadow-modal: 0 -18px 48px rgba(0, 0, 0, 0.55);
   --chart-stroke: #eab954;
   --chart-grad-top: rgba(234, 185, 84, 0.30);
+  --chart-line: #eab954;
+  --chart-line-glow: rgba(234, 185, 84, 0.24);
+  --chart-fill-strong: rgba(234, 185, 84, 0.26);
+  --chart-fill-soft: rgba(234, 185, 84, 0.04);
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-reference: rgba(234, 185, 84, 0.32);
+  --chart-label: rgba(226, 232, 240, 0.62);
+  --chart-dot-border: #090b10;
+  --candle-up: #34d399;
+  --candle-up-fill: rgba(52, 211, 153, 0.34);
+  --candle-down: #fb7185;
+  --candle-down-fill: rgba(251, 113, 133, 0.34);
 }
 
 /* ============================================================================
@@ -84,6 +96,13 @@ html.mood-up:not([data-theme="light"]) {
   --dock-bg: rgba(5, 10, 9, 0.85);
   --chart-stroke: #34d399;
   --chart-grad-top: rgba(52, 211, 153, 0.32);
+  --chart-line: #34d399;
+  --chart-line-glow: rgba(52, 211, 153, 0.26);
+  --chart-fill-strong: rgba(52, 211, 153, 0.26);
+  --chart-fill-soft: rgba(52, 211, 153, 0.04);
+  --chart-reference: rgba(52, 211, 153, 0.32);
+  --chart-label: rgba(209, 250, 229, 0.62);
+  --chart-dot-border: #050a09;
 }
 
 /* Down Day · Dark (Rose-Plum Atmosphere) */
@@ -108,6 +127,13 @@ html.mood-down:not([data-theme="light"]) {
   --dock-bg: rgba(11, 5, 7, 0.86);
   --chart-stroke: #fb7185;
   --chart-grad-top: rgba(251, 113, 133, 0.32);
+  --chart-line: #fb7185;
+  --chart-line-glow: rgba(251, 113, 133, 0.26);
+  --chart-fill-strong: rgba(251, 113, 133, 0.26);
+  --chart-fill-soft: rgba(251, 113, 133, 0.04);
+  --chart-reference: rgba(251, 113, 133, 0.34);
+  --chart-label: rgba(254, 205, 211, 0.62);
+  --chart-dot-border: #0b0507;
 }
 
 /* Flat Day · Light (Mist Slate & Soft Gold) */
@@ -145,6 +171,18 @@ html.mood-flat[data-theme="light"] {
   --shadow-modal: 0 -16px 40px rgba(15, 23, 42, 0.16);
   --chart-stroke: #9a6700;
   --chart-grad-top: rgba(154, 103, 0, 0.22);
+  --chart-line: #9a6700;
+  --chart-line-glow: rgba(154, 103, 0, 0.20);
+  --chart-fill-strong: rgba(154, 103, 0, 0.20);
+  --chart-fill-soft: rgba(154, 103, 0, 0.03);
+  --chart-grid: rgba(15, 23, 42, 0.08);
+  --chart-reference: rgba(154, 103, 0, 0.28);
+  --chart-label: rgba(15, 23, 42, 0.56);
+  --chart-dot-border: #ffffff;
+  --candle-up: #047857;
+  --candle-up-fill: rgba(4, 120, 87, 0.26);
+  --candle-down: #be123c;
+  --candle-down-fill: rgba(190, 18, 60, 0.26);
 }
 
 /* Up Day · Light (Mint Sky) */
@@ -165,6 +203,12 @@ html.mood-up[data-theme="light"] {
   --dock-bg: rgba(248, 252, 250, 0.88);
   --chart-stroke: #047857;
   --chart-grad-top: rgba(4, 120, 87, 0.22);
+  --chart-line: #047857;
+  --chart-line-glow: rgba(4, 120, 87, 0.20);
+  --chart-fill-strong: rgba(4, 120, 87, 0.20);
+  --chart-fill-soft: rgba(4, 120, 87, 0.03);
+  --chart-reference: rgba(4, 120, 87, 0.28);
+  --chart-label: rgba(5, 46, 35, 0.56);
 }
 
 /* Down Day · Light (Blush Rose) */
@@ -185,6 +229,12 @@ html.mood-down[data-theme="light"] {
   --dock-bg: rgba(255, 250, 251, 0.88);
   --chart-stroke: #be123c;
   --chart-grad-top: rgba(190, 18, 60, 0.22);
+  --chart-line: #be123c;
+  --chart-line-glow: rgba(190, 18, 60, 0.20);
+  --chart-fill-strong: rgba(190, 18, 60, 0.20);
+  --chart-fill-soft: rgba(190, 18, 60, 0.03);
+  --chart-reference: rgba(190, 18, 60, 0.28);
+  --chart-label: rgba(53, 12, 23, 0.56);
 }
 
 /* ============================================================================
@@ -791,6 +841,7 @@ summary:focus-visible {
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-secondary);
+  text-align: center;
   transition: transform 0.16s var(--ease-spring);
 }
 .qa-btn:active { transform: scale(0.94); }
@@ -1872,4 +1923,88 @@ html[data-theme="light"] .modal-sheet {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+/* v50 Polish: Tamil fallback, 1-line freshness, compact Calc Audit/Melt header, hero quick actions */
+html[lang="ta"] body,
+html[lang="ta"] button,
+html[lang="ta"] input,
+html[lang="ta"] select {
+  font-family: "Noto Sans Tamil", var(--font-sans);
+}
+
+#priceFreshnessNote {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  margin: 7px auto 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+#view-calc .hero-band.calc-hero-compact .pane-kicker,
+#view-calc .hero-band.calc-hero-compact .calc-hero-actions {
+  display: none;
+}
+
+.calc-hero-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.calc-hero-pill {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calc-hero-pill.is-primary {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.notify-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notify-box small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.portfolio-backup-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.portfolio-backup-actions .chip {
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.modal-sheet.is-dragging {
+  transition: none !important;
 }

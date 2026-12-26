@@ -175,7 +175,7 @@
     }));
 
     // 1. Horizontal Grid Lines + Price Labels
-    ctx.font = "600 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.font = "600 11px 'Inter', system-ui, -apple-system, sans-serif";
     ctx.textAlign = "right";
     ctx.lineWidth = 1;
 
@@ -236,10 +236,12 @@
         const yBodyBot = Math.max(yOpen, yClose);
         const barH = Math.max(4, yBodyBot - yBodyTop);
 
-        const strokeColor = isUp ? (isNight ? "#7bd39a" : "#1b7a42") : (isNight ? "#ff7b72" : "#c62828");
+        const strokeColor = isUp
+          ? themeToken("--candle-up", isNight ? "#34d399" : "#047857")
+          : themeToken("--candle-down", isNight ? "#fb7185" : "#be123c");
         const fillColor = isUp
-          ? (isNight ? "rgba(123, 211, 154, 0.35)" : "rgba(27, 122, 66, 0.28)")
-          : (isNight ? "rgba(255, 123, 114, 0.35)" : "rgba(198, 40, 40, 0.28)");
+          ? themeToken("--candle-up-fill", isNight ? "rgba(52, 211, 153, 0.34)" : "rgba(4, 120, 87, 0.26)")
+          : themeToken("--candle-down-fill", isNight ? "rgba(251, 113, 133, 0.34)" : "rgba(190, 18, 60, 0.26)");
 
         // Wick
         ctx.strokeStyle = strokeColor;
@@ -324,7 +326,7 @@
     ctx.beginPath();
     ctx.arc(activePt.x, activePt.y, scrubIndex >= 0 ? 5.5 : 4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = isNight ? "#12100e" : "#ffffff";
+    ctx.strokeStyle = themeToken("--chart-dot-border", isNight ? "#090b10" : "#ffffff");
     ctx.lineWidth = 2.5;
     ctx.stroke();
 

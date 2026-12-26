@@ -276,7 +276,15 @@
     paintMoodBackdrop(ctx, W, H, p);
 
     // 2. Minimal header (glowing dot + brand + frosted date pill)
-    const dateStr = marketData.date || "Latest fix";
+    const fmtDatePill = (d) => {
+      if (!d) return "Latest fix";
+      const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return String(d);
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const mo = months[Number(m[2]) - 1] || m[2];
+      return `${Number(m[3])} ${mo} ${m[1]}`;
+    };
+    const dateStr = fmtDatePill(marketData.date);
     const sessionStr = marketData.session ? `${marketData.session} Fix` : "MJDMA";
     paintBrandHeader(ctx, W, p, "Chennai 22K", "916", `${dateStr} · ${sessionStr}`);
 
@@ -291,26 +299,30 @@
     }
 
     // 3. Box-free Atmospheric Hero Rate
+    const weight = [1, 8, 10].includes(Number(marketData.weight)) ? Number(marketData.weight) : 8;
     const candidateRate8 = Number(marketData.rate_8g);
-    const r8 = Number.isInteger(candidateRate8) && candidateRate8 > 0 ? candidateRate8 : r22 * 8;
+    const heroVal = weight === 8 && Number.isInteger(candidateRate8) && candidateRate8 > 0
+      ? candidateRate8
+      : Math.round(r22 * weight);
+    const heroLabelMap = { 1: "1g · 22K Hallmark", 8: "1 Sovereign · 8g Hallmark", 10: "10g · 22K Hallmark" };
     const bill8 = Math.round((r22 * 8 * 1.08 + 45) * 1.03);
 
     ctx.textAlign = "left";
     ctx.fillStyle = p.inkMuted;
     ctx.font = `600 13.5px ${FONT_UI}`;
-    ctx.fillText("1 Sovereign · 8g Hallmark", 42, 118);
+    ctx.fillText(heroLabelMap[weight], 42, 118);
 
     ctx.fillStyle = p.ink;
     ctx.font = `800 62px ${FONT_DISPLAY}`;
-    const heroText = formatCompact(r8);
+    const heroText = formatCompact(heroVal);
     ctx.fillText(heroText, 40, 174);
 
     // Single-line delta pill right beneath hero numeral
-    const chg8 = Math.round(chg * 8);
-    const isUp = chg8 > 0;
-    const isDown = chg8 < 0;
-    const chgAbs = Math.abs(chg8).toLocaleString("en-IN");
-    const chgText = isUp ? `▲ +₹${chgAbs} vs prev` : (isDown ? `▼ -₹${chgAbs} vs prev` : "● Unchanged");
+    const chgWVal = Math.round(chg * weight);
+    const isUp = chgWVal > 0;
+    const isDown = chgWVal < 0;
+    const chgAbs = Math.abs(chgWVal).toLocaleString("en-IN");
+    const chgText = isUp ? `▲ +₹${chgAbs} (${weight}g)` : (isDown ? `▼ -₹${chgAbs} (${weight}g)` : "● Unchanged");
 
     ctx.font = `700 13px ${FONT_UI}`;
     const chgW = ctx.measureText(chgText).width + 26;
@@ -435,7 +447,14 @@
     paintMoodBackdrop(ctx, W, H, p);
 
     // 2. Header
-    paintBrandHeader(ctx, W, p, "Purchase Quotation", "Chennai 22K", receiptData.date || "Latest Fix");
+    const fmtRecDate = (d) => {
+      if (!d) return "Latest Fix";
+      const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return String(d);
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      return `${Number(m[3])} ${months[Number(m[2]) - 1] || m[2]} ${m[1]}`;
+    };
+    paintBrandHeader(ctx, W, p, "Purchase Quotation", "Chennai 22K", fmtRecDate(receiptData.date));
 
     // 3. Total Hero Directly in Atmosphere
     ctx.textAlign = "left";

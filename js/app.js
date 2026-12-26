@@ -43,7 +43,7 @@
 
   function formatMoney(n) {
     const val = Math.round(Number(n) || 0);
-    return (val < 0 ? "-₹ " : "₹ ") + Math.abs(val).toLocaleString("en-IN");
+    return (val < 0 ? "-₹" : "₹") + Math.abs(val).toLocaleString("en-IN");
   }
 
   function dateText(dStr) {
@@ -147,6 +147,7 @@
     root.classList.add(mood);
     state.mood = mood;
     syncMetaThemeColor();
+    if (state.history && state.history.length > 1) renderInteractiveChart();
   }
 
   function initTheme() {
@@ -563,11 +564,11 @@
     const chainSpread = retailRate - sowRate;
 
     if ($("sowcarpetWholesaleVal")) $("sowcarpetWholesaleVal").textContent = formatMoney(sowRate);
-    if ($("sowcarpetDiscountPct")) $("sowcarpetDiscountPct").textContent = `-₹ 45/g (-0.32%) Bullion Disc`;
+    if ($("sowcarpetDiscountPct")) $("sowcarpetDiscountPct").textContent = `-₹45/g (-0.32%) Bullion Disc`;
     if ($("retailShowroomVal")) $("retailShowroomVal").textContent = formatMoney(retailRate);
-    if ($("retailShowroomSpreadVal")) $("retailShowroomSpreadVal").textContent = `+₹ 180/g (+1.27%) Retail Markup`;
+    if ($("retailShowroomSpreadVal")) $("retailShowroomSpreadVal").textContent = `+₹180/g (+1.27%) Retail Markup`;
     if ($("arbitrageSpreadVal")) {
-      $("arbitrageSpreadVal").innerHTML = `Wholesale-to-Retail Value Chain Spread: <strong>₹ ${chainSpread}/g</strong>`;
+      $("arbitrageSpreadVal").innerHTML = `Wholesale-to-Retail Value Chain Spread: <strong>₹${chainSpread}/g</strong>`;
     }
 
     // Regional Parity
@@ -597,7 +598,7 @@
       if ($("ibja24k")) $("ibja24k").textContent = formatMoney(ibja24k);
       if ($("ibja22k")) $("ibja22k").textContent = formatMoney(ibja22k);
       if ($("retailSpreadVal")) {
-        $("retailSpreadVal").textContent = `${sign}₹ ${Math.abs(spread).toLocaleString("en-IN")}/g`;
+        $("retailSpreadVal").textContent = `${sign}₹${Math.abs(spread).toLocaleString("en-IN")}/g`;
       }
       if ($("retailSpreadPct")) {
         $("retailSpreadPct").textContent = `${sign}${Math.abs(spreadPct).toFixed(2)}% ${description}`;
@@ -655,10 +656,12 @@
     const note = $("priceFreshnessNote");
     const dot = document.querySelector(".status-indicator .pulse-dot");
     if (!label) return;
-    const setNote = (tone, message) => {
+    const setNote = (tone, message, shortMsg) => {
       if (!note) return;
       note.className = `hero-sub-status price-freshness-note ${tone}`;
-      note.textContent = message;
+      note.setAttribute("aria-label", message);
+      note.title = message;
+      note.textContent = shortMsg || message;
     };
     const live = state.live;
     if (!live) {
@@ -673,7 +676,7 @@
     const marketDate = live.date ? dateText(String(live.date)) : "date unavailable";
     if (live.verification_status === "pending") {
       label.textContent = "Verifying source prices";
-      setNote("is-waiting", `Checking both price sources. Showing the last confirmed rate dated ${marketDate} until they agree.`);
+      setNote("is-waiting", `Checking both price sources. Showing the last confirmed rate dated ${marketDate} until they agree.`, `Verifying sources · ${marketDate.replace(/ \d{4}$/, "")}`);
       if (dot) dot.className = "pulse-dot is-delayed";
       const timelineStatus = $("timingStatusBadgeText");
       if (timelineStatus) timelineStatus.textContent = "Checking source agreement";
@@ -681,7 +684,7 @@
     }
     if (live.verification_status === "unavailable") {
       label.textContent = "Source check unavailable";
-      setNote("is-delayed", `Source check unavailable · showing last confirmed rate dated ${marketDate}${checkedText ? ` · last checked ${checkedText} IST` : ""}.`);
+      setNote("is-delayed", `Source check unavailable · showing last confirmed rate dated ${marketDate}${checkedText ? ` · last checked ${checkedText} IST` : ""}.`, `Last confirmed · ${marketDate.replace(/ \d{4}$/, "")}`);
       if (dot) dot.className = "pulse-dot is-delayed";
       const timelineStatus = $("timingStatusBadgeText");
       if (timelineStatus) timelineStatus.textContent = "Showing last confirmed rate";
@@ -696,19 +699,19 @@
     const feedStatus = oldMarketDate ? "Previous close" : minutes === null ? "Age unknown" : isDelayed ? "Feed delayed" : "Checked recently";
     if (oldMarketDate) {
       label.textContent = "Previous close";
-      setNote("is-delayed", `Previous close · market rate dated ${marketDate}${checkedText ? ` · last checked ${checkedText} IST` : " · source check time unavailable"}.`);
+      setNote("is-delayed", `Previous close · market rate dated ${marketDate}${checkedText ? ` · last checked ${checkedText} IST` : " · source check time unavailable"}.`, `Previous close · ${marketDate.replace(/ \d{4}$/, "")}`);
     } else if (minutes === null) {
       label.textContent = "Feed age unknown";
-      setNote("is-delayed", `Market rate dated ${marketDate} · source check time unavailable. Verify before purchase.`);
+      setNote("is-delayed", `Market rate dated ${marketDate} · source check time unavailable. Verify before purchase.`, `Market rate · ${marketDate.replace(/ \d{4}$/, "")}`);
     } else if (minutes < 1) {
       label.textContent = "Checked just now";
-      setNote("is-current", `Price data checked ${checkedText} IST · market rate date ${marketDate}.`);
+      setNote("is-current", `Price data checked ${checkedText} IST · market rate date ${marketDate}.`, `Verified · ${checkedText} IST`);
     } else if (minutes < 60) {
       label.textContent = `${isDelayed ? "Delayed · " : "Checked · "}${minutes}m`;
-      setNote(isDelayed ? "is-delayed" : "is-current", `${isDelayed ? "Feed delayed" : "Price data checked"} ${checkedText} IST · market rate date ${marketDate}.`);
+      setNote(isDelayed ? "is-delayed" : "is-current", `${isDelayed ? "Feed delayed" : "Price data checked"} ${checkedText} IST · market rate date ${marketDate}.`, `${isDelayed ? "Delayed" : "Checked"} · ${checkedText} IST`);
     } else {
       label.textContent = `Delayed · ${Math.floor(minutes / 60)}h`;
-      setNote("is-delayed", `Feed delayed · last checked ${checkedText} IST · market rate date ${marketDate}.`);
+      setNote("is-delayed", `Feed delayed · last checked ${checkedText} IST · market rate date ${marketDate}.`, `Delayed · ${checkedText} IST`);
     }
     if (dot) dot.className = `pulse-dot${isDelayed ? " is-delayed" : ""}`;
     const timelineStatus = $("timingStatusBadgeText");
@@ -900,7 +903,7 @@
     const smaDiff = sma !== null ? currentRate - sma : null;
     const smaPct = sma ? (smaDiff / sma) * 100 : null;
 
-    if ($("smaValue")) $("smaValue").textContent = sma !== null ? formatMoney(sma) : "₹ —";
+    if ($("smaValue")) $("smaValue").textContent = sma !== null ? formatMoney(sma) : "₹—";
     if ($("smaPill")) {
       if (sma !== null) {
         $("smaPill").className = "change-badge " + (smaDiff >= 0 ? "up" : "down");
@@ -963,9 +966,9 @@
 
       // Monte Carlo Risk Engine (10,000 paths)
       const mc = GoldMLEngine.MonteCarloRiskEngine.simulateVaR(currentRate, 0.0102, 10000);
-      if ($("var95Val")) $("var95Val").textContent = `₹ ${mc.var95Amount}/g (₹ ${mc.var95Sovereign8g} / 8g)`;
-      if ($("var99Val")) $("var99Val").textContent = `₹ ${mc.var99Amount}/g`;
-      if ($("cvar95Val")) $("cvar95Val").textContent = `₹ ${mc.cvar95Amount}/g (Expected Shortfall)`;
+      if ($("var95Val")) $("var95Val").textContent = `₹${mc.var95Amount}/g (₹${mc.var95Sovereign8g} / 8g)`;
+      if ($("var99Val")) $("var99Val").textContent = `₹${mc.var99Amount}/g`;
+      if ($("cvar95Val")) $("cvar95Val").textContent = `₹${mc.cvar95Amount}/g (Expected Shortfall)`;
       if ($("volAnnualVal")) $("volAnnualVal").textContent = `${fc.volatility.annualizedVolPct}% (GARCH 1,1)`;
 
       // Technical Indicators: RSI(14) & EMA
@@ -1216,7 +1219,7 @@
     if ($("receiptMakingLabel")) $("receiptMakingLabel").textContent = `Making Charges (${makingPct}%):`;
     if ($("receiptGstLabel")) $("receiptGstLabel").textContent = `GST (${gstPct}%):`;
     if ($("receiptOldGoldLine")) $("receiptOldGoldLine").style.display = oldGoldCredit > 0 ? "flex" : "none";
-    if ($("receiptOldGold")) $("receiptOldGold").textContent = "- " + formatMoney(oldGoldCredit);
+    if ($("receiptOldGold")) $("receiptOldGold").textContent = "-" + formatMoney(oldGoldCredit);
   }
 
   function initCalculator() {
@@ -1324,19 +1327,41 @@
         }
       };
     }
+    const heroCopyBtn = $("calcHeroCopyBtn");
+    if (heroCopyBtn && $("copyQuoteBtn")) heroCopyBtn.onclick = () => $("copyQuoteBtn").click();
+    const heroShareBtn = $("calcHeroShareBtn");
+    if (heroShareBtn && shareBtn) heroShareBtn.onclick = () => shareBtn.click();
   }
 
   const UI_TRANSLATIONS = {
-    "nav.market": "சந்தை", "nav.analytics": "பகுப்பாய்வு", "nav.calculator": "கணிப்பான்", "nav.schemes": "திட்டங்கள்",
+    "nav.market": "முகப்பு", "nav.analytics": "போக்கு", "nav.calculator": "கணிப்பான்", "nav.schemes": "சேமிப்பு",
+    "qa.estimate": "மதிப்பீடு", "qa.audit": "பில் சரிபார்ப்பு", "qa.alert": "விலை எச்சரிக்கை", "qa.share": "பகிர்",
+    "home.ratesTitle": "இன்றைய விலைகள் & நிலைகள்", "home.p24": "24K தூய தங்கம்", "home.p22": "22K ஹால்மார்க் 916",
+    "home.p18": "18K கல் நகை 750", "home.amFix": "காலை விலை", "home.pmFix": "மாலை விலை",
+    "home.toolsTitle": "கருவிகள் & தகவல்கள்", "home.buySignal": "வாங்கும் சிக்னல்", "home.oldGold": "பழைய தங்க மாற்றம்",
+    "home.schemes": "11 மாத சேமிப்புத் திட்டங்கள்", "home.tnCities": "தமிழ்நாடு நகரங்கள் & சந்தைகள்", "home.rangeSpot": "வரம்பு, நேரம் & IBJA விலை",
     "daily.low": "இன்றைய குறைந்த விலை", "daily.high": "இன்றைய அதிக விலை", "daily.close": "முந்தைய நிறைவு விலையுடன்",
+    "trends.perf": "கால செயல்திறன்", "trends.chart": "வரைபடம்", "trends.outlook": "கணிப்பு", "trends.history": "வரலாறு",
+    "trends.returns": "கால வருமானம்", "trends.lastChange": "போக்கு & கடைசி மாற்றம்", "trends.compare": "இரண்டு தேதிகளை ஒப்பிடு",
+    "trends.sentiment": "சந்தை மனநிலை", "trends.outlookTitle": "7–30 நாள் கணிப்பு", "trends.rsiTitle": "RSI & வேகம்",
+    "trends.riskTitle": "இடர் & சரிவு (1D)", "trends.historyTitle": "தினசரி விலை வரலாறு", "trends.line": "கோடு வரைபடம்", "trends.candles": "கேண்டில்ஸ்",
     "calc.title": "நகை வாங்கும் கணிப்பான்", "calc.saved": "சேமித்த அமைப்பு", "calc.choose": "அமைப்பைத் தேர்ந்தெடு…",
     "calc.name": "அமைப்பிற்கு பெயர்", "calc.save": "அமைப்பைச் சேமி", "calc.weightMode": "எடையின்படி", "calc.budgetMode": "பட்ஜெட்டின்படி",
     "calc.weightPresets": "தங்க எடை விருப்பங்கள்", "calc.vaPresets": "செய்கூலி (VA) விருப்பங்கள்", "calc.weight": "எடை (கிராம்)",
     "calc.budget": "பட்ஜெட் (₹)", "calc.making": "செய்கூலி (%)", "calc.gst": "GST (%)", "calc.fee": "ஹால்மார்க் கட்டணம் (₹)",
     "calc.oldGold": "பழைய தங்க கழிவு (விருப்பம்)", "calc.scrapWeight": "பழைய தங்க எடை (கிராம்)", "calc.purity": "தூய்மை",
-    "calc.copy": "விலைப்பட்டியல் நகலெடு", "calc.share": "ரசீதைப் பகிர்", "portfolio.title": "தங்க சேமிப்பு & வருமானப் பதிவு",
-    "portfolio.local": "உங்கள் சேமிப்புகள் இந்தச் சாதனத்தில் இருக்கும். இறக்குமதி புதிய பதிவுகளைச் சேர்க்கும்; பழையவற்றை மாற்றாது.",
-    "portfolio.export": "காப்புப்பிரதியை ஏற்றுமதி", "portfolio.import": "காப்புப்பிரதியை இறக்குமதி"
+    "calc.copy": "பில் நகலெடு", "calc.share": "ரசீதைப் பகிர்", "calc.shareShort": "பகிர்", "calc.netPayable": "செலுத்த வேண்டிய தொகை",
+    "calc.tabEst": "மதிப்பீடு", "calc.tabAudit": "சரிபார்ப்பு", "calc.tabMelt": "உருக்கு", "calc.breakdown": "பில் விவரம்",
+    "audit.verdict": "நியாய விலை முடிவு", "audit.details": "கடை பில் விவரம்",
+    "melt.title": "புதிய மாற்ற மதிப்பு", "melt.details": "பழைய தங்க விவரம்",
+    "vault.kicker": "உங்கள் தங்கப் பெட்டகம்", "vault.tabVault": "பெட்டகம்", "vault.tabSchemes": "திட்டங்கள்", "vault.tabAlerts": "எச்சரிக்கை",
+    "vault.addLot": "+ தங்க கொள்முதல் சேர்க்க", "vault.lots": "கொள்முதல் பதிவுகள்", "vault.backup": "காப்புப்பிரதி & மீட்டெடுப்பு",
+    "portfolio.title": "சேமிப்பு சுருக்கம்", "portfolio.local": "உங்கள் சேமிப்புகள் இந்தச் சாதனத்தில் இருக்கும். இறக்குமதி புதிய பதிவுகளைச் சேர்க்கும்; பழையவற்றை மாற்றாது.",
+    "portfolio.exportCsv": "CSV ஏற்றுமதி", "portfolio.export": "JSON காப்பு", "portfolio.import": "இறக்குமதி",
+    "schemes.xirrTitle": "11 மாத நிகர XIRR", "schemes.inputs": "திட்ட உள்ளீடுகள்",
+    "alerts.title": "இலக்கு விலை எச்சரிக்கை", "alerts.notifyTitle": "உலாவி அறிவிப்புகள்", "alerts.enableNotify": "இயக்கு",
+    "opt.title": "அமைப்புகள்", "opt.refresh": "விலையைப் புதுப்பி", "opt.theme": "தோற்றம்", "opt.lang": "மொழி", "opt.chime": "22K நாணய ஒலி",
+    "share.title": "பகிர்வு அட்டை", "share.save": "படத்தைச் சேமி"
   };
 
   function translated(key, english) {
@@ -1784,6 +1809,30 @@
   }
 
   function initPortfolioBackup() {
+    const exportCsvBtn = $("exportPortfolioCsv");
+    if (exportCsvBtn) exportCsvBtn.onclick = () => {
+      if (!state.portfolioLots.length) { showToast("No holdings to export"); return; }
+      const rate = currentMarketRate() || 0;
+      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [["Date", "Note", "Weight_g", "Buy_Rate_INR", "Invested_INR", "Current_Value_INR", "PnL_INR"].join(",")];
+      state.portfolioLots.forEach(l => {
+        const w = Number(l.weight) || 0, r = Number(l.rate) || 0, inv = Math.round(w * r);
+        const cur = rate ? Math.round(w * rate) : "";
+        const pnl = rate ? cur - inv : "";
+        rows.push([csvCell(l.date), csvCell(l.note || "Holding lot"), w.toFixed(2), r, inv, cur, pnl].join(","));
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `22k-next-vault-${todayISTDateStr()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Vault CSV exported");
+    };
+
     const exportButton = $("exportPortfolio");
     const importInput = $("importPortfolioFile");
     if (typeof GoldLocalTools === "undefined") return;
@@ -1847,10 +1896,10 @@
       tableBody.innerHTML = `<tr class="port-empty-row"><td colspan="6" style="text-align:center; padding:16px 0; color:var(--ink-muted);">No purchases saved yet. Tap &ldquo;+ Add Gold Purchase Lot&rdquo; above!</td></tr>`;
       if (totalGramsEl) totalGramsEl.textContent = "0.00g";
       if (totalSovEl) totalSovEl.textContent = "0.00 Sovereigns";
-      if (totalInvestedEl) totalInvestedEl.textContent = "₹ 0";
-      if (avgBuyRateEl) avgBuyRateEl.textContent = "₹ 0/g avg";
-      if (totalCurrentEl) totalCurrentEl.textContent = "₹ 0";
-      if (netProfitEl) { netProfitEl.textContent = "₹ 0 (0.0%)"; netProfitEl.className = "profit-val"; }
+      if (totalInvestedEl) totalInvestedEl.textContent = "₹0";
+      if (avgBuyRateEl) avgBuyRateEl.textContent = "₹0/g avg";
+      if (totalCurrentEl) totalCurrentEl.textContent = "₹0";
+      if (netProfitEl) { netProfitEl.textContent = "₹0 (0.0%)"; netProfitEl.className = "profit-val"; }
       if (cagrEl) cagrEl.textContent = "—";
       if (headerSummaryEl) headerSummaryEl.textContent = "0.0g tracked";
       return;
@@ -2052,6 +2101,38 @@
       modalSetBtn.onclick = () => setAlarm("modalTargetRateInput");
     }
 
+    const notifyBtn = $("enableNotifyBtn");
+    const notifyStatus = $("notifyStatusText");
+    const syncNotifyUI = () => {
+      if (!notifyStatus || !notifyBtn) return;
+      if (typeof Notification === "undefined") {
+        notifyStatus.textContent = "Not supported in this browser";
+        notifyBtn.disabled = true;
+        return;
+      }
+      if (Notification.permission === "granted") {
+        notifyStatus.textContent = "Enabled for target price alerts";
+        notifyBtn.textContent = "On";
+      } else if (Notification.permission === "denied") {
+        notifyStatus.textContent = "Blocked in browser settings";
+        notifyBtn.textContent = "Blocked";
+      } else {
+        notifyStatus.textContent = "Optional alert alongside coin chime";
+        notifyBtn.textContent = "Enable";
+      }
+    };
+    syncNotifyUI();
+    if (notifyBtn && typeof Notification !== "undefined") {
+      notifyBtn.addEventListener("click", async () => {
+        if (Notification.permission === "granted") { showToast("Notifications already enabled"); return; }
+        try {
+          await Notification.requestPermission();
+          syncNotifyUI();
+          if (Notification.permission === "granted") showToast("Price notifications enabled");
+        } catch (_) {}
+      });
+    }
+
     try {
       state.alerts = JSON.parse(localStorage.getItem("gold_target_alerts") || "[]");
     } catch (_) {
@@ -2083,9 +2164,18 @@
         GoldAudio.haptic(30);
       }
       showToast(`Target Reached: Au 22K is ${formatMoney(r22)}!`);
+      if (typeof Notification !== "undefined" && Notification.permission === "granted" && !state._notifiedTarget) {
+        state._notifiedTarget = true;
+        try {
+          new Notification("Chennai 22K Target Reached", {
+            body: `22K Hallmark hit ${formatMoney(r22)}/g (target ${formatMoney(target)}/g).`,
+            icon: "icon-192.png"
+          });
+        } catch (_) {}
+      }
     } else {
       if (statusEl) {
-        statusEl.textContent = `Active Alarm: ${formatMoney(target)}/g (₹ ${diff} away from target)`;
+        statusEl.textContent = `Active Alarm: ${formatMoney(target)}/g (₹${diff} away from target)`;
         statusEl.style.color = "var(--gold-primary)";
       }
     }
@@ -2147,6 +2237,35 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
     }
+
+    // Native swipe-down-to-dismiss for all bottom sheets
+    const bindSheetSwipe = (sheetId, onDismiss) => {
+      const el = $(sheetId);
+      if (!el) return;
+      let startY = 0, dy = 0, dragging = false;
+      el.addEventListener("pointerdown", e => {
+        if (e.target.closest("input, select, button, .share-preview-frame")) return;
+        startY = e.clientY; dy = 0; dragging = true;
+        el.classList.add("is-dragging");
+      });
+      el.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        dy = Math.max(0, e.clientY - startY);
+        el.style.transform = `translateY(${dy}px)`;
+      });
+      const finish = () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove("is-dragging");
+        el.style.transform = "";
+        if (dy > 90 && typeof onDismiss === "function") onDismiss();
+      };
+      el.addEventListener("pointerup", finish);
+      el.addEventListener("pointercancel", finish);
+    };
+    bindSheetSwipe("settingsSheet", closeSettings);
+    bindSheetSwipe("alarmSheet", () => $("closeAlarmBtn")?.click());
+    bindSheetSwipe("shareSheet", () => $("closeShareBtn")?.click());
   }
 
   // ==========================================================================
@@ -2208,7 +2327,8 @@
         if (typeof GoldAudio !== "undefined" && GoldAudio.haptic) GoldAudio.haptic(15);
         if (typeof ShareCards !== "undefined" && state.live) {
           const spark = typeof getDailySeriesForRange === "function" ? getDailySeriesForRange("30") : [];
-          const canvas = ShareCards.generateSnapshotCard({ ...state.live, sparkline: spark });
+          const activeW = [1, 8, 10].includes(Number(state.heroWeight)) ? Number(state.heroWeight) : 8;
+          const canvas = ShareCards.generateSnapshotCard({ ...state.live, sparkline: spark, weight: activeW });
           if (!canvas) { showToast("A verified market rate is not available for sharing"); return; }
           const sovereignRate = Number(state.live.rate_8g) || Number(state.live.rate_22k) * 8;
           handleCanvasShare(canvas, "chennai-gold-snapshot.png", `Chennai 22K Gold: ₹${sovereignRate.toLocaleString("en-IN")} (1 Sov)`);
