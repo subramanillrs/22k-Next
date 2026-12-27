@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:16:22.756572+05:30",
+  "generated_at": "2026-12-28T02:36:58.019429+05:30",
   "all_time_high": {
     "rate_22k": 16800,
     "date": "2026-01-29"
@@ -27,17 +27,17 @@
   },
   "total_records": 1510,
   "quant": {
-    "calculated_at": "2026-12-27T22:16:22.742554+05:30",
+    "calculated_at": "2026-12-28T02:36:58.009970+05:30",
     "rate_22k": 11665,
     "rate_8g": 93320,
-    "volatility_30d_annualized": 0.1649,
-    "volatility_30d_pct": 16.49,
-    "volatility_daily_pct": 0.863,
-    "var_95_1d_amount": 165.6,
-    "var_95_1d_pct": 1.42,
-    "var_95_1d_8g_amount": 1324.77,
-    "var_95_1d_lower_bound": 11499,
-    "var_95_1d_upper_bound": 11831,
+    "volatility_30d_annualized": 0.1643,
+    "volatility_30d_pct": 16.43,
+    "volatility_daily_pct": 0.86,
+    "var_95_1d_amount": 164.97,
+    "var_95_1d_pct": 1.41,
+    "var_95_1d_8g_amount": 1319.8,
+    "var_95_1d_lower_bound": 11500,
+    "var_95_1d_upper_bound": 11830,
     "max_drawdown_30d_pct": 4.63,
     "chennai_premium_amount": 117,
     "chennai_premium_pct": 1.01,
@@ -47,7 +47,7 @@
     "retail_showroom_rate_22k": 11845,
     "retail_showroom_markup_pct": 1.54,
     "submarket_spreads": {
-      "calculated_at": "2026-12-27T22:16:22.743521+05:30",
+      "calculated_at": "2026-12-28T02:36:58.010505+05:30",
       "reference_mjdma_22k": 11665,
       "reference_mjdma_24k": 12725,
       "sowcarpet": {
@@ -163,12 +163,12 @@
     },
     "volatility_cone": {
       "horizon_7d": {
-        "lower": 11235,
-        "upper": 12111
+        "lower": 11237,
+        "upper": 12110
       },
       "horizon_30d": {
-        "lower": 10792,
-        "upper": 12608
+        "lower": 10796,
+        "upper": 12605
       },
       "prob_test_upper_pct": 0.0,
       "prob_test_lower_pct": 5.0
