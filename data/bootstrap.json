@@ -1,5 +1,5 @@
 {
-  "baked_at": "2026-12-27T13:23:54.205358+05:30",
+  "baked_at": "2026-12-27T19:36:16.805277+05:30",
   "live": {
     "rate_22k": 11665,
     "rate_8g": 93320,
@@ -7,8 +7,8 @@
     "city": "Chennai",
     "purity": "22K",
     "date": "2026-12-27",
-    "time": "13:23:54",
-    "timestamp": "2026-12-27T13:23:54.149735+05:30",
+    "time": "19:36:16",
+    "timestamp": "2026-12-27T19:36:16.768100+05:30",
     "changed": false,
     "previous_rate_22k": 11665,
     "change": 0,
@@ -19,13 +19,13 @@
         "rate_24k": 12725,
         "rate_8g": 93320,
         "url": "https://www.livechennai.com/gold_silverrate.asp",
-        "fetched_at": "2026-12-27T13:23:52.874317+05:30"
+        "fetched_at": "2026-12-27T19:36:15.368301+05:30"
       },
       "goodreturns": {
         "source": "GoodReturns",
         "rate_22k": 11665,
         "url": "https://www.goodreturns.in/gold-rates/chennai.html",
-        "fetched_at": "2026-12-27T13:23:52.544002+05:30"
+        "fetched_at": "2026-12-27T19:36:15.085267+05:30"
       },
       "ibja": {
         "date": "2026-12-27",
@@ -42,15 +42,15 @@
         "purity_24k": "999",
         "source": "IBJA Benchmark Mirror (GoodReturns National)",
         "url": "https://www.goodreturns.in/gold-rates/",
-        "fetched_at": "2026-12-27T13:23:52.343830+05:30",
+        "fetched_at": "2026-12-27T19:36:14.936496+05:30",
         "status": "degraded_mirror",
         "is_fallback": true
       }
     },
     "source_update_times": [
-      "2026-12-27T13:23:52.874317+05:30",
-      "2026-12-27T13:23:52.544002+05:30",
-      "2026-12-27T13:23:52.343830+05:30"
+      "2026-12-27T19:36:15.368301+05:30",
+      "2026-12-27T19:36:15.085267+05:30",
+      "2026-12-27T19:36:14.936496+05:30"
     ],
     "source_rates": [
       11665,
@@ -58,22 +58,22 @@
       11548
     ],
     "sources_agree": true,
-    "last_checked_at": "2026-12-27T13:23:54.149735+05:30",
+    "last_checked_at": "2026-12-27T19:36:16.768100+05:30",
     "source": "LiveChennai (MJDMA verified)",
-    "last_checked": "2026-12-27T13:23:54.149735+05:30",
+    "last_checked": "2026-12-27T19:36:16.768100+05:30",
     "agreement": true,
-    "session": "AM",
+    "session": "PM",
     "rate_24k": 12725,
     "weight_1g": 11665,
     "weight_8g": 93320,
     "livechennai_rate": 11665,
     "goodreturns_rate": 11665,
-    "livechennai_fetched_at": "2026-12-27T13:23:52.874317+05:30",
-    "goodreturns_fetched_at": "2026-12-27T13:23:52.544002+05:30",
+    "livechennai_fetched_at": "2026-12-27T19:36:15.368301+05:30",
+    "goodreturns_fetched_at": "2026-12-27T19:36:15.085267+05:30",
     "livechennai_url": "https://www.livechennai.com/gold_silverrate.asp",
     "goodreturns_url": "https://www.goodreturns.in/gold-rates/chennai.html",
-    "updated_at": "2026-12-27T13:23:54.149735+05:30",
-    "verified_at": "2026-12-27T13:23:54.149735+05:30",
+    "updated_at": "2026-12-27T19:36:16.768100+05:30",
+    "verified_at": "2026-12-27T19:36:16.768100+05:30",
     "ibja": {
       "date": "2026-12-27",
       "rate_22k": 11548,
@@ -89,7 +89,7 @@
       "purity_24k": "999",
       "source": "IBJA Benchmark Mirror (GoodReturns National)",
       "url": "https://www.goodreturns.in/gold-rates/",
-      "fetched_at": "2026-12-27T13:23:52.343830+05:30",
+      "fetched_at": "2026-12-27T19:36:14.936496+05:30",
       "status": "degraded_mirror",
       "is_fallback": true
     },
@@ -131,7 +131,7 @@
     "retail_showroom_rate_22k": 11845,
     "retail_showroom_markup_pct": 1.54,
     "submarket_spreads": {
-      "calculated_at": "2026-12-27T13:23:54.149716+05:30",
+      "calculated_at": "2026-12-27T19:36:16.768075+05:30",
       "reference_mjdma_22k": 11665,
       "reference_mjdma_24k": 12725,
       "sowcarpet": {
@@ -242,31 +242,6 @@
     "intraday_changed": false
   },
   "history": [
-    {
-      "date": "2026-12-07",
-      "time": "04:29:52",
-      "timestamp": "2026-12-07T04:29:52.709138+05:30",
-      "session": "PM",
-      "rate_22k": 12100,
-      "rate_24k": 13200,
-      "weight_1g": 12100,
-      "weight_8g": 96800,
-      "rate_8g": 96800,
-      "previous_close_22k": 12100,
-      "change": 0,
-      "changed": false,
-      "source": "LiveChennai (MJDMA verified)",
-      "source_url": "https://www.livechennai.com/gold_silverrate.asp",
-      "type": "intraday",
-      "agreement": true,
-      "livechennai_rate": 12100,
-      "goodreturns_rate": 12100,
-      "ibja_rate_22k": 11979,
-      "chennai_premium_amount": 121,
-      "chennai_premium_pct": 1.01,
-      "sowcarpet_wholesale_22k": 12055,
-      "retail_showroom_spread": 180
-    },
     {
       "date": "2026-12-07",
       "time": "09:34:06",
@@ -1742,10 +1717,35 @@
       "chennai_premium_pct": 1.01,
       "sowcarpet_wholesale_22k": 11620,
       "retail_showroom_spread": 180
+    },
+    {
+      "date": "2026-12-27",
+      "time": "19:36:16",
+      "timestamp": "2026-12-27T19:36:16.776200+05:30",
+      "session": "PM",
+      "rate_22k": 11665,
+      "rate_24k": 12725,
+      "weight_1g": 11665,
+      "weight_8g": 93320,
+      "rate_8g": 93320,
+      "previous_close_22k": 11665,
+      "change": 0,
+      "changed": false,
+      "source": "LiveChennai (MJDMA verified)",
+      "source_url": "https://www.livechennai.com/gold_silverrate.asp",
+      "type": "intraday",
+      "agreement": true,
+      "livechennai_rate": 11665,
+      "goodreturns_rate": 11665,
+      "ibja_rate_22k": 11548,
+      "chennai_premium_amount": 117,
+      "chennai_premium_pct": 1.01,
+      "sowcarpet_wholesale_22k": 11620,
+      "retail_showroom_spread": 180
     }
   ],
   "quant": {
-    "calculated_at": "2026-12-27T13:23:54.202163+05:30",
+    "calculated_at": "2026-12-27T19:36:16.802974+05:30",
     "rate_22k": 11665,
     "rate_8g": 93320,
     "volatility_30d_annualized": 0.1649,
@@ -1765,7 +1765,7 @@
     "retail_showroom_rate_22k": 11845,
     "retail_showroom_markup_pct": 1.54,
     "submarket_spreads": {
-      "calculated_at": "2026-12-27T13:23:54.202883+05:30",
+      "calculated_at": "2026-12-27T19:36:16.803477+05:30",
       "reference_mjdma_22k": 11665,
       "reference_mjdma_24k": 12725,
       "sowcarpet": {
@@ -1930,12 +1930,12 @@
     "purity_24k": "999",
     "source": "IBJA Benchmark Mirror (GoodReturns National)",
     "url": "https://www.goodreturns.in/gold-rates/",
-    "fetched_at": "2026-12-27T13:23:52.343830+05:30",
+    "fetched_at": "2026-12-27T19:36:14.936496+05:30",
     "status": "degraded_mirror",
     "is_fallback": true
   },
   "signals": {
-    "calculated_at": "2026-12-27T13:23:54.203977+05:30",
+    "calculated_at": "2026-12-27T19:36:16.804144+05:30",
     "price_points_used": 30,
     "rsi": {
       "rsi_14": 28.72,
