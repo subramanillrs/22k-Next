@@ -4,12 +4,12 @@
   "currency": "INR",
   "city": "Chennai",
   "purity": "22K",
-  "date": "2026-12-29",
-  "time": "23:11:02",
-  "timestamp": "2026-12-29T23:11:02.048987+05:30",
-  "changed": true,
-  "previous_rate_22k": 11545,
-  "change": 110,
+  "date": "2026-12-30",
+  "time": "04:01:30",
+  "timestamp": "2026-12-30T04:01:30.390046+05:30",
+  "changed": false,
+  "previous_rate_22k": 11655,
+  "change": 0,
   "sources": {
     "livechennai": {
       "source": "LiveChennai",
@@ -17,20 +17,20 @@
       "rate_24k": 12715,
       "rate_8g": 93240,
       "url": "https://www.livechennai.com/gold_silverrate.asp",
-      "fetched_at": "2026-12-29T23:11:01.194965+05:30"
+      "fetched_at": "2026-12-30T04:01:29.137156+05:30"
     },
     "goodreturns": {
       "source": "GoodReturns",
       "rate_22k": 11655,
       "url": "https://www.goodreturns.in/gold-rates/chennai.html",
-      "fetched_at": "2026-12-29T23:11:00.714480+05:30"
+      "fetched_at": "2026-12-30T04:01:28.857406+05:30"
     },
     "ibja": {
-      "date": "2026-12-29",
-      "rate_22k": 11405,
-      "rate_24k": 12450,
-      "rate_22k_10g": 114047,
-      "rate_24k_10g": 124505,
+      "date": "2026-12-30",
+      "rate_22k": 11482,
+      "rate_24k": 12534,
+      "rate_22k_10g": 114816,
+      "rate_24k_10g": 125345,
       "am_22k": 11482,
       "pm_22k": 11405,
       "am_24k": 12534,
@@ -44,25 +44,25 @@
       "purity_24k": "999",
       "source": "IBJA Official (ibjarates.com)",
       "url": "https://ibjarates.com",
-      "fetched_at": "2026-12-29T23:11:00.578740+05:30",
+      "fetched_at": "2026-12-30T04:01:28.713068+05:30",
       "status": "success",
       "is_fallback": false
     }
   },
   "source_update_times": [
-    "2026-12-29T23:11:01.194965+05:30",
-    "2026-12-29T23:11:00.714480+05:30",
-    "2026-12-29T23:11:00.578740+05:30"
+    "2026-12-30T04:01:29.137156+05:30",
+    "2026-12-30T04:01:28.857406+05:30",
+    "2026-12-30T04:01:28.713068+05:30"
   ],
   "source_rates": [
     11655,
     11655,
-    11405
+    11482
   ],
   "sources_agree": true,
-  "last_checked_at": "2026-12-29T23:11:02.048987+05:30",
+  "last_checked_at": "2026-12-30T04:01:30.390046+05:30",
   "source": "LiveChennai (MJDMA verified)",
-  "last_checked": "2026-12-29T23:11:02.048987+05:30",
+  "last_checked": "2026-12-30T04:01:30.390046+05:30",
   "agreement": true,
   "session": "PM",
   "rate_24k": 12715,
@@ -70,18 +70,18 @@
   "weight_8g": 93240,
   "livechennai_rate": 11655,
   "goodreturns_rate": 11655,
-  "livechennai_fetched_at": "2026-12-29T23:11:01.194965+05:30",
-  "goodreturns_fetched_at": "2026-12-29T23:11:00.714480+05:30",
+  "livechennai_fetched_at": "2026-12-30T04:01:29.137156+05:30",
+  "goodreturns_fetched_at": "2026-12-30T04:01:28.857406+05:30",
   "livechennai_url": "https://www.livechennai.com/gold_silverrate.asp",
   "goodreturns_url": "https://www.goodreturns.in/gold-rates/chennai.html",
-  "updated_at": "2026-12-29T23:11:02.048987+05:30",
-  "verified_at": "2026-12-29T23:11:02.048987+05:30",
+  "updated_at": "2026-12-30T04:01:30.390046+05:30",
+  "verified_at": "2026-12-30T04:01:30.390046+05:30",
   "ibja": {
-    "date": "2026-12-29",
-    "rate_22k": 11405,
-    "rate_24k": 12450,
-    "rate_22k_10g": 114047,
-    "rate_24k_10g": 124505,
+    "date": "2026-12-30",
+    "rate_22k": 11482,
+    "rate_24k": 12534,
+    "rate_22k_10g": 114816,
+    "rate_24k_10g": 125345,
     "am_22k": 11482,
     "pm_22k": 11405,
     "am_24k": 12534,
@@ -95,17 +95,17 @@
     "purity_24k": "999",
     "source": "IBJA Official (ibjarates.com)",
     "url": "https://ibjarates.com",
-    "fetched_at": "2026-12-29T23:11:00.578740+05:30",
+    "fetched_at": "2026-12-30T04:01:28.713068+05:30",
     "status": "success",
     "is_fallback": false
   },
-  "ibja_rate_22k": 11405,
-  "ibja_rate_24k": 12450,
-  "chennai_premium_amount": 250,
-  "chennai_premium_pct": 2.19,
+  "ibja_rate_22k": 11482,
+  "ibja_rate_24k": 12534,
+  "chennai_premium_amount": 173,
+  "chennai_premium_pct": 1.51,
   "consensus": {
-    "consensus_rate": 11639,
-    "confidence": 95,
+    "consensus_rate": 11654,
+    "confidence": 100,
     "sources_count": 3,
     "breakdown": {
       "livechennai": {
@@ -114,8 +114,8 @@
         "is_outlier": false,
         "base_weight": 0.4,
         "reliability_weight": 0.4,
-        "deviation": 16,
-        "deviation_pct": 0.14,
+        "deviation": 1,
+        "deviation_pct": 0.01,
         "effective_weight": 0.5
       },
       "goodreturns": {
@@ -124,18 +124,18 @@
         "is_outlier": false,
         "base_weight": 0.25,
         "reliability_weight": 0.25,
-        "deviation": 16,
-        "deviation_pct": 0.14,
+        "deviation": 1,
+        "deviation_pct": 0.01,
         "effective_weight": 0.312
       },
       "ibja": {
-        "rate": 11570,
-        "modified_z": 2.46,
+        "rate": 11648,
+        "modified_z": 0.2,
         "is_outlier": false,
         "base_weight": 0.15,
         "reliability_weight": 0.15,
-        "deviation": -69,
-        "deviation_pct": -0.59,
+        "deviation": -6,
+        "deviation_pct": -0.05,
         "effective_weight": 0.187
       }
     },
@@ -147,7 +147,7 @@
   "retail_showroom_rate_22k": 11835,
   "retail_showroom_markup_pct": 1.54,
   "submarket_spreads": {
-    "calculated_at": "2026-12-29T23:11:02.048969+05:30",
+    "calculated_at": "2026-12-30T04:01:30.390031+05:30",
     "reference_mjdma_22k": 11655,
     "reference_mjdma_24k": 12715,
     "sowcarpet": {
@@ -250,10 +250,10 @@
       "description": "Gross margin between Sowcarpet wholesale raw bar cash rate and T. Nagar showroom retail price"
     }
   },
-  "previous_close_22k": 11545,
-  "previous_close_date": "2026-12-28",
-  "change_8g": 880,
-  "change_pct": 0.95,
+  "previous_close_22k": 11655,
+  "previous_close_date": "2026-12-29",
+  "change_8g": 0,
+  "change_pct": 0.0,
   "intraday_change": 0,
   "intraday_changed": false
 }
