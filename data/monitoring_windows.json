@@ -1,26 +1,26 @@
 {
   "timezone": "Asia/Kolkata",
-  "updated_at": "2026-12-30T22:56:25.723412+05:30",
+  "updated_at": "2026-12-31T04:04:00.219291+05:30",
   "windows": {
     "AM": {
-      "predicted_fix_time": "09:51",
+      "predicted_fix_time": "09:52",
       "arrival_window_90": [
-        "07:32",
-        "12:21"
+        "07:31",
+        "12:22"
       ],
       "polling_starts": "15 min before",
       "duration_minutes": 85,
-      "kde_bandwidth_minutes": 44.92
+      "kde_bandwidth_minutes": 45.62
     },
     "PM": {
-      "predicted_fix_time": "16:06",
+      "predicted_fix_time": "16:05",
       "arrival_window_90": [
-        "14:36",
-        "20:35"
+        "14:35",
+        "20:33"
       ],
       "polling_starts": "15 min before",
       "duration_minutes": 85,
-      "kde_bandwidth_minutes": 70.76
+      "kde_bandwidth_minutes": 71.93
     }
   },
   "active_window": null,

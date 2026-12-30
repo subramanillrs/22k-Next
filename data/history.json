@@ -20673,10 +20673,11 @@
     "agreement": true,
     "livechennai_rate": 11485,
     "goodreturns_rate": 11485,
-    "ibja_rate_22k": 11253,
-    "chennai_premium_amount": 232,
-    "chennai_premium_pct": 2.06,
+    "ibja_rate_22k": 11337,
+    "chennai_premium_amount": 148,
+    "chennai_premium_pct": 1.31,
     "sowcarpet_wholesale_22k": 11440,
-    "retail_showroom_spread": 180
+    "retail_showroom_spread": 180,
+    "last_heartbeat_at": "2026-12-31T04:04:01.845921+05:30"
   }
 ]

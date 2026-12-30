@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:56:27.433683+05:30",
+  "generated_at": "2026-12-31T04:04:01.897617+05:30",
   "all_time_high": {
     "rate_22k": 16800,
     "date": "2026-01-29"
@@ -27,27 +27,27 @@
   },
   "total_records": 1515,
   "quant": {
-    "calculated_at": "2026-12-30T22:56:27.425891+05:30",
+    "calculated_at": "2026-12-31T04:04:01.886211+05:30",
     "rate_22k": 11485,
     "rate_8g": 91880,
-    "volatility_30d_annualized": 0.1786,
-    "volatility_30d_pct": 17.86,
-    "volatility_daily_pct": 0.935,
-    "var_95_1d_amount": 176.67,
-    "var_95_1d_pct": 1.54,
-    "var_95_1d_8g_amount": 1413.33,
-    "var_95_1d_lower_bound": 11308,
-    "var_95_1d_upper_bound": 11662,
+    "volatility_30d_annualized": 0.1775,
+    "volatility_30d_pct": 17.75,
+    "volatility_daily_pct": 0.929,
+    "var_95_1d_amount": 175.52,
+    "var_95_1d_pct": 1.53,
+    "var_95_1d_8g_amount": 1404.14,
+    "var_95_1d_lower_bound": 11309,
+    "var_95_1d_upper_bound": 11661,
     "max_drawdown_30d_pct": 5.08,
-    "chennai_premium_amount": 232,
-    "chennai_premium_pct": 2.06,
+    "chennai_premium_amount": 148,
+    "chennai_premium_pct": 1.31,
     "sowcarpet_wholesale_22k": 11440,
     "sowcarpet_discount_pct": -0.39,
     "retail_showroom_spread": 180,
     "retail_showroom_rate_22k": 11665,
     "retail_showroom_markup_pct": 1.57,
     "submarket_spreads": {
-      "calculated_at": "2026-12-30T22:56:27.426387+05:30",
+      "calculated_at": "2026-12-31T04:04:01.886957+05:30",
       "reference_mjdma_22k": 11485,
       "reference_mjdma_24k": 12529,
       "sowcarpet": {
@@ -150,7 +150,7 @@
         "description": "Gross margin between Sowcarpet wholesale raw bar cash rate and T. Nagar showroom retail price"
       }
     },
-    "ibja_benchmark_rate": 11253,
+    "ibja_benchmark_rate": 11337,
     "macro_parity": {
       "implied_comex_usd_oz": 3864.8,
       "usd_inr_benchmark": 87.8,
@@ -163,12 +163,12 @@
     },
     "volatility_cone": {
       "horizon_7d": {
-        "lower": 11027,
-        "upper": 11962
+        "lower": 11030,
+        "upper": 11959
       },
       "horizon_30d": {
-        "lower": 10557,
-        "upper": 12495
+        "lower": 10563,
+        "upper": 12488
       },
       "prob_test_upper_pct": 0.0,
       "prob_test_lower_pct": 5.0
