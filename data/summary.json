@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:58:23.502416+05:30",
+  "generated_at": "2027-01-01T23:25:31.180943+05:30",
   "all_time_high": {
     "rate_22k": 16800,
     "date": "2026-01-29"
@@ -27,7 +27,7 @@
   },
   "total_records": 1517,
   "quant": {
-    "calculated_at": "2027-01-01T20:58:23.491460+05:30",
+    "calculated_at": "2027-01-01T23:25:31.172371+05:30",
     "rate_22k": 11535,
     "rate_8g": 92280,
     "volatility_30d_annualized": 0.1781,
@@ -47,7 +47,7 @@
     "retail_showroom_rate_22k": 11715,
     "retail_showroom_markup_pct": 1.56,
     "submarket_spreads": {
-      "calculated_at": "2027-01-01T20:58:23.492182+05:30",
+      "calculated_at": "2027-01-01T23:25:31.172870+05:30",
       "reference_mjdma_22k": 11535,
       "reference_mjdma_24k": 12584,
       "sowcarpet": {
