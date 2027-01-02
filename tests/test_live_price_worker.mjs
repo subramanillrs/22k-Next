@@ -98,6 +98,11 @@ try {
   const unavailable = await runCheck(env, new Date("2026-10-18T06:04:00.000Z"));
   assert.equal(unavailable.verification_status, "unavailable");
   assert.equal(unavailable.rate_22k, 14100, "source outages must retain the last confirmed rate");
+  const putsAtOutage2 = putCount;
+  await runCheck(env, new Date("2026-10-18T06:05:00.000Z")); // consecutive_failures = 3 (writes)
+  assert.equal(putCount, putsAtOutage2 + 1);
+  await runCheck(env, new Date("2026-10-18T06:06:00.000Z")); // prolonged & unchanged within 30m (skips)
+  assert.equal(putCount, putsAtOutage2 + 1, "prolonged unchanged outage within 30m must skip KV write");
 } finally {
   globalThis.fetch = originalFetch;
 }

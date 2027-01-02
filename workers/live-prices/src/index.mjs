@@ -82,8 +82,8 @@ export function getMaxCheckAgeMs(now = new Date()) {
   const minute = date.getUTCMinutes();
   const inActiveWindow = (hour >= 2 && hour <= 6) || (hour >= 10 && hour <= 16);
   if (!inActiveWindow) return OFF_WINDOW_MAX_CHECK_AGE_MS;
-  // Allow transition grace at the start of active windows before the first */4 run finishes
-  if ((hour === 2 || hour === 10) && minute < 10) return OFF_WINDOW_MAX_CHECK_AGE_MS;
+  // Allow transition grace at the start of active windows before the first */15 run finishes
+  if ((hour === 2 || hour === 10) && minute < 20) return OFF_WINDOW_MAX_CHECK_AGE_MS;
   return ACTIVE_MAX_CHECK_AGE_MS;
 }
 
@@ -377,7 +377,18 @@ export async function runCheck(env, now = new Date()) {
       ? "No fresh valid price was available; keeping the last confirmed price."
       : "Source prices differ; keeping the last confirmed price.",
   };
-  await env.LIVE_PRICE_KV.put(key, JSON.stringify(result));
+  const prevCheckedMs = Date.parse(base.last_checked_at || "");
+  const prevRates = Array.isArray(base.source_rates) ? base.source_rates.join(",") : "";
+  const nextRates = rates.join(",");
+  const unchangedOutage = previousFailures >= PROLONGED_OUTAGE_FAILURES &&
+    base.verification_status === result.verification_status &&
+    prevRates === nextRates &&
+    Number.isFinite(prevCheckedMs) &&
+    (now.getTime() - prevCheckedMs) >= 0 &&
+    (now.getTime() - prevCheckedMs) < MIN_UNCHANGED_KV_WRITE_INTERVAL_MS;
+  if (!unchangedOutage) {
+    await env.LIVE_PRICE_KV.put(key, JSON.stringify(result));
+  }
   return result;
 }
 
