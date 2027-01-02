@@ -15,12 +15,12 @@ assert.equal(extractGoodReturns(goodReturns), 13880);
 assert.equal(extractGoodReturns(`<table><tr><th>Gram</th><th>22K</th></tr><tr><td>8</td><td>110000</td></tr></table>`), null);
 
 const workerConfig = await readFile(new URL("../workers/live-prices/wrangler.jsonc", import.meta.url), "utf8");
-assert.match(workerConfig, /"\*\/4 2-6 \* \* \*"/);
-assert.match(workerConfig, /"\*\/4 10-16 \* \* \*"/);
+assert.match(workerConfig, /"\*\/15 2-6 \* \* \*"/);
+assert.match(workerConfig, /"\*\/15 10-16 \* \* \*"/);
 assert.match(workerConfig, /"0 0,1,7-9,17-23 \* \* \*"/);
-const scheduledChecksPerDay = 12 * 60 / 4 + 12;
-assert.equal(scheduledChecksPerDay, 192);
-assert.ok(scheduledChecksPerDay < 500, "scheduled KV writes must stay below half of the Free daily allowance");
+const scheduledChecksPerDay = 12 * 60 / 15 + 12;
+assert.equal(scheduledChecksPerDay, 60);
+assert.ok(scheduledChecksPerDay < 100, "scheduled KV writes must stay well below Cloudflare Free daily allowance");
 const visibleClientReadsPerDay = 12 * 60 + 12 * 60 / 15;
 assert.equal(visibleClientReadsPerDay, 768);
 assert.ok(64 * visibleClientReadsPerDay + scheduledChecksPerDay < 50_000, "the documented 64-client target must stay below half of the Free read allowance");
@@ -47,9 +47,10 @@ const workflow = await readFile(new URL("../.github/workflows/main.yml", import.
 assert.match(workflow, /cron: "\*\/5 2-6 \* \* \*"/, "GitHub's five-minute pipeline remains as fallback");
 
 const writes = new Map();
+let putCount = 0;
 const env = { LIVE_PRICE_KV: {
   async get(key) { return writes.has(key) ? JSON.parse(writes.get(key)) : null; },
-  async put(key, value) { writes.set(key, value); },
+  async put(key, value) { putCount += 1; writes.set(key, value); },
 } };
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async url => ({
@@ -62,6 +63,7 @@ try {
   assert.equal(confirmed.verification_status, "confirmed");
   assert.equal(confirmed.rate_22k, 13880);
   assert.equal(confirmed.rate_8g, 111040);
+  assert.equal(putCount, 1);
 
   globalThis.fetch = async url => ({
     ok: true, status: 200,
@@ -72,11 +74,17 @@ try {
   assert.equal(changed.rate_22k, 14100);
   assert.equal(changed.change, 220);
   assert.equal(changed.previous_rate_22k, 13880);
+  assert.equal(putCount, 2);
 
   const stable = await runCheck(env, new Date("2026-10-18T06:02:00.000Z"));
   assert.equal(stable.changed, false);
   assert.equal(stable.change, 220, "the last fix delta remains visible between polling runs");
   assert.equal(stable.previous_rate_22k, 13880);
+  assert.equal(putCount, 2, "unchanged confirmed check within 30 minutes must skip redundant KV write");
+
+  const heartbeat = await runCheck(env, new Date("2026-10-18T06:32:00.000Z"));
+  assert.equal(heartbeat.changed, false);
+  assert.equal(putCount, 3, "unchanged confirmed check after 30 minutes must write heartbeat to KV");
 
   globalThis.fetch = async url => ({
     ok: true, status: 200,

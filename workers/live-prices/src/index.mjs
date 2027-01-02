@@ -2,8 +2,9 @@ const LIVECHENNAI_URL = "https://www.livechennai.com/gold_silverrate.asp";
 const GOODRETURNS_URL = "https://www.goodreturns.in/gold-rates/chennai.html";
 const MIN_RATE = 5000;
 const MAX_RATE = 50000;
-const ACTIVE_MAX_CHECK_AGE_MS = 6 * 60 * 1000;
+const ACTIVE_MAX_CHECK_AGE_MS = 45 * 60 * 1000;
 const OFF_WINDOW_MAX_CHECK_AGE_MS = 70 * 60 * 1000;
+const MIN_UNCHANGED_KV_WRITE_INTERVAL_MS = 30 * 60 * 1000;
 const PROLONGED_OUTAGE_FAILURES = 3;
 const MAX_RESPONSE_BYTES = 1_572_864; // 1.5 MiB
 const FETCH_TIMEOUT_MS = 9_000;
@@ -346,7 +347,16 @@ export async function runCheck(env, now = new Date()) {
       source: "LiveChennai + GoodReturns (verified)",
       source_update_times: [checkedAt, checkedAt],
     };
-    await env.LIVE_PRICE_KV.put(key, JSON.stringify(result));
+    const prevCheckedMs = Date.parse(base.last_checked_at || "");
+    const unchangedConfirmed = !changed &&
+      base.verification_status === "confirmed" &&
+      base.sources_agree === true &&
+      Number.isFinite(prevCheckedMs) &&
+      (now.getTime() - prevCheckedMs) >= 0 &&
+      (now.getTime() - prevCheckedMs) < MIN_UNCHANGED_KV_WRITE_INTERVAL_MS;
+    if (!unchangedConfirmed) {
+      await env.LIVE_PRICE_KV.put(key, JSON.stringify(result));
+    }
     return result;
   }
 
@@ -479,7 +489,7 @@ export default {
             const cachedStatus = cached.status;
             const cachedEtag = cached.headers.get("ETag") || await computeEtag(cachedBody);
             const cachedControl = cached.headers.get("Cache-Control") ||
-              (cachedStatus === 200 ? "public, max-age=15, s-maxage=60" : "public, max-age=10, s-maxage=15");
+              (cachedStatus === 200 ? "public, max-age=30, s-maxage=180" : "public, max-age=15, s-maxage=60");
             return buildLiveResponse(request, {
               body: cachedBody,
               status: cachedStatus,
@@ -537,8 +547,8 @@ export default {
       const body = JSON.stringify(payload);
       const etag = await computeEtag(body);
       const cacheControl = status === 200
-        ? "public, max-age=15, s-maxage=60"
-        : "public, max-age=10, s-maxage=15";
+        ? "public, max-age=30, s-maxage=180"
+        : "public, max-age=15, s-maxage=60";
 
       if (cache && (status === 200 || status === 503)) {
         const cacheEntry = new Response(body, {
